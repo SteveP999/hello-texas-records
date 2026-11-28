@@ -18,7 +18,13 @@ function releaseDay(){const {y,m,d}=chicagoDate(nowForRoom());if(y<2026||(y===20
 function afterChristmas(){if(previewDay!==null)return previewDay>25;const {y,m,d}=chicagoDate(nowForRoom());return y>2026||(y===2026&&m===12&&d>25)}
 const pad=n=>String(n).padStart(2,'0');
 function videoKey(i){return i>25?'e'+pad(eggs[i-26].day):'d'+pad(i)}
-let fb=null,videosReady=false,previewDay=null;   // previewDay: admin-only guest preview (0 = before Dec 1 … 26 = after Christmas)
+let fb=null,videosReady=false,previewDay=null;
+const BATTERY_DAYS=[2,4,6,7];
+const BATTERY_SPOTS={2:{x:91.0,y:50.6,r:-14},4:{x:95.8,y:35,r:58},6:{x:54.5,y:6.6,r:-8},7:{x:94.6,y:58,r:9}};
+const ROBOT_POS={x:94,w:10};
+const ROBOT_KEY='htr.hc.robot.v1';
+const robotFoundLines=['Found a battery. He’s going to need three more.','Two batteries. Halfway to a working robot.','Three. One more and something’s gonna get loud.','That’s all four. Stand back.'];
+let robotState={found:[],done:false},robotBusy=false,robotLoadToken=0,robotToastTimer;   // previewDay: admin-only guest preview (0 = before Dec 1 … 26 = after Christmas)
 const ADMIN_EMAIL='speters999@gmail.com';
 const guestView=()=>!member||previewDay!==null;
 const songs=[
@@ -57,7 +63,7 @@ function updateGift(glow){const data=selection(),gift=$('#gift');gift.setAttribu
 function openGift(){if(guestView()){invite('bonus');return}const {artist,bonus}=selection();const id=bonusVideoIds[artist];modal(`<div class="eyebrow">An artist bonus</div><h2>More from ${artist}</h2>${bonus?`<p><strong>${bonus}</strong></p>${id?'<button class="primary watchbonus">Watch bonus video</button>':'<p class="notice">This bonus video is coming soon.</p>'}`:'<p class="notice">A bonus song has not been selected.</p>'}<button class="ghost closeaction">Back to the room</button>`);dialog.querySelector('.closeaction').onclick=()=>dialog.close();if(id)dialog.querySelector('.watchbonus').onclick=()=>{dialog.close();showBonus(artist,bonus,id)};$('#gift').classList.remove('gift-glowing')}
 function showBonus(artist,title,id){show(selected);activeVideoId=id;$('#detailday').textContent='Bonus song · '+artist;$('#artist').textContent=artist;$('#description').textContent='Enjoy “'+title+'” from '+artist+'.';$('#coverartist').textContent=artist;$('#covertitle').textContent=title;const thumb=$('#thumbnail');thumb.hidden=false;$('#fallback').hidden=true;thumb.alt=artist+' — '+title+' video thumbnail';thumb.dataset.retried='';thumb.onerror=()=>{if(!thumb.dataset.retried){thumb.dataset.retried='1';thumb.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}else{thumb.hidden=true;$('#fallback').hidden=false}};thumb.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';$('#playnotice').textContent='';}
 function renderEggs(){const layer=$('#easter-eggs');layer.innerHTML='';const positions=[[57.5,80,8],[64,82,8],[70.5,80.5,8],[77,82,8],[83.5,80.5,8]];eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const [x,y,w]=positions[index];const object=document.createElement('button');object.className='tree-present'+(egg.day>today?' dim':'');object.style.left=x+'%';object.style.top=y+'%';object.style.width=w+'%';object.style.setProperty('--scene-x',x);object.style.setProperty('--scene-w',w);object.setAttribute('aria-label',egg.artist+' · '+egg.title);object.title=egg.artist+' · '+egg.title;const img=document.createElement('img');img.src='presents/present-'+egg.day+'.webp';img.alt='';object.append(img);object.onclick=()=>show(26+index);layer.append(object)})}
-$('#gift').onclick=()=>openGift();$('#mobile-gift').onclick=()=>{openGift();$('#mobile-gift').classList.remove('gift-glowing')};$('#mobile-close-menu').onclick=()=>$('#songs-toggle').click();$('#insider').onclick=()=>member?accountModal():invite('header');$('#about').onclick=()=>aboutModal();$('#play').onclick=()=>{const id=activeVideoId;if(!id){$('#playnotice').textContent=selected>30?'Video coming soon. Santa’s still wrapping it.':videosReady?'This one’s still warming up. Try again in a minute.':'Hang on, still finding the remote.';return}$('#cover').hidden=true;const frame=$('#video');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';const yt=$('#yt-fallback');yt.href='https://www.youtube.com/watch?v='+id;yt.hidden=false;frame.hidden=false;$('#play').hidden=true;$('#details').hidden=true;$('#playnotice').textContent=''};$('.closemodal').onclick=()=>dialog.close();render();updateBanner();startAuth();
+$('#gift').onclick=()=>openGift();$('#mobile-gift').onclick=()=>{openGift();$('#mobile-gift').classList.remove('gift-glowing')};$('#mobile-close-menu').onclick=()=>$('#songs-toggle').click();$('#insider').onclick=()=>member?accountModal():invite('header');$('#about').onclick=()=>aboutModal();$('#play').onclick=()=>{const id=activeVideoId;if(!id){$('#playnotice').textContent=selected>30?'Video coming soon. Santa’s still wrapping it.':videosReady?'This one’s still warming up. Try again in a minute.':'Hang on, still finding the remote.';return}$('#cover').hidden=true;const frame=$('#video');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';const yt=$('#yt-fallback');yt.href='https://www.youtube.com/watch?v='+id;yt.hidden=false;frame.hidden=false;$('#play').hidden=true;$('#details').hidden=true;$('#playnotice').textContent=''};$('.closemodal').onclick=()=>dialog.close();render();updateBanner();robotInit();startAuth();
 
 document.querySelectorAll('.tip button').forEach(button=>button.onclick=()=>{const p=button.nextElementSibling;p.hidden=!p.hidden;button.setAttribute('aria-expanded',String(!p.hidden))});
 
@@ -75,7 +81,7 @@ async function startAuth(){
       if(!member||member.email!==ADMIN_EMAIL)previewDay=null;
       applyAccess();
       if(guestView()&&current>Math.max(1,maxDay)){current=Math.max(1,maxDay);selected=current;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false}
-      render();updateBanner();loadVideos();
+      render();updateBanner();loadVideos();robotAuthChanged();
     });
   }catch(e){console.warn('HTR Insider login unavailable',e);videosReady=true;updateBanner();localTestAdmin()}
 }
@@ -233,16 +239,141 @@ function setPreview(d){
   previewDay=Math.max(0,Math.min(26,d));applyAccess();
   current=Math.max(1,maxDay);selected=current;opened.clear();stopVideo();overlay.hidden=true;
   $('#idle-screen').hidden=false;$('#song-menu').hidden=true;$('#welcome').hidden=false;
-  render();updateBanner();loadVideos();
+  render();updateBanner();loadVideos();renderBatteries();
 }
 function startPreview(){setPreview(releaseDay()<1?0:releaseDay())}
 $('#banner-text').addEventListener('click',e=>{
   const b=e.target.closest('[data-pv]');if(!b)return;
-  if(b.dataset.pv==='exit'){previewDay=null;applyAccess();current=Math.max(1,Math.min(25,today));selected=current;opened.clear();stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;render();updateBanner();loadVideos();return}
+  if(b.dataset.pv==='exit'){previewDay=null;applyAccess();current=Math.max(1,Math.min(25,today));selected=current;opened.clear();stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;render();updateBanner();loadVideos();renderBatteries();return}
   setPreview(previewDay+(+b.dataset.pv));
 });
 function localTestAdmin(){
   // Local testing only (no Firebase): ?testadmin on localhost acts as the signed-in admin.
   if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||!new URLSearchParams(location.search).has('testadmin'))return;
-  member={uid:'local',email:ADMIN_EMAIL,name:'Steve'};applyAccess();render();updateBanner();
+  const tu=new URLSearchParams(location.search).get('testadmin')||'local';if(window.__HTR_FAKE_FB)fb=window.__HTR_FAKE_FB;
+  window.__htrTest={signIn:u=>{member={uid:u,email:ADMIN_EMAIL,name:'Steve'};previewDay=null;applyAccess();render();updateBanner();robotAuthChanged()},signOut:()=>{member=null;previewDay=null;applyAccess();render();updateBanner();robotAuthChanged()},state:()=>robotState};
+  if(tu==='guest')return;member={uid:tu,email:ADMIN_EMAIL,name:'Steve'};applyAccess();render();updateBanner();robotAuthChanged();
+}
+
+// ---------- Find the Batteries: Vanta's robot ----------
+// Four AA batteries hide in the room (Dec 2, 4, 6, 7). Guests: each from its day on, saved in this browser.
+// Insiders: all now, saved to Firestore hcProgress/{uid} (additive only: arrayUnion, never removes).
+// Signing in merges this browser's guest finds into the account. Signing out shows only the guest's own finds.
+function bUniq(a){return[...new Set((a||[]).map(Number).filter(d=>BATTERY_DAYS.includes(d)))].sort((x,y)=>x-y)}
+function readLocal(key){try{const s=JSON.parse(localStorage.getItem(key)||'null');return s?{found:bUniq(s.found),done:!!s.done}:{found:[],done:false}}catch(e){return{found:[],done:false}}}
+function writeLocal(key,st){try{localStorage.setItem(key,JSON.stringify({found:bUniq(st.found),done:!!st.done}))}catch(e){}}
+function pendingKey(uid){return'htr.hc.robot.pending.'+uid}
+function reduceMotion(){return!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+
+function robotInit(){
+  const scene=$('#scene');if(!scene||$('#robot-layer'))return;
+  const layer=document.createElement('div');layer.id='robot-layer';
+  layer.innerHTML=`<div class="robot off" id="robot" style="left:${ROBOT_POS.x}%;width:${ROBOT_POS.w}%;--scene-x:${ROBOT_POS.x};--scene-w:${ROBOT_POS.w}">
+  <button class="rb-btn" type="button" aria-describedby="rb-bubble">
+    <img class="rb-lying" src="robot/lying-0.webp" alt="">
+    <span class="rb-stand" aria-hidden="true"><img class="rb-off" src="robot/stand-off.webp" alt=""><img class="rb-on" src="robot/stand-on.webp" alt=""><img class="rb-head" src="robot/stand-head.webp" alt=""><span class="rb-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  </button>
+  <span class="rb-bubble" id="rb-bubble" role="status">Who lost the batteries?</span>
+</div><div class="rb-toast" role="status" aria-live="polite"></div>`;
+  scene.append(layer);
+  const r=$('#robot');
+  r.querySelector('.rb-btn').addEventListener('click',()=>{
+    if(robotBusy)return;
+    if(robotState.done){playPerformance(false);return}
+    r.classList.add('show-bubble');clearTimeout(r._bt);r._bt=setTimeout(()=>r.classList.remove('show-bubble'),3200);   // phones: tap shows the hint
+  });
+  ['robot/stand-on.webp','robot/stand-off.webp','robot/stand-head.webp','robot/lying-4.webp'].forEach(s=>{const i=new Image();i.src=s});
+  robotState=readLocal(ROBOT_KEY);renderRobot();renderBatteries();
+  window.addEventListener('online',()=>{if(member)flushPending()});
+}
+function robotToast(t){const el=$('.rb-toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(robotToastTimer);robotToastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
+function renderRobot(jolt){
+  const r=$('#robot');if(!r||robotBusy)return;
+  const n=Math.min(4,robotState.found.length);
+  r.querySelector('.rb-lying').src=`robot/lying-${robotState.done?4:n}.webp`;
+  r.classList.toggle('on',robotState.done);r.classList.toggle('off',!robotState.done);
+  r.querySelector('.rb-btn').setAttribute('aria-label',robotState.done?'Vanta’s robot, powered on. Tap for an encore.':`Vanta’s robot, powered off. ${n} of 4 batteries installed.`);
+  if(jolt&&!reduceMotion()){r.classList.remove('jolt');void r.offsetWidth;r.classList.add('jolt')}
+}
+function renderBatteries(){
+  const layer=$('#robot-layer');if(!layer)return;
+  layer.querySelectorAll('.bt').forEach(e=>e.remove());
+  BATTERY_DAYS.forEach(day=>{
+    if(day>maxDay||robotState.found.includes(day))return;    // guests: from its day on; Insiders: all
+    const s=BATTERY_SPOTS[day],b=document.createElement('button');
+    b.type='button';b.className='bt';b.setAttribute('aria-label','AA battery');
+    b.style.left=s.x+'%';b.style.top=s.y+'%';b.style.setProperty('--scene-x',s.x);b.style.setProperty('--r',s.r+'deg');
+    b.innerHTML='<img src="robot/battery.webp" alt="">';b.onclick=()=>collectBattery(day,b);
+    layer.append(b);
+  });
+}
+function collectBattery(day,el){
+  if(robotState.found.includes(day))return;               // never twice
+  robotState={found:bUniq([...robotState.found,day]),done:robotState.done};
+  if(member)saveAccount([day],false);else writeLocal(ROBOT_KEY,robotState);
+  el.disabled=true;el.classList.add('bt-grab');setTimeout(()=>el.remove(),520);
+  const n=robotState.found.length;robotToast(robotFoundLines[n-1]||`Battery ${n} of 4.`);
+  renderRobot(true);
+  if(n===BATTERY_DAYS.length&&!robotState.done)setTimeout(powerOn,1100);
+}
+function powerOn(){
+  if(robotState.done)return;
+  robotState={found:robotState.found,done:true};
+  if(member)saveAccount([],true);else writeLocal(ROBOT_KEY,robotState);
+  playPerformance(true);
+}
+// Account progress (Insiders)
+async function saveAccount(days,turnOn){
+  if(!member)return false;
+  const uid=member.uid,key=pendingKey(uid),p=readLocal(key);
+  writeLocal(key,{found:[...p.found,...days],done:p.done||turnOn});    // remembered on this device until the account confirms
+  return flushPending(uid);
+}
+async function flushPending(uid){
+  uid=uid||(member&&member.uid);if(!uid||!fb||!fb.F)return false;
+  const key=pendingKey(uid),p=readLocal(key);if(!p.found.length&&!p.done)return true;
+  try{
+    const data={updatedAt:fb.F.serverTimestamp()};
+    if(p.found.length)data.batteries=fb.F.arrayUnion(...p.found);
+    if(p.done)data.robotOn=true;
+    await fb.F.setDoc(fb.F.doc(fb.db,'hcProgress',uid),data,{merge:true});
+    const q=readLocal(key),left={found:q.found.filter(d=>!p.found.includes(d)),done:q.done&&!p.done};
+    if(left.found.length||left.done)writeLocal(key,left);else localStorage.removeItem(key);
+    return true;
+  }catch(e){console.warn('Robot progress not saved yet; will retry.',e);return false}
+}
+async function robotAuthChanged(){
+  const tok=++robotLoadToken,guest=readLocal(ROBOT_KEY);
+  if(!member){robotState=guest;renderRobot();renderBatteries();return}
+  const uid=member.uid,p0=readLocal(pendingKey(uid));
+  // This browser's guest finds now belong to this account: move them to its pending save, so the next person to sign in here doesn't get them.
+  const pend={found:bUniq([...p0.found,...guest.found]),done:p0.done||guest.done};
+  if(guest.found.length||guest.done){writeLocal(pendingKey(uid),pend);try{localStorage.removeItem(ROBOT_KEY)}catch(e){}}
+  robotState={found:pend.found,done:pend.done};renderRobot();renderBatteries();
+  let acc=null;
+  try{if(!fb||!fb.F)throw new Error('offline');const s=await fb.F.getDoc(fb.F.doc(fb.db,'hcProgress',uid));const dd=s.exists()?s.data():{};acc={found:bUniq(dd.batteries),done:!!dd.robotOn}}
+  catch(e){console.warn('Saved robot progress unavailable right now.',e)}
+  if(tok!==robotLoadToken||!member||member.uid!==uid)return;   // signed out or switched while loading
+  if(!acc){robotToast('Can’t reach your saved batteries right now. New finds still count.');return}
+  const merged=bUniq([...acc.found,...pend.found]),done=acc.done||pend.done;
+  const add=merged.filter(d=>!acc.found.includes(d));
+  if(add.length||(done&&!acc.done))flushPending(uid);   // merge guest finds into the account
+  robotState={found:merged,done};renderRobot();renderBatteries();
+  if(merged.length===BATTERY_DAYS.length&&!done)setTimeout(powerOn,600);
+}
+// The performance
+function playPerformance(fromLying){
+  const r=$('#robot');if(!r||robotBusy)return;
+  if(reduceMotion()){renderRobot();robotCard();return}
+  robotBusy=true;r.classList.remove('on','off','jolt','show-bubble');
+  r.querySelector('.rb-lying').src='robot/lying-4.webp';
+  const steps=fromLying?[['charging',800],['rising',700],['flicker',1100],['playing',3600]]:[['flicker',700],['playing',3600]];
+  let t=0;const all=['charging','rising','flicker','playing'];
+  steps.forEach(([c,dur])=>{setTimeout(()=>{r.classList.remove(...all);r.classList.add(c)},t);t+=dur});
+  setTimeout(()=>{r.classList.remove(...all);robotBusy=false;renderRobot();robotCard()},t);
+}
+function robotCard(){
+  modal(`<div class="eyebrow">Bonus unlocked</div><h2>Too Loud · Vanta</h2><p>Four batteries, one robot, zero volume knob. Want the song?</p><div class="actions"><button class="primary playbonus">▶ Play “Too Loud”</button><button class="ghost closeaction">Not now</button></div>`);
+  dialog.querySelector('.closeaction').onclick=()=>dialog.close();
+  dialog.querySelector('.playbonus').onclick=()=>{dialog.close();showBonus('Vanta','Too Loud',bonusVideoIds['Vanta'])};
 }
