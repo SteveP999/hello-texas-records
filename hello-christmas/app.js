@@ -15,10 +15,12 @@ function nowForRoom(){
 }
 function chicagoDate(d){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).map(x=>[x.type,x.value]));return{y:+p.year,m:+p.month,d:+p.day}}
 function releaseDay(){const {y,m,d}=chicagoDate(nowForRoom());if(y<2026||(y===2026&&m<12))return 0;if(y===2026&&m===12)return Math.min(d,25);return 25}
-function afterChristmas(){const {y,m,d}=chicagoDate(nowForRoom());return y>2026||(y===2026&&m===12&&d>25)}
+function afterChristmas(){if(previewDay!==null)return previewDay>25;const {y,m,d}=chicagoDate(nowForRoom());return y>2026||(y===2026&&m===12&&d>25)}
 const pad=n=>String(n).padStart(2,'0');
 function videoKey(i){return i>25?'e'+pad(eggs[i-26].day):'d'+pad(i)}
-let fb=null,videosReady=false;
+let fb=null,videosReady=false,previewDay=null;   // previewDay: admin-only guest preview (0 = before Dec 1 … 26 = after Christmas)
+const ADMIN_EMAIL='speters999@gmail.com';
+const guestView=()=>!member||previewDay!==null;
 const songs=[
 ['Night Shift','Disco Snowman','No Rules Tonight'],['Sawyer Price','A Texas Holiday','Still My Favorite Song'],['Vincent Cole','I’ll See You in December','Last Call for Beautiful'],['PULSE7','Snow Globe','Two Nights'],['Quincy Cade','Santa’s Got Soul','Even My Tears'],['Bailey Wade','Single Bells','Stay Gone'],['Vanta','Batteries Not Included','Too Loud'],['The Long Weekend','Christmas Eve With You','A Little More of You'],['Rio Valencia','Santa, Tengo un Problema','Buenos Noches'],['Twyla Tate','Leave a Little Christmas for Me','Burning Bridges'],['Harlan Rhodes','Blitzen’s Got the Blues','Pain'],['Elliott Kessler','Still Just a Kid','Promises I Broke'],['Darrell Clayborn','Twelve Nights of Heartbreak','What’d I Do?'],['Skyline Theory','Everybody’s Here','Stay in the Sound'],['NightStrike','The Naughty List','Crash and Burn'],['Western Fires','Another Perfect Christmas','Cassette Hearts'],['Riven Ashton','Santa, Don’t Start With Me','Not My Problem'],['Ivey Wilder','No Silent Night','People Pleaser (Rest In Peace)'],['Quiet Damage','Broken Toys','Nothing Personal'],['Brent Alan','Pass It On','Smoke'],['Lori Hayes','What to Give','Don’t Cost Nothin’'],['Taylor Martin','A Little Peace to Take Along','She Loved Horses'],['Hello Texas','It Ain’t Christmas Till…','Same Damn Band'],['Hill Country Line','Heavenly Peace','I Was A Song'],['HTR Collective','Hello Christmas','']];
 
@@ -28,7 +30,7 @@ const eggs=[
 {day:12,artist:'Daniel Kincaid',title:'This Time Next Christmas',bonus:'I Was a Song?',icon:'🟢',label:'Christmas wreath',x:96,y:14},
 {day:16,artist:'Cheap Silver',title:'All I Got Was Trouble',bonus:'I’m a Fool',icon:'🌿',label:'mistletoe',x:64,y:7},
 {day:20,artist:'Avery Ivey',title:'My Favorite Kind of Christmas',bonus:'Wildflower',icon:'☕☕',label:'two cups of coffee',x:88,y:73}];
-// Fireside surprises: six artists who aren't on the Christmas album. Each appears on its own day for everyone (Insiders included).
+// Fireside surprises: six artists who aren't on the Christmas album. Guests see each on its day; Insiders see all, darkened until its day.
 // x/y/w are % of the room picture. id:'' = video coming soon.
 const fireside=[
 {day:2, artist:'Parsons Cross',  title:'Touching Heaven',            id:'kT4DwGIQ-7g',img:'fireside/parsons-cross.webp',  x:7.7, y:46.6,w:5.6,   what:'stocking'},
@@ -37,7 +39,7 @@ const fireside=[
 {day:14,artist:'Velvet Static',  title:'Hit the Peak',               id:'mZ-_JQdR29k',img:'fireside/velvet-static.webp',  x:13.4,y:46.6,w:5.6,   what:'stocking'},
 {day:18,artist:'BENDER',         title:'Nothing Left in These Lungs',id:'',           img:'fireside/bender.webp',         x:40.3,y:46.6,w:5.6,   what:'stocking'},
 {day:22,artist:'Stephen Parsons',title:'Enjoy the Ride',             id:'',           img:'fireside/stephen-parsons.webp',x:12.6,y:75.5,w:10.5,what:'truck'}];
-// Santa's List book (NightStrike game): on the floor at the right end of the hearth; appears Dec 15 for everyone.
+// Santa's List book (NightStrike game): on the floor at the right end of the hearth. Guests from Dec 15; Insiders now (darkened until Dec 15).
 const SANTA_BOOK={day:15,x:48.9,y:73.5,w:4.6};
 const santaChecked={};   // names checked this visit -> "Checked it twice."
 const bonusVideoIds={'PULSE7':'1vS9V5XWL34','Ivey Wilder':'mDsZ8pSADSE','Lori Hayes':'ngkxU-BjJIM','Sawyer Price':'Oc64NmV4Nko','Harlan Rhodes':'mlcc5b50KJ8','Vincent Cole':'ZFJsBPMDdR0','Night Shift':'8lA1sOPqRCw','The Brightons':'smE2f1v082g','Avery Ivey':'Q9NzKjGDa5E','Hello Texas':'UGzt6yG8ohE','Hill Country Line':'1_WL4ipRdsI','Vanta':'nQY5aimo9pU','Bailey Wade':'nZepmSyCRDY'};
@@ -52,14 +54,14 @@ function show(i){$('#idle-screen').hidden=true;$('#song-menu').hidden=true;$('#w
 function modal(html){$('#dialogbody').innerHTML=html;dialog.showModal()}
 $('#prev').onclick=()=>{if(current>1){current--;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;$('#song-menu').hidden=true;$('#welcome').hidden=false;$('#songs-toggle').setAttribute('aria-expanded','false');render()}};$('#next').onclick=()=>{if(current<maxDay){current++;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;$('#song-menu').hidden=true;$('#welcome').hidden=false;$('#songs-toggle').setAttribute('aria-expanded','false');render()}};$('#close').onclick=()=>{stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false};function selection(){return selected>30?{artist:fireside[selected-31].artist,bonus:''}:selected>25?eggs[selected-26]:{artist:songs[selected-1][0],bonus:songs[selected-1][2]}}
 function updateGift(glow){const data=selection(),gift=$('#gift');gift.setAttribute('aria-label',data.bonus?'Bonus song: '+data.bonus+' by '+data.artist:'No bonus song selected for '+data.artist);gift.querySelector('.gift-hint').textContent=data.bonus?'Bonus: '+data.bonus+' · '+data.artist:'No bonus song selected';const mobile=$('#mobile-gift');mobile.textContent=data.bonus?'Unwrap '+data.artist+'’s bonus':'Explore the bonus gift';mobile.setAttribute('aria-label',gift.getAttribute('aria-label'));gift.classList.remove('gift-glowing');mobile.classList.remove('gift-glowing')}
-function openGift(){if(!member){invite('bonus');return}const {artist,bonus}=selection();const id=bonusVideoIds[artist];modal(`<div class="eyebrow">An artist bonus</div><h2>More from ${artist}</h2>${bonus?`<p><strong>${bonus}</strong></p>${id?'<button class="primary watchbonus">Watch bonus video</button>':'<p class="notice">This bonus video is coming soon.</p>'}`:'<p class="notice">A bonus song has not been selected.</p>'}<button class="ghost closeaction">Back to the room</button>`);dialog.querySelector('.closeaction').onclick=()=>dialog.close();if(id)dialog.querySelector('.watchbonus').onclick=()=>{dialog.close();showBonus(artist,bonus,id)};$('#gift').classList.remove('gift-glowing')}
+function openGift(){if(guestView()){invite('bonus');return}const {artist,bonus}=selection();const id=bonusVideoIds[artist];modal(`<div class="eyebrow">An artist bonus</div><h2>More from ${artist}</h2>${bonus?`<p><strong>${bonus}</strong></p>${id?'<button class="primary watchbonus">Watch bonus video</button>':'<p class="notice">This bonus video is coming soon.</p>'}`:'<p class="notice">A bonus song has not been selected.</p>'}<button class="ghost closeaction">Back to the room</button>`);dialog.querySelector('.closeaction').onclick=()=>dialog.close();if(id)dialog.querySelector('.watchbonus').onclick=()=>{dialog.close();showBonus(artist,bonus,id)};$('#gift').classList.remove('gift-glowing')}
 function showBonus(artist,title,id){show(selected);activeVideoId=id;$('#detailday').textContent='Bonus song · '+artist;$('#artist').textContent=artist;$('#description').textContent='Enjoy “'+title+'” from '+artist+'.';$('#coverartist').textContent=artist;$('#covertitle').textContent=title;const thumb=$('#thumbnail');thumb.hidden=false;$('#fallback').hidden=true;thumb.alt=artist+' — '+title+' video thumbnail';thumb.dataset.retried='';thumb.onerror=()=>{if(!thumb.dataset.retried){thumb.dataset.retried='1';thumb.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}else{thumb.hidden=true;$('#fallback').hidden=false}};thumb.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';$('#playnotice').textContent='';}
-function renderEggs(){const layer=$('#easter-eggs');layer.innerHTML='';const positions=[[57.5,80,8],[64,82,8],[70.5,80.5,8],[77,82,8],[83.5,80.5,8]];eggs.forEach((egg,index)=>{if(egg.day>today)return;const [x,y,w]=positions[index];const object=document.createElement('button');object.className='tree-present';object.style.left=x+'%';object.style.top=y+'%';object.style.width=w+'%';object.style.setProperty('--scene-x',x);object.style.setProperty('--scene-w',w);object.setAttribute('aria-label',egg.artist+' · '+egg.title);object.title=egg.artist+' · '+egg.title;const img=document.createElement('img');img.src='presents/present-'+egg.day+'.webp';img.alt='';object.append(img);object.onclick=()=>show(26+index);layer.append(object)})}
+function renderEggs(){const layer=$('#easter-eggs');layer.innerHTML='';const positions=[[57.5,80,8],[64,82,8],[70.5,80.5,8],[77,82,8],[83.5,80.5,8]];eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const [x,y,w]=positions[index];const object=document.createElement('button');object.className='tree-present'+(egg.day>today?' dim':'');object.style.left=x+'%';object.style.top=y+'%';object.style.width=w+'%';object.style.setProperty('--scene-x',x);object.style.setProperty('--scene-w',w);object.setAttribute('aria-label',egg.artist+' · '+egg.title);object.title=egg.artist+' · '+egg.title;const img=document.createElement('img');img.src='presents/present-'+egg.day+'.webp';img.alt='';object.append(img);object.onclick=()=>show(26+index);layer.append(object)})}
 $('#gift').onclick=()=>openGift();$('#mobile-gift').onclick=()=>{openGift();$('#mobile-gift').classList.remove('gift-glowing')};$('#mobile-close-menu').onclick=()=>$('#songs-toggle').click();$('#insider').onclick=()=>member?accountModal():invite('header');$('#about').onclick=()=>aboutModal();$('#play').onclick=()=>{const id=activeVideoId;if(!id){$('#playnotice').textContent=selected>30?'Video coming soon. Santa’s still wrapping it.':videosReady?'This one’s still warming up. Try again in a minute.':'Hang on, still finding the remote.';return}$('#cover').hidden=true;const frame=$('#video');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';const yt=$('#yt-fallback');yt.href='https://www.youtube.com/watch?v='+id;yt.hidden=false;frame.hidden=false;$('#play').hidden=true;$('#details').hidden=true;$('#playnotice').textContent=''};$('.closemodal').onclick=()=>dialog.close();render();updateBanner();startAuth();
 
 document.querySelectorAll('.tip button').forEach(button=>button.onclick=()=>{const p=button.nextElementSibling;p.hidden=!p.hidden;button.setAttribute('aria-expanded',String(!p.hidden))});
 
-$('#songs-toggle').onclick=()=>{const menu=$('#song-menu');const opening=menu.hidden;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;menu.hidden=!opening;$('#welcome').hidden=opening;$('#songs-toggle').setAttribute('aria-expanded',String(opening));if(opening){const list=$('#song-list');list.innerHTML='';const available=songs.map((song,index)=>({song,day:index+1})).filter(({day})=>day<=25&&(day<current||opened.has(day)));$('#song-empty').hidden=available.length>0;for(const {song,day} of available){const button=document.createElement('button');button.textContent=`December ${day} · ${song[0]} — ${song[1]}`;button.onclick=()=>show(day);list.append(button)}const label=document.createElement('p');label.textContent='Gift songs available so far';list.append(label);eggs.forEach((egg,index)=>{if(egg.day>today)return;const button=document.createElement('button');button.textContent=`December ${egg.day} surprise · ${egg.artist} — ${egg.title}`;button.onclick=()=>show(26+index);list.append(button)});let fsLabel=false;fireside.forEach((s,index)=>{if(s.day>today)return;if(!fsLabel){const l=document.createElement('p');l.textContent='Fireside surprises';list.append(l);fsLabel=true}const b=document.createElement('button');b.textContent=`December ${s.day} · ${s.artist} — ${s.title}`;b.onclick=()=>show(31+index);list.append(b)});$('#song-empty').hidden=available.length>0}};
+$('#songs-toggle').onclick=()=>{const menu=$('#song-menu');const opening=menu.hidden;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;menu.hidden=!opening;$('#welcome').hidden=opening;$('#songs-toggle').setAttribute('aria-expanded',String(opening));if(opening){const list=$('#song-list');list.innerHTML='';const available=songs.map((song,index)=>({song,day:index+1})).filter(({day})=>day<=25&&(day<current||opened.has(day)));$('#song-empty').hidden=available.length>0;for(const {song,day} of available){const button=document.createElement('button');button.textContent=`December ${day} · ${song[0]} — ${song[1]}`;button.onclick=()=>show(day);list.append(button)}const label=document.createElement('p');label.textContent='Gift songs available so far';list.append(label);eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const button=document.createElement('button');button.textContent=`December ${egg.day} surprise · ${egg.artist} — ${egg.title}`;button.onclick=()=>show(26+index);list.append(button)});let fsLabel=false;fireside.forEach((s,index)=>{if(s.day>maxDay)return;if(!fsLabel){const l=document.createElement('p');l.textContent='Fireside surprises';list.append(l);fsLabel=true}const b=document.createElement('button');b.textContent=`December ${s.day} · ${s.artist} — ${s.title}`;b.onclick=()=>show(31+index);list.append(b)});$('#song-empty').hidden=available.length>0}};
 
 // ---------- HTR Insider (existing htr-fans Firebase login) ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,12 +71,13 @@ async function startAuth(){
     const app=A.initializeApp(FIREBASE_CONFIG);
     fb={auth:U.getAuth(app),db:F.getFirestore(app),U,F};
     U.onAuthStateChanged(fb.auth,async user=>{
-      member=user?{uid:user.uid,name:await firstName(user)}:null;
-      maxDay=member?25:today;
-      if(!member&&current>Math.max(1,maxDay)){current=Math.max(1,maxDay);selected=current;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false}
+      member=user?{uid:user.uid,email:(user.email||'').toLowerCase(),name:await firstName(user)}:null;
+      if(!member||member.email!==ADMIN_EMAIL)previewDay=null;
+      applyAccess();
+      if(guestView()&&current>Math.max(1,maxDay)){current=Math.max(1,maxDay);selected=current;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false}
       render();updateBanner();loadVideos();
     });
-  }catch(e){console.warn('HTR Insider login unavailable',e);videosReady=true;updateBanner()}
+  }catch(e){console.warn('HTR Insider login unavailable',e);videosReady=true;updateBanner();localTestAdmin()}
 }
 async function firstName(user){
   try{const s=await fb.F.getDoc(fb.F.doc(fb.db,'users',user.uid));if(s.exists()&&s.data().firstName)return s.data().firstName}catch(e){}
@@ -103,7 +106,8 @@ function invite(reason,day,who){
   dialog.querySelector('.closeaction').onclick=()=>dialog.close();
 }
 function accountModal(){
-  modal(`<div class="eyebrow">HTR Insider</div><h2>You’re in, ${esc(member.name)}.</h2><p>The whole tree’s unlocked. Go ahead and peek. Some of these artists put more into the bonus song than the single, and frankly we’re not mad about it.</p><div class="actions"><button class="primary closeaction">Back to the room</button><button class="ghost signout">Sign out</button></div>`);
+  modal(`<div class="eyebrow">HTR Insider</div><h2>You’re in, ${esc(member.name)}.</h2><p>The whole tree’s unlocked. Go ahead and peek. Some of these artists put more into the bonus song than the single, and frankly we’re not mad about it.</p><div class="actions"><button class="primary closeaction">Back to the room</button>${member.email===ADMIN_EMAIL?'<button class="ghost previewbtn">Preview as a guest</button>':''}<button class="ghost signout">Sign out</button></div>`);
+  const pb=dialog.querySelector('.previewbtn');if(pb)pb.onclick=()=>{dialog.close();startPreview()};
   dialog.querySelector('.closeaction').onclick=()=>dialog.close();
   dialog.querySelector('.signout').onclick=async()=>{dialog.close();await fb.U.signOut(fb.auth)};
 }
@@ -114,11 +118,13 @@ function aboutModal(){
 function updateBanner(){
   const t=$('#banner-text'),j=`<a href="${portalLink('join')}">join free</a>`,s=`<a href="${portalLink('signin')}">sign in</a>`;
   $('#insider').textContent=member?'✦ '+member.name:'HTR Insider ✦';
-  if(member)t.innerHTML=`Signed in as ${esc(member.name)}. The whole tree’s yours.`;
+  $('.preview').classList.toggle('previewing',previewDay!==null);
+  if(previewDay!==null)t.innerHTML=previewBar();
+  else if(member)t.innerHTML=`Signed in as ${esc(member.name)}. The whole tree’s yours.`;
   else if(today<1)t.innerHTML=`Doors open December 1. Insiders get in early: ${s} or ${j}.`;
   else if(afterChristmas())t.innerHTML=`All 25 doors are open. Merry Christmas, you made it. Bonus songs are for Insiders: ${s} or ${j}.`;
   else t.innerHTML=`A new door opens every midnight, Central time. Insiders get the whole tree now: ${s} or ${j}.`;
-  const closed=!member&&today<1;
+  const closed=guestView()&&today<1;
   $('#tv-title').textContent=closed?'Doors open December 1':'Come on in. Stay awhile.';
   $('#tv-sub').textContent=closed?'The first ornament lights up at midnight, Central time.':'Explore the tree for a new song and artist each day.';
   const mi=$('.mobile-intro div');
@@ -128,27 +134,27 @@ function updateBanner(){
 
 // ---------- Fireside surprises (mantel stockings, butterfly, truck) ----------
 function firesideButton(s,index,inRow){
-  const b=document.createElement('button'),open=s.day<=today;
-  b.type='button';b.className='fireside '+s.what+(open?' open':' waiting')+(s.day===today?' today':'');
+  const b=document.createElement('button'),open=s.day<=maxDay,lit=s.day<=today;   // open = can play it; lit = its day has come
+  b.type='button';b.className='fireside '+s.what+(lit?' open':' dim')+(s.day===today?' today':'');
   const img=document.createElement('img');img.src=s.img;img.alt='';b.append(img);
-  const when=`Arriving Dec ${s.day}`;
-  if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent=open?s.artist:when;b.append(c)}
-  else{b.style.left=s.x+'%';b.style.top=s.y+'%';b.style.width=s.w+'%';if(!open)b.dataset.arrive=when}
-  b.title=open?`${s.artist} · ${s.title}`:`${s.artist} · ${when}`;
-  b.setAttribute('aria-label',open?`${s.artist}, ${s.title}`:`${s.artist}, arriving December ${s.day}`);
+  const when=`Lights up Dec ${s.day}`;
+  if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent=lit?s.artist:when;b.append(c)}
+  else{b.style.left=s.x+'%';b.style.top=s.y+'%';b.style.width=s.w+'%';if(!lit)b.dataset.arrive=when}
+  b.title=lit?`${s.artist} · ${s.title}`:`${s.artist} · ${s.title} · ${when}`;
+  b.setAttribute('aria-label',lit?`${s.artist}, ${s.title}`:`${s.artist}, ${s.title}, lights up December ${s.day}`);
   b.onclick=()=>open?show(31+index):invite('arrive',s.day,s.artist);
   return b;
 }
 function renderFireside(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
-  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=today)wall.append(firesideButton(s,i,false))})}
-  if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=today).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
+  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=maxDay)wall.append(firesideButton(s,i,false))})}
+  if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=maxDay).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
 }
 
 // ---------- Santa's List (NightStrike, "The Naughty List") ----------
 // The game logic is naughty-list.js (window.HTRNaughtyList.check): same name, same verdict, special names included.
 function santaBookButton(inRow){
-  const b=document.createElement('button');b.type='button';b.className='fireside santa-book'+(SANTA_BOOK.day===today?' today':'');
+  const b=document.createElement('button');b.type='button';b.className='fireside santa-book'+(SANTA_BOOK.day>today?' dim':'')+(SANTA_BOOK.day===today?' today':'');if(SANTA_BOOK.day>today)b.dataset.arrive=`Lights up Dec ${SANTA_BOOK.day}`;
   const img=document.createElement('img');img.src='fireside/santas-list.webp';img.alt='';b.append(img);
   if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent='Santa’s List';b.append(c)}
   else{b.style.left=SANTA_BOOK.x+'%';b.style.top=SANTA_BOOK.y+'%';b.style.width=SANTA_BOOK.w+'%'}
@@ -158,7 +164,7 @@ function santaBookButton(inRow){
 }
 function renderSantaBook(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
-  if(!window.HTRNaughtyList||SANTA_BOOK.day>today)return;
+  if(!window.HTRNaughtyList||SANTA_BOOK.day>maxDay)return;
   if(wall)wall.append(santaBookButton(false));
   if(row){row.append(santaBookButton(true));row.parentElement.hidden=false}
 }
@@ -214,4 +220,29 @@ function openSantaBook(opener){
   ov.addEventListener('click',e=>{if(e.target===ov)close()});
   document.addEventListener('keydown',onKey);
   setTimeout(()=>input.focus(),50);
+}
+
+// ---------- Admin preview: see the room as a signed-out guest on any day ----------
+function applyAccess(){
+  if(previewDay!==null){today=Math.min(previewDay,25);maxDay=today}
+  else{today=releaseDay();maxDay=member?25:today}
+}
+function previewLabel(){return previewDay<1?'Before December 1':previewDay>25?'After Christmas':'December '+previewDay}
+function previewBar(){return `<strong class="pv-tag">Preview as a guest</strong><button type="button" class="pv-btn" data-pv="-1" aria-label="Previous day"${previewDay<=0?' disabled':''}>◀</button><span class="pv-day">${previewLabel()}</span><button type="button" class="pv-btn" data-pv="1" aria-label="Next day"${previewDay>=26?' disabled':''}>▶</button><button type="button" class="pv-exit" data-pv="exit">Exit preview</button>`}
+function setPreview(d){
+  previewDay=Math.max(0,Math.min(26,d));applyAccess();
+  current=Math.max(1,maxDay);selected=current;opened.clear();stopVideo();overlay.hidden=true;
+  $('#idle-screen').hidden=false;$('#song-menu').hidden=true;$('#welcome').hidden=false;
+  render();updateBanner();loadVideos();
+}
+function startPreview(){setPreview(releaseDay()<1?0:releaseDay())}
+$('#banner-text').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pv]');if(!b)return;
+  if(b.dataset.pv==='exit'){previewDay=null;applyAccess();current=Math.max(1,Math.min(25,today));selected=current;opened.clear();stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;render();updateBanner();loadVideos();return}
+  setPreview(previewDay+(+b.dataset.pv));
+});
+function localTestAdmin(){
+  // Local testing only (no Firebase): ?testadmin on localhost acts as the signed-in admin.
+  if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||!new URLSearchParams(location.search).has('testadmin'))return;
+  member={uid:'local',email:ADMIN_EMAIL,name:'Steve'};applyAccess();render();updateBanner();
 }
