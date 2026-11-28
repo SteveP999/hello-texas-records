@@ -374,6 +374,30 @@ body.radio-playing{padding-bottom:74px!important;}
 .radio-reveal-btn{flex-shrink:0;display:inline-block;background:var(--rust);color:var(--dark);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.75rem 2rem;text-decoration:none;border:2px solid var(--rust);transition:background .2s,transform .15s;white-space:nowrap;}
 .radio-reveal-btn:hover{background:var(--rust-lt);border-color:var(--rust-lt);transform:translateY(-1px);}
 @media(max-width:600px){.radio-reveal{flex-direction:column;align-items:flex-start;padding:1.25rem;}.radio-reveal-btn{width:100%;text-align:center;}}
+
+/* Hello, Christmas promo (Dec 2026). Shows Nov 28 - Jan 6 Central; hidden otherwise by the script at the end of <body>. */
+.hc-promo{display:none;text-decoration:none;color:#f8efdf;z-index:3}
+.hc-promo.on{display:block}
+.hc-promo img{display:block;width:100%;height:auto;border-radius:4px}
+.hc-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#e7c27a}
+.hc-line{font-family:'Barlow',sans-serif;font-size:.92rem;line-height:1.35;color:#efe2cc}
+.hc-btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;background:#c41e1e;color:#fff;padding:.6rem 1.1rem;border-radius:2px}
+.hc-promo:hover .hc-btn,.hc-promo:focus-visible .hc-btn{background:#e02626}
+@media(min-width:1200px){
+ .hero > .hc-promo.on{position:absolute;z-index:3;top:88px;right:calc(50% + 275px);width:clamp(190px,14vw,212px);text-align:center;transform:rotate(-1.5deg);transition:transform .25s}
+ .hc-promo img{box-shadow:0 14px 34px rgba(0,0,0,.7),0 0 0 1px rgba(231,194,122,.55)}
+ .hero > .hc-promo.on:hover,.hero > .hc-promo.on:focus-visible{transform:rotate(0deg) translateY(-4px)}
+ .hc-eyebrow{margin:.75rem 0 .3rem;text-shadow:0 1px 4px #000;white-space:nowrap;letter-spacing:.18em}
+ .hc-line{margin:0 0 .7rem;text-shadow:0 1px 4px #000,0 0 12px rgba(0,0,0,.8)}
+}
+@media(max-width:1199px){
+ .hc-promo.on{display:flex;align-items:center;gap:.85rem;width:min(94vw,520px);margin:.35rem auto .8rem;padding:.55rem .7rem;background:rgba(18,12,9,.82);border:1px solid rgba(231,194,122,.55);border-radius:6px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+ .hc-promo img{width:66px;flex:none}
+ .hc-text{flex:1;min-width:0}
+ .hc-eyebrow{font-size:.62rem;margin-bottom:.15rem}
+ .hc-line{font-size:.82rem;margin:0 0 .4rem}
+ .hc-btn{font-size:.72rem;padding:.42rem .8rem}
+}
 </style>
 </head>
 <body>
@@ -400,6 +424,14 @@ body.radio-playing{padding-bottom:74px!important;}
 <section class="hero">
   <div class="hero-bg"></div>
   <a href="http://hello-christmas.hellotexasrecords.com/advent.html" class="hero-tree-egg" title="Something is lit"></a>
+  <a href="/hello-christmas/" class="hc-promo" id="hc-promo" aria-label="Hello, Christmas: a new Christmas song every day through December 25">
+    <img src="hello-christmas-cover.webp" alt="Hello, Christmas by HTR Collective" width="480" height="640">
+    <div class="hc-text">
+      <div class="hc-eyebrow" id="hc-eyebrow">Hello, Christmas</div>
+      <p class="hc-line">Click here for 25 new Christmas songs you haven&rsquo;t already heard 400 times at the grocery store.</p>
+      <span class="hc-btn">Step inside &#9656;</span>
+    </div>
+  </a>
   <div class="hero-eyebrow">Independent Texas Music</div>
   <img src="https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png" alt="HTR" class="hero-logo">
   <h1 class="hero-headline"><span class="htr-red">Hello</span> <span class="htr-white">Texas</span> <span class="htr-blue">Records</span></h1>
@@ -672,6 +704,19 @@ body.radio-playing{padding-bottom:74px!important;}
 
   window.addEventListener('resize', () => { if (raf) scatter(); });
 })();
+</script>
+<script>
+// Hello, Christmas promo: visible Nov 28, 2026 - Jan 6, 2027 (America/Chicago); eyebrow tracks the day.
+(function(){try{
+  var p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(function(x){return[x.type,x.value]}));
+  var y=+p.year,m=+p.month,d=+p.day,el=document.getElementById('hc-promo'),eb=document.getElementById('hc-eyebrow');
+  var show=(y===2026&&(m===12||(m===11&&d>=28)))||(y===2027&&m===1&&d<=6);
+  if(!show||!el)return;
+  el.classList.add('on');
+  if(y===2026&&m===11)eb.textContent='Doors open December 1';
+  else if(y===2026&&m===12&&d<=25)eb.textContent='Now open \u00b7 Day '+d+' of 25';
+  else eb.textContent='All 25 days are open';
+}catch(e){}})();
 </script>
 </body>
 </html>
