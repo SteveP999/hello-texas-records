@@ -264,18 +264,12 @@ body.santa-open{overflow:hidden}
 .rb-btn{position:relative;display:block;width:100%;aspect-ratio:1119/1205;padding:0;border:0;background:none;cursor:pointer}
 .rb-btn:focus-visible{outline:2px solid #e8b04b;outline-offset:4px;border-radius:10px}
 .rb-lying{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 6px #000b)}
-.rb-stand{position:absolute;left:-3.5%;bottom:0;width:107%;aspect-ratio:1003/1209;opacity:0;transform-origin:50% 100%;filter:drop-shadow(0 8px 7px #000b)}
-.rb-stand img{position:absolute;inset:0;width:100%;height:100%}
-.rb-on,.rb-head{opacity:0}
-.rb-head{transform-origin:44% 23.6%}
-.rb-eq{position:absolute;left:36.2%;top:27.5%;width:18%;height:6.3%;display:none;gap:5%;align-items:flex-end;padding:.6% 1.4%;background:#2b0c04;border-radius:3px;overflow:hidden}
-.rb-eq i{flex:1;height:40%;background:linear-gradient(to top,#ff4d10,#ffd55a);box-shadow:0 0 4px #ff8a2a;animation:rb-eq .32s ease-in-out infinite alternate}
-.rb-eq i:nth-child(2){animation-delay:-.11s;animation-duration:.27s}.rb-eq i:nth-child(3){animation-delay:-.2s;animation-duration:.36s}.rb-eq i:nth-child(4){animation-delay:-.05s;animation-duration:.24s}
-.rb-eq i:nth-child(5){animation-delay:-.17s;animation-duration:.3s}.rb-eq i:nth-child(6){animation-delay:-.08s;animation-duration:.38s}.rb-eq i:nth-child(7){animation-delay:-.23s;animation-duration:.26s}.rb-eq i:nth-child(8){animation-delay:-.14s;animation-duration:.33s}
-@keyframes rb-eq{from{height:15%}to{height:100%}}
-.robot.on .rb-lying,.robot.flicker .rb-lying,.robot.playing .rb-lying{opacity:0}
-.robot.on .rb-stand,.robot.flicker .rb-stand,.robot.playing .rb-stand{opacity:1}
-.robot.on .rb-on,.robot.playing .rb-on{opacity:1}
+.rb-stand{position:absolute;left:2%;bottom:-2%;width:102%;aspect-ratio:480/540;opacity:0;transform-origin:50% 100%;filter:drop-shadow(0 8px 7px #000b);pointer-events:none}
+.rb-stand>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rb-anim{opacity:0}
+.robot.on .rb-lying,.robot.playing .rb-lying{opacity:0}
+.robot.on .rb-stand,.robot.playing .rb-stand{opacity:1}
+.robot.playing .rb-anim{opacity:1}.robot.playing .rb-still{opacity:0}
 .robot.on:hover .rb-stand,.robot.on .rb-btn:focus-visible .rb-stand{filter:drop-shadow(0 0 8px #ffcf7a) drop-shadow(0 8px 7px #000b)}
 /* hint bubble (powered off only): hover/focus on computers, tap on phones */
 .rb-bubble{position:absolute;right:4%;bottom:100%;transform:translateY(-6px);white-space:nowrap;background:#f3e6cf;color:#1b1410;font:600 12px/1.2 'DM Sans',sans-serif;padding:6px 11px;border-radius:10px;box-shadow:0 4px 10px #0009;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -287,17 +281,10 @@ body.santa-open{overflow:hidden}
 /* power-on: jolt + charge, stand up, lights flicker on, play, settle */
 .robot.charging .rb-lying{animation:rb-charge .8s ease-in-out}
 @keyframes rb-charge{0%,100%{filter:drop-shadow(0 6px 6px #000b)}15%{transform:translate(-1.5%,-1%) rotate(-1.5deg)}30%{transform:translate(1.5%,0) rotate(1.2deg);filter:drop-shadow(0 0 10px #ffb347) brightness(1.25)}45%{transform:translate(-1%,-.5%)}60%{transform:none;filter:drop-shadow(0 0 14px #ffd27a) brightness(1.4)}80%{filter:drop-shadow(0 0 6px #ffb347) brightness(1.1)}}
-.robot.rising .rb-lying{animation:rb-tip .7s ease-in forwards}
-@keyframes rb-tip{0%{opacity:1}100%{opacity:0;transform:translateY(-10%) rotate(-10deg) scale(.9)}}
+.robot.rising .rb-lying{animation:rb-tip .6s ease-in forwards;opacity:1}
+@keyframes rb-tip{0%{opacity:1}100%{opacity:0;transform:translateY(-8%) scale(.92)}}
 .robot.rising .rb-stand{animation:rb-rise .7s cubic-bezier(.2,1.35,.5,1) forwards}
-@keyframes rb-rise{0%{opacity:0;transform:scale(1.2,.25)}35%{opacity:1}70%{transform:scale(.94,1.07)}100%{opacity:1;transform:none}}
-.robot.flicker .rb-on{animation:rb-flicker 1.1s steps(1,end) forwards}
-@keyframes rb-flicker{0%{opacity:0}12%{opacity:1}18%{opacity:0}34%{opacity:.9}40%{opacity:0}56%{opacity:1}62%{opacity:.25}74%{opacity:1}100%{opacity:1}}
-.robot.playing .rb-stand{animation:rb-sway .9s ease-in-out infinite}
-.robot.playing .rb-head{opacity:1;animation:rb-bob .45s ease-in-out infinite alternate}
-.robot.playing .rb-eq{display:flex}
-@keyframes rb-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-2%)}}
-@keyframes rb-bob{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-1.5%)}}
+@keyframes rb-rise{0%{opacity:0;transform:scale(1.15,.3)}35%{opacity:1}70%{transform:scale(.96,1.05)}100%{opacity:1;transform:none}}
 /* hidden batteries: no sparkle; a subtle light only on hover or keyboard focus */
 .bt{position:absolute;width:2.3%;padding:0;border:0;background:none;line-height:0;cursor:pointer;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 2px 2px #000c);-webkit-tap-highlight-color:transparent}
 .bt::before{content:'';position:absolute;inset:-160% -30%}
@@ -309,7 +296,7 @@ body.santa-open{overflow:hidden}
 .rb-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:700px){
  #robot-layer .robot,#robot-layer .bt{left:calc((var(--scene-x) - 50)*2%)!important}
- #robot-layer .robot{width:calc(var(--scene-w)*1.75%)!important;bottom:12.5%;transform:translateX(-58%)}
+ #robot-layer .robot{width:calc(var(--scene-w)*1.75%)!important;bottom:12.5%;transform:translateX(-50%)}
  #robot-layer .bt{width:4.6%}
  .rb-bubble{font-size:11px}
 }

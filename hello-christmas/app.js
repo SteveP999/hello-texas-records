@@ -21,8 +21,9 @@ function videoKey(i){return i>25?'e'+pad(eggs[i-26].day):'d'+pad(i)}
 let fb=null,videosReady=false,previewDay=null;
 const BATTERY_DAYS=[2,4,6,7];
 const BATTERY_SPOTS={2:{x:91.0,y:50.6,r:-14},4:{x:95.8,y:35,r:58},6:{x:54.5,y:6.6,r:-8},7:{x:94.6,y:58,r:9}};
-const ROBOT_POS={x:94,w:10};
+const ROBOT_POS={x:94.5,w:10};
 const ROBOT_KEY='htr.hc.robot.v1';
+const VANTA_WEBKIT=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari\//.test(navigator.userAgent)&&!/Chrom|Edg|Firefox|OPR|Android/.test(navigator.userAgent));
 const robotFoundLines=['Found a battery. He’s going to need three more.','Two batteries. Halfway to a working robot.','Three. One more and something’s gonna get loud.','That’s all four. Stand back.'];
 let robotState={found:[],done:false},robotBusy=false,robotLoadToken=0,robotToastTimer;   // previewDay: admin-only guest preview (0 = before Dec 1 … 26 = after Christmas)
 const ADMIN_EMAIL='speters999@gmail.com';
@@ -62,7 +63,7 @@ $('#prev').onclick=()=>{if(current>1){current--;stopVideo();overlay.hidden=true;
 function updateGift(glow){const data=selection(),gift=$('#gift');gift.setAttribute('aria-label',data.bonus?'Bonus song: '+data.bonus+' by '+data.artist:'No bonus song selected for '+data.artist);gift.querySelector('.gift-hint').textContent=data.bonus?'Bonus: '+data.bonus+' · '+data.artist:'No bonus song selected';const mobile=$('#mobile-gift');mobile.textContent=data.bonus?'Unwrap '+data.artist+'’s bonus':'Explore the bonus gift';mobile.setAttribute('aria-label',gift.getAttribute('aria-label'));gift.classList.remove('gift-glowing');mobile.classList.remove('gift-glowing')}
 function openGift(){if(guestView()){invite('bonus');return}const {artist,bonus}=selection();const id=bonusVideoIds[artist];modal(`<div class="eyebrow">An artist bonus</div><h2>More from ${artist}</h2>${bonus?`<p><strong>${bonus}</strong></p>${id?'<button class="primary watchbonus">Watch bonus video</button>':'<p class="notice">This bonus video is coming soon.</p>'}`:'<p class="notice">A bonus song has not been selected.</p>'}<button class="ghost closeaction">Back to the room</button>`);dialog.querySelector('.closeaction').onclick=()=>dialog.close();if(id)dialog.querySelector('.watchbonus').onclick=()=>{dialog.close();showBonus(artist,bonus,id)};$('#gift').classList.remove('gift-glowing')}
 function showBonus(artist,title,id){show(selected);activeVideoId=id;$('#detailday').textContent='Bonus song · '+artist;$('#artist').textContent=artist;$('#description').textContent='Enjoy “'+title+'” from '+artist+'.';$('#coverartist').textContent=artist;$('#covertitle').textContent=title;const thumb=$('#thumbnail');thumb.hidden=false;$('#fallback').hidden=true;thumb.alt=artist+' — '+title+' video thumbnail';thumb.dataset.retried='';thumb.onerror=()=>{if(!thumb.dataset.retried){thumb.dataset.retried='1';thumb.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}else{thumb.hidden=true;$('#fallback').hidden=false}};thumb.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';$('#playnotice').textContent='';}
-function renderEggs(){const layer=$('#easter-eggs');layer.innerHTML='';const positions=[[57.5,80,8],[64,82,8],[70.5,80.5,8],[77,82,8],[83.5,80.5,8]];eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const [x,y,w]=positions[index];const object=document.createElement('button');object.className='tree-present'+(egg.day>today?' dim':'');object.style.left=x+'%';object.style.top=y+'%';object.style.width=w+'%';object.style.setProperty('--scene-x',x);object.style.setProperty('--scene-w',w);object.setAttribute('aria-label',egg.artist+' · '+egg.title);object.title=egg.artist+' · '+egg.title;const img=document.createElement('img');img.src='presents/present-'+egg.day+'.webp';img.alt='';object.append(img);object.onclick=()=>show(26+index);layer.append(object)})}
+function renderEggs(){const layer=$('#easter-eggs');layer.innerHTML='';const positions=[[57.5,80,8],[64,82,8],[70.5,80.5,8],[77,82,8],[83.5,80.5,8]];eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const [x,y,w]=positions[index];const object=document.createElement('button');object.className='tree-present'+(egg.day>current?' dim':'');object.style.left=x+'%';object.style.top=y+'%';object.style.width=w+'%';object.style.setProperty('--scene-x',x);object.style.setProperty('--scene-w',w);object.setAttribute('aria-label',egg.artist+' · '+egg.title);object.title=egg.artist+' · '+egg.title;const img=document.createElement('img');img.src='presents/present-'+egg.day+'.webp';img.alt='';object.append(img);object.onclick=()=>show(26+index);layer.append(object)})}
 $('#gift').onclick=()=>openGift();$('#mobile-gift').onclick=()=>{openGift();$('#mobile-gift').classList.remove('gift-glowing')};$('#mobile-close-menu').onclick=()=>$('#songs-toggle').click();$('#insider').onclick=()=>member?accountModal():invite('header');$('#about').onclick=()=>aboutModal();$('#play').onclick=()=>{const id=activeVideoId;if(!id){$('#playnotice').textContent=selected>30?'Video coming soon. Santa’s still wrapping it.':videosReady?'This one’s still warming up. Try again in a minute.':'Hang on, still finding the remote.';return}$('#cover').hidden=true;const frame=$('#video');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';const yt=$('#yt-fallback');yt.href='https://www.youtube.com/watch?v='+id;yt.hidden=false;frame.hidden=false;$('#play').hidden=true;$('#details').hidden=true;$('#playnotice').textContent=''};$('.closemodal').onclick=()=>dialog.close();render();updateBanner();robotInit();startAuth();
 
 document.querySelectorAll('.tip button').forEach(button=>button.onclick=()=>{const p=button.nextElementSibling;p.hidden=!p.hidden;button.setAttribute('aria-expanded',String(!p.hidden))});
@@ -140,8 +141,8 @@ function updateBanner(){
 
 // ---------- Fireside surprises (mantel stockings, butterfly, truck) ----------
 function firesideButton(s,index,inRow){
-  const b=document.createElement('button'),open=s.day<=maxDay,lit=s.day<=today;   // open = can play it; lit = its day has come
-  b.type='button';b.className='fireside '+s.what+(lit?' open':' dim')+(s.day===today?' today':'');
+  const b=document.createElement('button'),open=s.day<=maxDay,lit=s.day<=current;   // open = can play it; lit = the day being explored has reached it
+  b.type='button';b.className='fireside '+s.what+(lit?' open':' dim')+(s.day===current?' today':'');
   const img=document.createElement('img');img.src=s.img;img.alt='';b.append(img);
   const when=`Lights up Dec ${s.day}`;
   if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent=lit?s.artist:when;b.append(c)}
@@ -160,7 +161,7 @@ function renderFireside(){
 // ---------- Santa's List (NightStrike, "The Naughty List") ----------
 // The game logic is naughty-list.js (window.HTRNaughtyList.check): same name, same verdict, special names included.
 function santaBookButton(inRow){
-  const b=document.createElement('button');b.type='button';b.className='fireside santa-book'+(SANTA_BOOK.day>today?' dim':'')+(SANTA_BOOK.day===today?' today':'');if(SANTA_BOOK.day>today)b.dataset.arrive=`Lights up Dec ${SANTA_BOOK.day}`;
+  const b=document.createElement('button');b.type='button';b.className='fireside santa-book'+(SANTA_BOOK.day>current?' dim':'')+(SANTA_BOOK.day===current?' today':'');if(SANTA_BOOK.day>current)b.dataset.arrive=`Lights up Dec ${SANTA_BOOK.day}`;
   const img=document.createElement('img');img.src='fireside/santas-list.webp';img.alt='';b.append(img);
   if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent='Santa’s List';b.append(c)}
   else{b.style.left=SANTA_BOOK.x+'%';b.style.top=SANTA_BOOK.y+'%';b.style.width=SANTA_BOOK.w+'%'}
@@ -271,7 +272,7 @@ function robotInit(){
   layer.innerHTML=`<div class="robot off" id="robot" style="left:${ROBOT_POS.x}%;width:${ROBOT_POS.w}%;--scene-x:${ROBOT_POS.x};--scene-w:${ROBOT_POS.w}">
   <button class="rb-btn" type="button" aria-describedby="rb-bubble">
     <img class="rb-lying" src="robot/lying-0.webp" alt="">
-    <span class="rb-stand" aria-hidden="true"><img class="rb-off" src="robot/stand-off.webp" alt=""><img class="rb-on" src="robot/stand-on.webp" alt=""><img class="rb-head" src="robot/stand-head.webp" alt=""><span class="rb-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="rb-stand" aria-hidden="true"><img class="rb-still" src="robot/vanta-still.webp" alt="">${VANTA_WEBKIT?'<img class="rb-anim" alt="">':'<video class="rb-anim" muted playsinline preload="none" disablepictureinpicture disableremoteplayback><source src="robot/vanta-play.webm" type="video/webm"></video>'}</span>
   </button>
   <span class="rb-bubble" id="rb-bubble" role="status">Who lost the batteries?</span>
 </div><div class="rb-toast" role="status" aria-live="polite"></div>`;
@@ -282,13 +283,14 @@ function robotInit(){
     if(robotState.done){playPerformance(false);return}
     r.classList.add('show-bubble');clearTimeout(r._bt);r._bt=setTimeout(()=>r.classList.remove('show-bubble'),3200);   // phones: tap shows the hint
   });
-  ['robot/stand-on.webp','robot/stand-off.webp','robot/stand-head.webp','robot/lying-4.webp'].forEach(s=>{const i=new Image();i.src=s});
+  ['robot/vanta-still.webp','robot/lying-4.webp'].forEach(s=>{const i=new Image();i.src=s});
   robotState=readLocal(ROBOT_KEY);renderRobot();renderBatteries();
   window.addEventListener('online',()=>{if(member)flushPending()});
 }
 function robotToast(t){const el=$('.rb-toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(robotToastTimer);robotToastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function renderRobot(jolt){
   const r=$('#robot');if(!r||robotBusy)return;
+  if(robotState.done)vantaReady();
   const n=Math.min(4,robotState.found.length);
   r.querySelector('.rb-lying').src=`robot/lying-${robotState.done?4:n}.webp`;
   r.classList.toggle('on',robotState.done);r.classList.toggle('off',!robotState.done);
@@ -362,15 +364,31 @@ async function robotAuthChanged(){
   if(merged.length===BATTERY_DAYS.length&&!done)setTimeout(powerOn,600);
 }
 // The performance
+// iPhone/iPad (every browser there is Safari underneath) and desktop Safari can't show a transparent .webm, so they get the animated .webp copy.
+function vantaReady(){   // start loading the performance (called once all four are in, and when he's already on)
+  const a=$('#robot .rb-anim');if(!a||a.dataset.ready)return;a.dataset.ready='1';
+  if(VANTA_WEBKIT){a._blob=fetch('robot/vanta-play.webp').then(r=>r.ok?r.blob():null).catch(()=>null)}
+  else{a.preload='auto';a.load()}
+}
+async function startVanta(){   // resolves true when the performance is actually playing
+  const a=$('#robot .rb-anim');if(!a)return false;vantaReady();
+  if(VANTA_WEBKIT){const b=await a._blob;if(!b)return false;if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(b);await new Promise(ok=>{a.onload=ok;a.onerror=ok;setTimeout(ok,1500)});return true}
+  try{a.muted=true;a.currentTime=0;await a.play();return true}catch(e){return false}
+}
 function playPerformance(fromLying){
   const r=$('#robot');if(!r||robotBusy)return;
   if(reduceMotion()){renderRobot();robotCard();return}
-  robotBusy=true;r.classList.remove('on','off','jolt','show-bubble');
-  r.querySelector('.rb-lying').src='robot/lying-4.webp';
-  const steps=fromLying?[['charging',800],['rising',700],['flicker',1100],['playing',3600]]:[['flicker',700],['playing',3600]];
-  let t=0;const all=['charging','rising','flicker','playing'];
-  steps.forEach(([c,dur])=>{setTimeout(()=>{r.classList.remove(...all);r.classList.add(c)},t);t+=dur});
-  setTimeout(()=>{r.classList.remove(...all);robotBusy=false;renderRobot();robotCard()},t);
+  robotBusy=true;r.classList.remove('on','off','jolt','show-bubble','playing','charging','rising');
+  r.querySelector('.rb-lying').src='robot/lying-4.webp';vantaReady();
+  const finish=()=>{clearTimeout(r._ft);r.classList.remove('charging','rising','playing');robotBusy=false;renderRobot();robotCard()};
+  const go=async()=>{
+    const ok=await startVanta();
+    if(!ok){finish();return}    // couldn't play: just show him powered on
+    r.classList.remove('charging');r.classList.add('rising','playing');setTimeout(()=>r.classList.remove('rising'),700);
+    const a=r.querySelector('.rb-anim');
+    if(VANTA_WEBKIT)r._ft=setTimeout(finish,12100);else{a.onended=finish;r._ft=setTimeout(finish,14000)}
+  };
+  if(fromLying){r.classList.add('charging');setTimeout(go,800)}else go();
 }
 function robotCard(){
   modal(`<div class="eyebrow">Bonus unlocked</div><h2>Too Loud · Vanta</h2><p>Four batteries, one robot, zero volume knob. Want the song?</p><div class="actions"><button class="primary playbonus">▶ Play “Too Loud”</button><button class="ghost closeaction">Not now</button></div>`);
