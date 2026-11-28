@@ -280,7 +280,7 @@ function robotInit(){
   const r=$('#robot');
   r.querySelector('.rb-btn').addEventListener('click',()=>{
     if(robotBusy)return;
-    if(robotState.done){playPerformance(false);return}
+    if(robotState.done){robotCard();return}
     r.classList.add('show-bubble');clearTimeout(r._bt);r._bt=setTimeout(()=>r.classList.remove('show-bubble'),3200);   // phones: tap shows the hint
   });
   ['robot/vanta-still.webp','robot/lying-4.webp'].forEach(s=>{const i=new Image();i.src=s});
@@ -290,11 +290,11 @@ function robotInit(){
 function robotToast(t){const el=$('.rb-toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(robotToastTimer);robotToastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function renderRobot(jolt){
   const r=$('#robot');if(!r||robotBusy)return;
-  if(robotState.done)vantaReady();
+  if(robotState.done)vantaLoop();
   const n=Math.min(4,robotState.found.length);
   r.querySelector('.rb-lying').src=`robot/lying-${robotState.done?4:n}.webp`;
   r.classList.toggle('on',robotState.done);r.classList.toggle('off',!robotState.done);
-  r.querySelector('.rb-btn').setAttribute('aria-label',robotState.done?'Vanta’s robot, powered on. Tap for an encore.':`Vanta’s robot, powered off. ${n} of 4 batteries installed.`);
+  r.querySelector('.rb-btn').setAttribute('aria-label',robotState.done?'Vanta’s robot, powered on and playing. Tap to pick a song.':`Vanta’s robot, powered off. ${n} of 4 batteries installed.`);
   if(jolt&&!reduceMotion()){r.classList.remove('jolt');void r.offsetWidth;r.classList.add('jolt')}
 }
 function renderBatteries(){
@@ -370,28 +370,34 @@ function vantaReady(){   // start loading the performance (called once all four 
   if(VANTA_WEBKIT){a._blob=fetch('robot/vanta-play.webp').then(r=>r.ok?r.blob():null).catch(()=>null)}
   else{a.preload='auto';a.load()}
 }
-async function startVanta(){   // resolves true when the performance is actually playing
+async function startVanta(){   // starts the looping performance; resolves true once it's actually playing
   const a=$('#robot .rb-anim');if(!a)return false;vantaReady();
-  if(VANTA_WEBKIT){const b=await a._blob;if(!b)return false;if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(b);await new Promise(ok=>{a.onload=ok;a.onerror=ok;setTimeout(ok,1500)});return true}
-  try{a.muted=true;a.currentTime=0;await a.play();return true}catch(e){return false}
+  if(VANTA_WEBKIT){if(a.src)return true;const b=await a._blob;if(!b)return false;a.src=URL.createObjectURL(b);await new Promise(ok=>{a.onload=ok;a.onerror=ok;setTimeout(ok,1500)});return true}
+  try{a.muted=true;a.loop=true;await a.play();return true}catch(e){return false}
 }
-function playPerformance(fromLying){
+function vantaLoop(){   // powered on: he plays on a loop, silently (still picture if motion is reduced or the video can't play)
+  const r=$('#robot');if(!r||robotBusy||reduceMotion()||r.classList.contains('playing'))return;
+  startVanta().then(ok=>{if(ok&&robotState.done&&!robotBusy)r.classList.add('playing')});
+  if(!r._io&&'IntersectionObserver' in window&&!VANTA_WEBKIT){   // save phone batteries: pause while he's scrolled out of view
+    r._io=new IntersectionObserver(es=>{const v=r.querySelector('.rb-anim');if(!v||!r.classList.contains('playing'))return;es[0].isIntersecting?v.play().catch(()=>{}):v.pause()});r._io.observe(r);
+  }
+}
+function playPerformance(fromLying){   // the moment the fourth battery goes in
   const r=$('#robot');if(!r||robotBusy)return;
   if(reduceMotion()){renderRobot();robotCard();return}
   robotBusy=true;r.classList.remove('on','off','jolt','show-bubble','playing','charging','rising');
   r.querySelector('.rb-lying').src='robot/lying-4.webp';vantaReady();
-  const finish=()=>{clearTimeout(r._ft);r.classList.remove('charging','rising','playing');robotBusy=false;renderRobot();robotCard()};
-  const go=async()=>{
+  r.classList.add('charging');
+  setTimeout(async()=>{
     const ok=await startVanta();
-    if(!ok){finish();return}    // couldn't play: just show him powered on
-    r.classList.remove('charging');r.classList.add('rising','playing');setTimeout(()=>r.classList.remove('rising'),700);
-    const a=r.querySelector('.rb-anim');
-    if(VANTA_WEBKIT)r._ft=setTimeout(finish,12100);else{a.onended=finish;r._ft=setTimeout(finish,14000)}
-  };
-  if(fromLying){r.classList.add('charging');setTimeout(go,800)}else go();
+    r.classList.remove('charging');robotBusy=false;renderRobot();
+    if(ok){r.classList.add('rising','playing');setTimeout(()=>r.classList.remove('rising'),700)}
+    setTimeout(()=>{if(!dialog.open)robotCard()},ok?6000:300);   // let him get going, then ask what to play
+  },800);
 }
 function robotCard(){
-  modal(`<div class="eyebrow">Bonus unlocked</div><h2>Too Loud · Vanta</h2><p>Four batteries, one robot, zero volume knob. Want the song?</p><div class="actions"><button class="primary playbonus">▶ Play “Too Loud”</button><button class="ghost closeaction">Not now</button></div>`);
+  modal(`<div class="eyebrow">He’s alive</div><h2>Vanta’s robot is on</h2><p>Four batteries, one robot, zero volume knob. What’s he playing?</p><div class="actions"><button class="primary pick-bni">▶ Batteries Not Included</button><button class="primary pick-tl">▶ Too Loud</button><button class="ghost closeaction">Not now</button></div>`);
   dialog.querySelector('.closeaction').onclick=()=>dialog.close();
-  dialog.querySelector('.playbonus').onclick=()=>{dialog.close();showBonus('Vanta','Too Loud',bonusVideoIds['Vanta'])};
+  dialog.querySelector('.pick-bni').onclick=()=>{dialog.close();show(songs.findIndex(s=>s[0]==='Vanta')+1)};
+  dialog.querySelector('.pick-tl').onclick=()=>{dialog.close();showBonus('Vanta','Too Loud',bonusVideoIds['Vanta'])};
 }
