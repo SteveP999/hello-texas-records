@@ -37,13 +37,16 @@ const fireside=[
 {day:14,artist:'Velvet Static',  title:'Hit the Peak',               id:'mZ-_JQdR29k',img:'fireside/velvet-static.webp',  x:13.4,y:46.6,w:5.6,   what:'stocking'},
 {day:18,artist:'BENDER',         title:'Nothing Left in These Lungs',id:'',           img:'fireside/bender.webp',         x:40.3,y:46.6,w:5.6,   what:'stocking'},
 {day:22,artist:'Stephen Parsons',title:'Enjoy the Ride',             id:'',           img:'fireside/stephen-parsons.webp',x:12.6,y:75.5,w:10.5,what:'truck'}];
+// Santa's List book (NightStrike game): on the floor at the right end of the hearth; guests from Dec 15.
+const SANTA_BOOK={day:15,x:42.6,y:73.5,w:4.6};
+const santaChecked={};   // names checked this visit -> "Checked it twice."
 const bonusVideoIds={'PULSE7':'1vS9V5XWL34','Ivey Wilder':'mDsZ8pSADSE','Lori Hayes':'ngkxU-BjJIM','Sawyer Price':'Oc64NmV4Nko','Harlan Rhodes':'mlcc5b50KJ8','Vincent Cole':'ZFJsBPMDdR0','Night Shift':'8lA1sOPqRCw','The Brightons':'smE2f1v082g','Avery Ivey':'Q9NzKjGDa5E','Hello Texas':'UGzt6yG8ohE','Hill Country Line':'1_WL4ipRdsI','Vanta':'nQY5aimo9pU','Bailey Wade':'nZepmSyCRDY'};
 const artistLogos={'Night Shift':'logos/night-shift-supplied.webp','Sawyer Price':'logos/sawyer-price.webp','Vincent Cole':'logos/vincent-cole.webp','The Brightons':'logos/brightons.webp','Quincy Cade':'logos/quincy-qc-custom.webp','Vanta':'logos/vanta-logo-trim.webp','Daniel Kincaid':'logos/daniel-kincaid-logo.webp','PULSE7':'logos/pulse7-logo-trim.webp','Twyla Tate':'logos/twyla-tate-logo.webp','Harlan Rhodes':'logos/harlan-rhodes-logo-trim.webp','Darrell Clayborn':'logos/darrell-clayborn-logo.webp','NightStrike':'logos/nightstrike-logo-trim.webp','Skyline Theory':'logos/skyline-theory-logo-trim.webp','Bailey Wade':'logos/bailey-wade-logo.webp','Ivey Wilder':'logos/ivey-two-line.webp','Quiet Damage':'logos/quiet-damage-clear.webp','Riven Ashton':'logos/riven-ashton-logo.webp','Hello Texas':'logos/hello-texas-large.webp','Avery Ivey':'logos/avery-ivey-logo.webp','Rio Valencia':'logos/rio-rv.webp','The Long Weekend':'logos/long-weekend-supplied.webp','Elliott Kessler':'logos/elliott-ek.webp','Lori Hayes':'logos/lori-supplied.webp','Taylor Martin':'logos/taylor-supplied.webp','Hill Country Line':'logos/hill-country-supplied.webp','Western Fires':'logos/western-fires-wf.webp','Brent Alan':'logos/brent-alan-custom.webp'};
 const outlinedArtists=new Set(['Night Shift','Vanta','PULSE7','Skyline Theory','Harlan Rhodes','NightStrike','Ivey Wilder']);
 let today=releaseDay(), member=null, maxDay=today, current=Math.max(1,today), selected=current, activeVideoId=null, opened=new Set(), videos={};const $=s=>document.querySelector(s),wrap=$('#ornaments'),overlay=$('#overlay'),dialog=$('#dialog');
 function initials(s){return s.split(/\s+/).filter(x=>!['The','and','&'].includes(x)).map(x=>x[0]).join('').slice(0,3).toUpperCase()}
 const pts=[[56,68],[64,68],[72,68],[80,68],[88,68],[58,58],[65,58],[72,58],[79,58],[86,58],[60,48],[66,48],[72,48],[78,48],[84,48],[63,38],[69,38],[75,38],[81,38],[66,28],[72,28],[78,28],[68,18],[76,18]];
-function render(){wrap.innerHTML='';for(let i=1;i<=25;i++){const b=document.createElement('button');b.className='ornament '+(i===25?'star ':'')+(i<current?'done ':'')+(i===current?'current ':'');const p=i===25?[73.5,3.5]:pts[i-1];b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.style.setProperty('--scene-x',p[0]);const revealed=i<current||opened.has(i);const logo=artistLogos[songs[i-1][0]];if(i<=24){b.classList.add('artist-ornament','artist-'+i);const outlined=true;if(outlined)b.classList.add('outline-logo');if(songs[i-1][0]==='Rio Valencia')b.classList.add('rio-round');const paths=['M50 17 C18 17 5 32 8 49 C11 64 35 74 50 96 C65 74 89 64 92 49 C95 32 82 17 50 17 Z','M50 17 C26 17 10 31 10 54 C10 77 27 93 50 93 C73 93 90 77 90 54 C90 31 74 17 50 17 Z','M50 17 C38 24 20 27 19 41 C5 48 7 63 22 70 C20 80 35 81 39 88 C43 98 57 98 61 88 C65 81 80 80 78 70 C93 63 95 48 81 41 C80 27 62 24 50 17 Z','M50 17 C30 20 10 31 10 51 C10 69 30 79 50 96 C70 79 90 69 90 51 C90 31 70 20 50 17 Z','M50 17 C35 30 17 42 17 59 C17 76 35 83 50 96 C65 83 83 76 83 59 C83 42 65 30 50 17 Z','M50 17 C25 20 9 33 12 52 C15 73 37 80 50 96 C63 80 85 73 88 52 C91 33 75 20 50 17 Z','M50 17 C34 22 14 30 13 49 C12 68 32 78 50 96 C68 78 88 68 87 49 C86 30 66 22 50 17 Z','M50 17 C28 17 12 34 12 55 C12 77 28 92 50 92 C72 92 88 77 88 55 C88 34 72 17 50 17 Z','M50 17 C35 26 15 32 15 48 C15 67 35 78 50 96 C65 78 85 67 85 48 C85 32 65 26 50 17 Z','M50 17 C38 22 20 23 19 39 C8 47 10 64 23 71 C24 85 40 86 50 96 C60 86 76 85 77 71 C90 64 92 47 81 39 C80 23 62 22 50 17 Z'];const colors=[['#ba77d3','#562665'],['#85c8bf','#215956'],['#e37b6d','#7e2634'],['#fff09a','#d4a023'],['#9fb4e6','#223b70'],['#ffe99d','#bb7b25'],['#aabbd6','#202f48'],['#704e4b','#271925'],['#384467','#11152d'],['#e5afd3','#5a214f']];const face=document.createElement('span');face.className='ornament-face';face.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="shine-${i}" cx="30%" cy="25%" r="80%"><stop stop-color="${colors[(i-1)%colors.length][0]}"/><stop offset="1" stop-color="${colors[(i-1)%colors.length][1]}"/></radialGradient></defs><path d="${songs[i-1][0]==='Rio Valencia'?paths[1]:paths[(i-1)%paths.length]}" fill="url(#shine-${i})" stroke="#e8ca82" stroke-width="2.5"/><path d="M41 17 L43 10 L57 10 L59 17 Z" fill="#d7b568" stroke="#ffe5a0" stroke-width="2"/><circle cx="50" cy="6" r="4" fill="none" stroke="#e8ca82" stroke-width="2"/></svg>`;b.append(face);b.classList.add(i>current?'artist-upcoming':i===current?'artist-today':'artist-revealed');if(outlined){if(logo){const img=document.createElement('img');img.src=(!revealed && songs[i-1][0]!=='Night Shift')?'logos/sil-'+songs[i-1][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.webp':logo;img.alt='';b.append(img)}else{const monogram=document.createElement('span');monogram.className='outline-monogram';monogram.textContent=initials(songs[i-1][0]);b.append(monogram)}if(!revealed){b.classList.add('logo-unlit');const number=document.createElement('span');number.className='outline-number';number.textContent=i;b.append(number)}else b.classList.add('logo-lit')}else if(i<current&&logo){const img=document.createElement('img');img.src=logo;img.alt='';b.append(img)}else if(i<current){const monogram=document.createElement('span');monogram.className='ornament-monogram';monogram.textContent=initials(songs[i-1][0]);b.append(monogram)}else{const number=document.createElement('span');number.className='ornament-number';number.textContent=i;b.append(number)}if(i<current)b.title=songs[i-1][0]}else{if(opened.has(25)){const img=document.createElement('img');img.src='logos/htr-logo.webp';img.alt='';img.className='star-logo';b.append(img)}else{b.textContent='25'}}b.setAttribute('aria-label',i===25?'Christmas Day finale':`December ${i}${revealed?' · '+songs[i-1][0]:''}`);if(i>maxDay){b.classList.add('locked');b.setAttribute('aria-disabled','true')}b.onclick=()=>i>maxDay?invite('day',i):show(i);wrap.append(b)}renderEggs();renderFireside();$('#daylabel').textContent='December '+current;$('#prev').disabled=current===1;$('#next').disabled=current>=Math.max(1,maxDay);$('#prev').disabled=current===1||maxDay<1;updateGift(false);}
+function render(){wrap.innerHTML='';for(let i=1;i<=25;i++){const b=document.createElement('button');b.className='ornament '+(i===25?'star ':'')+(i<current?'done ':'')+(i===current?'current ':'');const p=i===25?[73.5,3.5]:pts[i-1];b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.style.setProperty('--scene-x',p[0]);const revealed=i<current||opened.has(i);const logo=artistLogos[songs[i-1][0]];if(i<=24){b.classList.add('artist-ornament','artist-'+i);const outlined=true;if(outlined)b.classList.add('outline-logo');if(songs[i-1][0]==='Rio Valencia')b.classList.add('rio-round');const paths=['M50 17 C18 17 5 32 8 49 C11 64 35 74 50 96 C65 74 89 64 92 49 C95 32 82 17 50 17 Z','M50 17 C26 17 10 31 10 54 C10 77 27 93 50 93 C73 93 90 77 90 54 C90 31 74 17 50 17 Z','M50 17 C38 24 20 27 19 41 C5 48 7 63 22 70 C20 80 35 81 39 88 C43 98 57 98 61 88 C65 81 80 80 78 70 C93 63 95 48 81 41 C80 27 62 24 50 17 Z','M50 17 C30 20 10 31 10 51 C10 69 30 79 50 96 C70 79 90 69 90 51 C90 31 70 20 50 17 Z','M50 17 C35 30 17 42 17 59 C17 76 35 83 50 96 C65 83 83 76 83 59 C83 42 65 30 50 17 Z','M50 17 C25 20 9 33 12 52 C15 73 37 80 50 96 C63 80 85 73 88 52 C91 33 75 20 50 17 Z','M50 17 C34 22 14 30 13 49 C12 68 32 78 50 96 C68 78 88 68 87 49 C86 30 66 22 50 17 Z','M50 17 C28 17 12 34 12 55 C12 77 28 92 50 92 C72 92 88 77 88 55 C88 34 72 17 50 17 Z','M50 17 C35 26 15 32 15 48 C15 67 35 78 50 96 C65 78 85 67 85 48 C85 32 65 26 50 17 Z','M50 17 C38 22 20 23 19 39 C8 47 10 64 23 71 C24 85 40 86 50 96 C60 86 76 85 77 71 C90 64 92 47 81 39 C80 23 62 22 50 17 Z'];const colors=[['#ba77d3','#562665'],['#85c8bf','#215956'],['#e37b6d','#7e2634'],['#fff09a','#d4a023'],['#9fb4e6','#223b70'],['#ffe99d','#bb7b25'],['#aabbd6','#202f48'],['#704e4b','#271925'],['#384467','#11152d'],['#e5afd3','#5a214f']];const face=document.createElement('span');face.className='ornament-face';face.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="shine-${i}" cx="30%" cy="25%" r="80%"><stop stop-color="${colors[(i-1)%colors.length][0]}"/><stop offset="1" stop-color="${colors[(i-1)%colors.length][1]}"/></radialGradient></defs><path d="${songs[i-1][0]==='Rio Valencia'?paths[1]:paths[(i-1)%paths.length]}" fill="url(#shine-${i})" stroke="#e8ca82" stroke-width="2.5"/><path d="M41 17 L43 10 L57 10 L59 17 Z" fill="#d7b568" stroke="#ffe5a0" stroke-width="2"/><circle cx="50" cy="6" r="4" fill="none" stroke="#e8ca82" stroke-width="2"/></svg>`;b.append(face);b.classList.add(i>current?'artist-upcoming':i===current?'artist-today':'artist-revealed');if(outlined){if(logo){const img=document.createElement('img');img.src=(!revealed && songs[i-1][0]!=='Night Shift')?'logos/sil-'+songs[i-1][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.webp':logo;img.alt='';b.append(img)}else{const monogram=document.createElement('span');monogram.className='outline-monogram';monogram.textContent=initials(songs[i-1][0]);b.append(monogram)}if(!revealed){b.classList.add('logo-unlit');const number=document.createElement('span');number.className='outline-number';number.textContent=i;b.append(number)}else b.classList.add('logo-lit')}else if(i<current&&logo){const img=document.createElement('img');img.src=logo;img.alt='';b.append(img)}else if(i<current){const monogram=document.createElement('span');monogram.className='ornament-monogram';monogram.textContent=initials(songs[i-1][0]);b.append(monogram)}else{const number=document.createElement('span');number.className='ornament-number';number.textContent=i;b.append(number)}if(i<current)b.title=songs[i-1][0]}else{if(opened.has(25)){const img=document.createElement('img');img.src='logos/htr-logo.webp';img.alt='';img.className='star-logo';b.append(img)}else{b.textContent='25'}}b.setAttribute('aria-label',i===25?'Christmas Day finale':`December ${i}${revealed?' · '+songs[i-1][0]:''}`);if(i>maxDay){b.classList.add('locked');b.setAttribute('aria-disabled','true')}b.onclick=()=>i>maxDay?invite('day',i):show(i);wrap.append(b)}renderEggs();renderFireside();renderSantaBook();$('#daylabel').textContent='December '+current;$('#prev').disabled=current===1;$('#next').disabled=current>=Math.max(1,maxDay);$('#prev').disabled=current===1||maxDay<1;updateGift(false);}
 function stopVideo(){$('#yt-fallback').hidden=true;const frame=$('#video');frame.src='about:blank';frame.hidden=true;$('#cover').hidden=false;$('#play').hidden=false}
 function show(i){$('#idle-screen').hidden=true;$('#song-menu').hidden=true;$('#welcome').hidden=false;$('#songs-toggle').setAttribute('aria-expanded','false');stopVideo();$('#details').hidden=false;selected=i;opened.add(i);render();updateGift(true);let [a,t]=i>30?[fireside[i-31].artist,fireside[i-31].title]:i>25?[eggs[i-26].artist,eggs[i-26].title]:songs[i-1];const id=i>30?(fireside[i-31].id||null):(videos[videoKey(i)]||null);activeVideoId=id;const thumb=$('#thumbnail');thumb.hidden=!id;$('#fallback').hidden=!!id;thumb.alt=a+' — '+t+' video thumbnail';thumb.onerror=()=>{if(!thumb.dataset.retried){thumb.dataset.retried='1';thumb.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}else{thumb.hidden=true;$('#fallback').hidden=false}};thumb.dataset.retried='';thumb.src=id?'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg':'';$('#coverartist').textContent=a;$('#covertitle').textContent=t;$('#artist').textContent=a;$('#detailday').textContent=i>30?'Fireside surprise · December '+fireside[i-31].day:i>25?'Christmas surprise · Meet the artist':'December '+i+' · '+(i===25?'The Christmas Day finale':'Meet the artist');$('#description').textContent=i>30?'Not a Christmas song. Hung by the chimney with care anyway. Meet '+a+' and “'+t+'.”':i===25?'The artists of Hello Texas Records come together for the grand finale of Hello, Christmas.':'Discover “'+t+'” from '+a+', part of the Hello Texas Records Christmas collection.';$('#playnotice').textContent='';overlay.hidden=false;$('#close').focus()}
 function modal(html){$('#dialogbody').innerHTML=html;dialog.showModal()}
@@ -140,4 +143,75 @@ function renderFireside(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
   if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=maxDay)wall.append(firesideButton(s,i,false))})}
   if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=maxDay).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
+}
+
+// ---------- Santa's List (NightStrike, "The Naughty List") ----------
+// The game logic is naughty-list.js (window.HTRNaughtyList.check): same name, same verdict, special names included.
+function santaBookButton(inRow){
+  const b=document.createElement('button');b.type='button';b.className='fireside santa-book'+(SANTA_BOOK.day===today?' today':'');
+  const img=document.createElement('img');img.src='fireside/santas-list.webp';img.alt='';b.append(img);
+  if(inRow){const c=document.createElement('span');c.className='fs-cap';c.textContent='Santa’s List';b.append(c)}
+  else{b.style.left=SANTA_BOOK.x+'%';b.style.top=SANTA_BOOK.y+'%';b.style.width=SANTA_BOOK.w+'%'}
+  b.title='Santa’s List';b.setAttribute('aria-label','Santa’s List: check a name');
+  b.onclick=()=>openSantaBook(b);
+  return b;
+}
+function renderSantaBook(){
+  const wall=$('#fireside'),row=$('#mobile-fireside');
+  if(!window.HTRNaughtyList||SANTA_BOOK.day>maxDay)return;
+  if(wall)wall.append(santaBookButton(false));
+  if(row){row.append(santaBookButton(true));row.parentElement.hidden=false}
+}
+function openSantaBook(opener){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ov=document.createElement('div');ov.className='santa-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','santa-title');
+  ov.innerHTML=`<div class="santa-sheet" data-page="left">
+  <button class="santa-x" type="button" aria-label="Close Santa’s List and return to the room">×</button>
+  <div class="santa-page santa-left">
+    <p class="santa-eyebrow">NightStrike presents</p>
+    <h2 class="santa-title" id="santa-title">Santa’s List</h2>
+    <p class="santa-sub">Santa’s list leaked. Type a name and find out where they landed.</p>
+    <form class="santa-form" novalidate>
+      <label class="santa-label" for="santa-name">Whose name are we checking?</label>
+      <input class="santa-input" id="santa-name" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Your name, or somebody else’s">
+      <button class="santa-btn" type="submit">Check the list</button>
+    </form>
+    <p class="santa-error" aria-live="polite"></p>
+    <button class="santa-link santa-back" type="button">Back to the room</button>
+  </div>
+  <div class="santa-page santa-right" aria-live="polite">
+    <p class="santa-wait">The verdict goes here. Santa’s pen is ready.</p>
+  </div>
+</div>`;
+  document.body.append(ov);document.body.classList.add('santa-open');
+  const book=ov.querySelector('.santa-sheet'),form=ov.querySelector('form'),input=ov.querySelector('input'),err=ov.querySelector('.santa-error'),right=ov.querySelector('.santa-right');
+  function close(){ov.remove();document.body.classList.remove('santa-open');document.removeEventListener('keydown',onKey);if(opener&&opener.focus)opener.focus()}
+  function onKey(e){if(e.key==='Escape')close()}
+  function page(p){book.dataset.page=p}
+  function again(){input.value='';err.textContent='';page('left');input.focus()}
+  function verdict(res,who){
+    right.innerHTML='';
+    const n=document.createElement('p');n.className='santa-checked';n.textContent='Checked: '+who;
+    const s=document.createElement('span');s.className='santa-stamp santa-v-'+res.verdict+(reduce?'':' santa-thud');s.textContent=res.label;
+    const l=document.createElement('p');l.className='santa-line';l.textContent=res.line;
+    const tw=document.createElement('p');tw.className='santa-twice';tw.textContent='Checked it twice. Same answer.';tw.hidden=!santaChecked[res.key];santaChecked[res.key]=true;
+    const acts=document.createElement('div');acts.className='santa-actions';
+    const a=document.createElement('button');a.type='button';a.className='santa-btn';a.textContent='Check another name';a.onclick=again;
+    const p=document.createElement('button');p.type='button';p.className='santa-link';p.textContent='▶ Play The Naughty List · NightStrike';
+    p.onclick=()=>{close();show(15)};
+    acts.append(a,p);right.append(n,s,l,tw,acts);
+  }
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const who=input.value.trim(),res=window.HTRNaughtyList.check(who);
+    if(res.error){err.textContent=res.error;input.focus();return}
+    err.textContent='';input.blur();page('right');
+    if(reduce){verdict(res,who);return}
+    right.innerHTML='<p class="santa-wait">Checking the list…</p>';
+    setTimeout(()=>verdict(res,who),650);
+  });
+  ov.querySelector('.santa-x').onclick=close;ov.querySelector('.santa-back').onclick=close;
+  ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  document.addEventListener('keydown',onKey);
+  setTimeout(()=>input.focus(),50);
 }
