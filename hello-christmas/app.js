@@ -28,7 +28,7 @@ const eggs=[
 {day:12,artist:'Daniel Kincaid',title:'This Time Next Christmas',bonus:'I Was a Song?',icon:'🟢',label:'Christmas wreath',x:96,y:14},
 {day:16,artist:'Cheap Silver',title:'All I Got Was Trouble',bonus:'I’m a Fool',icon:'🌿',label:'mistletoe',x:64,y:7},
 {day:20,artist:'Avery Ivey',title:'My Favorite Kind of Christmas',bonus:'Wildflower',icon:'☕☕',label:'two cups of coffee',x:88,y:73}];
-// Fireside surprises: six artists who aren't on the Christmas album. Guests see each one appear on its day (like the presents); Insiders see all.
+// Fireside surprises: six artists who aren't on the Christmas album. Each appears on its own day for everyone (Insiders included).
 // x/y/w are % of the room picture. id:'' = video coming soon.
 const fireside=[
 {day:2, artist:'Parsons Cross',  title:'Touching Heaven',            id:'kT4DwGIQ-7g',img:'fireside/parsons-cross.webp',  x:7.7, y:46.6,w:5.6,   what:'stocking'},
@@ -37,7 +37,7 @@ const fireside=[
 {day:14,artist:'Velvet Static',  title:'Hit the Peak',               id:'mZ-_JQdR29k',img:'fireside/velvet-static.webp',  x:13.4,y:46.6,w:5.6,   what:'stocking'},
 {day:18,artist:'BENDER',         title:'Nothing Left in These Lungs',id:'',           img:'fireside/bender.webp',         x:40.3,y:46.6,w:5.6,   what:'stocking'},
 {day:22,artist:'Stephen Parsons',title:'Enjoy the Ride',             id:'',           img:'fireside/stephen-parsons.webp',x:12.6,y:75.5,w:10.5,what:'truck'}];
-// Santa's List book (NightStrike game): on the floor at the right end of the hearth; guests from Dec 15.
+// Santa's List book (NightStrike game): on the floor at the right end of the hearth; appears Dec 15 for everyone.
 const SANTA_BOOK={day:15,x:48.9,y:73.5,w:4.6};
 const santaChecked={};   // names checked this visit -> "Checked it twice."
 const bonusVideoIds={'PULSE7':'1vS9V5XWL34','Ivey Wilder':'mDsZ8pSADSE','Lori Hayes':'ngkxU-BjJIM','Sawyer Price':'Oc64NmV4Nko','Harlan Rhodes':'mlcc5b50KJ8','Vincent Cole':'ZFJsBPMDdR0','Night Shift':'8lA1sOPqRCw','The Brightons':'smE2f1v082g','Avery Ivey':'Q9NzKjGDa5E','Hello Texas':'UGzt6yG8ohE','Hill Country Line':'1_WL4ipRdsI','Vanta':'nQY5aimo9pU','Bailey Wade':'nZepmSyCRDY'};
@@ -59,7 +59,7 @@ $('#gift').onclick=()=>openGift();$('#mobile-gift').onclick=()=>{openGift();$('#
 
 document.querySelectorAll('.tip button').forEach(button=>button.onclick=()=>{const p=button.nextElementSibling;p.hidden=!p.hidden;button.setAttribute('aria-expanded',String(!p.hidden))});
 
-$('#songs-toggle').onclick=()=>{const menu=$('#song-menu');const opening=menu.hidden;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;menu.hidden=!opening;$('#welcome').hidden=opening;$('#songs-toggle').setAttribute('aria-expanded',String(opening));if(opening){const list=$('#song-list');list.innerHTML='';const available=songs.map((song,index)=>({song,day:index+1})).filter(({day})=>day<=25&&(day<current||opened.has(day)));$('#song-empty').hidden=available.length>0;for(const {song,day} of available){const button=document.createElement('button');button.textContent=`December ${day} · ${song[0]} — ${song[1]}`;button.onclick=()=>show(day);list.append(button)}const label=document.createElement('p');label.textContent='Gift songs available so far';list.append(label);eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const button=document.createElement('button');button.textContent=`December ${egg.day} surprise · ${egg.artist} — ${egg.title}`;button.onclick=()=>show(26+index);list.append(button)});let fsLabel=false;fireside.forEach((s,index)=>{if(s.day>maxDay)return;if(!fsLabel){const l=document.createElement('p');l.textContent='Fireside surprises';list.append(l);fsLabel=true}const b=document.createElement('button');b.textContent=`December ${s.day} · ${s.artist} — ${s.title}`;b.onclick=()=>show(31+index);list.append(b)});$('#song-empty').hidden=available.length>0}};
+$('#songs-toggle').onclick=()=>{const menu=$('#song-menu');const opening=menu.hidden;stopVideo();overlay.hidden=true;$('#idle-screen').hidden=false;menu.hidden=!opening;$('#welcome').hidden=opening;$('#songs-toggle').setAttribute('aria-expanded',String(opening));if(opening){const list=$('#song-list');list.innerHTML='';const available=songs.map((song,index)=>({song,day:index+1})).filter(({day})=>day<=25&&(day<current||opened.has(day)));$('#song-empty').hidden=available.length>0;for(const {song,day} of available){const button=document.createElement('button');button.textContent=`December ${day} · ${song[0]} — ${song[1]}`;button.onclick=()=>show(day);list.append(button)}const label=document.createElement('p');label.textContent='Gift songs available so far';list.append(label);eggs.forEach((egg,index)=>{if(egg.day>maxDay)return;const button=document.createElement('button');button.textContent=`December ${egg.day} surprise · ${egg.artist} — ${egg.title}`;button.onclick=()=>show(26+index);list.append(button)});let fsLabel=false;fireside.forEach((s,index)=>{if(s.day>today)return;if(!fsLabel){const l=document.createElement('p');l.textContent='Fireside surprises';list.append(l);fsLabel=true}const b=document.createElement('button');b.textContent=`December ${s.day} · ${s.artist} — ${s.title}`;b.onclick=()=>show(31+index);list.append(b)});$('#song-empty').hidden=available.length>0}};
 
 // ---------- HTR Insider (existing htr-fans Firebase login) ----------
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -128,7 +128,7 @@ function updateBanner(){
 
 // ---------- Fireside surprises (mantel stockings, butterfly, truck) ----------
 function firesideButton(s,index,inRow){
-  const b=document.createElement('button'),open=s.day<=maxDay;
+  const b=document.createElement('button'),open=s.day<=today;
   b.type='button';b.className='fireside '+s.what+(open?' open':' waiting')+(s.day===today?' today':'');
   const img=document.createElement('img');img.src=s.img;img.alt='';b.append(img);
   const when=`Arriving Dec ${s.day}`;
@@ -141,8 +141,8 @@ function firesideButton(s,index,inRow){
 }
 function renderFireside(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
-  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=maxDay)wall.append(firesideButton(s,i,false))})}
-  if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=maxDay).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
+  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=today)wall.append(firesideButton(s,i,false))})}
+  if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=today).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
 }
 
 // ---------- Santa's List (NightStrike, "The Naughty List") ----------
@@ -158,7 +158,7 @@ function santaBookButton(inRow){
 }
 function renderSantaBook(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
-  if(!window.HTRNaughtyList||SANTA_BOOK.day>maxDay)return;
+  if(!window.HTRNaughtyList||SANTA_BOOK.day>today)return;
   if(wall)wall.append(santaBookButton(false));
   if(row){row.append(santaBookButton(true));row.parentElement.hidden=false}
 }
