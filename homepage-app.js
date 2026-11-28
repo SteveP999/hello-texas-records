@@ -114,23 +114,19 @@ function buildArtistImage(artist) {
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 async function loadRadio() {
-
   try {
-
     const response = await fetch('radio-data.json?cb=' + Date.now());
     const _raw = await response.json();
-    const songs = Array.isArray(_raw) ? _raw
-      : (((_raw && _raw.stations && (_raw.stations.find(s => s.id === 'open-road') || _raw.stations[0])) || {}).tracks || [])
-          .map(t => Object.assign({}, t, { audioFile: t.audio || t.audioFile || '', coverImage: t.cover || t.coverImage || '' }));
-
-    console.log('Radio data loaded:', songs.length);
-
-    buildRadio(songs);
-
+    if (Array.isArray(_raw)) { buildRadio(_raw.map(normalizeRadioTrack)); return; }
+    radioStations = ((_raw && _raw.stations) || []).filter(s => (s.tracks || []).some(t => t.audio || t.audioFile));
+    radioStationIdx = Math.max(0, radioStations.findIndex(s => s.id === 'open-road'));
+    const countEl = document.getElementById('radio-station-count');
+    if (countEl && radioStations.length) countEl.textContent = radioStations.length;
+    renderRadioStation();
+    buildRadio(currentStationSongs());
+    console.log('Radio data loaded:', radioStations.length, 'stations,', radioTracks.length, 'tracks on', (radioStations[radioStationIdx] || {}).name);
   } catch (err) {
-
     console.error('Failed to load radio data:', err);
-
   }
 }
 
@@ -425,3 +421,59 @@ if (barPlay) barPlay.addEventListener('click', () => {
     barPlay.innerHTML = '&#9654; Play';
   }
 });
+
+// ─────────────────────────────────────────────────────────────
+// HTR RADIO CHANNEL CHANGER (homepage). Stations come from radio-data.json (published by HTR Studio).
+// ─────────────────────────────────────────────────────────────
+var radioStations = [];
+var radioStationIdx = 0;
+function normalizeRadioTrack(t) {
+  return Object.assign({}, t, { audioFile: t.audio || t.audioFile || '', coverImage: t.cover || t.coverImage || '' });
+}
+function currentStationSongs() {
+  const s = radioStations[radioStationIdx];
+  return s ? (s.tracks || []).map(normalizeRadioTrack) : [];
+}
+function renderRadioStation() {
+  const s = radioStations[radioStationIdx]; if (!s) return;
+  const name = document.getElementById('radio-ch-name'), tag = document.getElementById('radio-ch-tag'), art = document.getElementById('radio-ch-art');
+  if (name) name.textContent = s.name || s.shortName || 'HTR Radio';
+  if (tag) tag.textContent = s.tagline || '';
+  if (art) {
+    if (s.art) {
+      art.onerror = () => { art.hidden = true; };
+      art.onload = () => { art.hidden = false; };
+      art.src = /^https?:/.test(s.art) ? s.art : 'https://htr-radio.hellotexasrecords.com/' + s.art.replace(/^\/+/, '');
+    } else art.hidden = true;
+  }
+  const artistEl = document.getElementById('bottom-radio-artist');
+  if (artistEl && radioAudio.paused && !radioAudio.getAttribute('src')) artistEl.textContent = s.name || 'HTR Radio';
+}
+function changeRadioStation(step) {
+  if (radioStations.length < 2) return;
+  const wasPlaying = !radioAudio.paused;
+  radioStationIdx = (radioStationIdx + step + radioStations.length) % radioStations.length;
+  renderRadioStation();
+  radioTracks = currentStationSongs().filter(song => song.audioFile);
+  buildPlaylist();
+  shuffleQueue();
+  try { if (typeof gtag === 'function') gtag('event', 'change_station', { station: radioStations[radioStationIdx].id, source: 'homepage_radio' }); } catch (e) {}
+  if (wasPlaying) {
+    playNextInQueue();
+  } else {
+    // Paused: tee up the new station so the next Play starts it instead of resuming the old song.
+    radioAudio.pause();
+    radioAudio.removeAttribute('src');
+    radioAudio.load();
+    const first = radioTracks[radioQueue[0]];
+    if (first) { setRadioDisplay(first); updateBottomBar(first); }
+    radioPlayBtn.innerHTML = '&#9654; Play'; radioPlayBtn.classList.remove('active');
+    const barBtn = document.getElementById('radio-playbtn-bottom');
+    if (barBtn) { barBtn.innerHTML = '&#9654; Play'; barBtn.classList.remove('active'); }
+  }
+}
+(function () {
+  const prev = document.getElementById('radio-ch-prev'), next = document.getElementById('radio-ch-next');
+  if (prev) prev.addEventListener('click', () => changeRadioStation(-1));
+  if (next) next.addEventListener('click', () => changeRadioStation(1));
+})();

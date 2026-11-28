@@ -398,6 +398,18 @@ body.radio-playing{padding-bottom:74px!important;}
  .hc-line{font-size:.82rem;margin:0 0 .4rem}
  .hc-btn{font-size:.72rem;padding:.42rem .8rem}
 }
+
+/* HTR Radio channel changer (homepage player) */
+.radio-channel{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(13,12,11,0.72);border:1px solid var(--border);border-bottom:0;padding:.85rem 1rem;backdrop-filter:blur(4px);}
+.radio-channel + .radio-display{border-top:1px solid rgba(200,146,42,0.18);}
+.radio-ch-btn{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid var(--border);color:var(--rust);font-size:1rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+.radio-ch-btn:hover,.radio-ch-btn:focus-visible{border-color:var(--rust);background:rgba(200,146,42,0.12);color:var(--rust-lt);}
+.radio-ch-info{flex:1;min-width:0;text-align:center;}
+.radio-ch-label{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);margin-bottom:.2rem;}
+.radio-ch-name{display:flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.06em;color:var(--cream);line-height:1.05;}
+.radio-ch-name img{width:30px;height:30px;object-fit:cover;border-radius:3px;border:1px solid var(--border);}
+.radio-ch-tag{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media(max-width:600px){.radio-channel{padding:.7rem .6rem;gap:.5rem;}.radio-ch-btn{width:40px;height:40px;}.radio-ch-name{font-size:1.25rem;}.radio-ch-tag{font-size:.75rem;white-space:normal;}}
 </style>
 </head>
 <body>
@@ -494,12 +506,21 @@ body.radio-playing{padding-bottom:74px!important;}
             <line x1="19" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
           <div class="radio-reveal-text">
-            <div class="radio-reveal-eyebrow">Now Available</div>
-            <div class="radio-reveal-headline">HTR Radio 2.0</div>
-            <div class="radio-reveal-sub">Every genre. Custom stations. Always on.</div>
+            <div class="radio-reveal-eyebrow">The Full Dial</div>
+            <div class="radio-reveal-headline">HTR Radio</div>
+            <div class="radio-reveal-sub">All <span id="radio-station-count">14</span> stations on one screen, a big Now Playing view, Countdown Casey on The Hits, and controls right on your lock screen. Pin it to your home screen and it&rsquo;s basically an app.</div>
           </div>
         </div>
-        <a href="https://htr-radio.hellotexasrecords.com" class="radio-reveal-btn" target="_self">Open HTR Radio &rarr;</a>
+        <a href="https://htr-radio.hellotexasrecords.com" class="radio-reveal-btn" target="_self">Open the Full Radio &rarr;</a>
+      </div>
+      <div class="radio-channel" id="radio-channel">
+        <button class="radio-ch-btn" id="radio-ch-prev" type="button" aria-label="Previous station">&#9664;</button>
+        <div class="radio-ch-info" aria-live="polite">
+          <div class="radio-ch-label">Change Channel</div>
+          <div class="radio-ch-name"><img id="radio-ch-art" alt="" hidden><span id="radio-ch-name">Open Road Radio</span></div>
+          <div class="radio-ch-tag" id="radio-ch-tag">Every road, every artist, every sound. HTR wide open.</div>
+        </div>
+        <button class="radio-ch-btn" id="radio-ch-next" type="button" aria-label="Next station">&#9654;</button>
       </div>
       <div class="radio-display">
         <img id="radio-art" src="https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png" alt="" class="radio-art">
