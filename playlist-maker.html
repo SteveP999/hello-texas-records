@@ -191,7 +191,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 380px;height:calc(100vh - 58p
 </div>
 <div id="toast"></div>
 <script>
-// â”€â”€ REPO LIST â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── REPO LIST ────────────────────────────────────────────────────
 const REPOS = [
   'Hello-Texas','Sawyer-Price','stephen-parsons','Daniel-Kincaid',
   'Neon-Thunder','Skyline-Theory','Lucas-Harlow','Avery-Ivey',
@@ -262,12 +262,12 @@ function loadCatalog() {
 // Start fetching immediately in the background
 loadCatalog();
 
-// â”€â”€ STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── STATE ────────────────────────────────────────────────────────
 let userEmail='', playlist=[], currentIdx=-1, catalogPlayingId=-1, isPlaying=false, dragSrcIdx=null;
 const aud = new Audio();
 aud.volume = 0.85;
 
-// â”€â”€ GATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── GATE ─────────────────────────────────────────────────────────
 document.getElementById('gate-btn').addEventListener('click', enterRoom);
 document.getElementById('gate-email').addEventListener('keydown', e => { if (e.key==='Enter') enterRoom(); });
 
@@ -293,14 +293,14 @@ async function enterRoom() {
   renderPlaylist();
 }
 
-// â”€â”€ STORAGE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── STORAGE ──────────────────────────────────────────────────────
 function savePlaylist() {
   const name = document.getElementById('playlist-name').value.trim() || 'My Playlist';
   const all = JSON.parse(localStorage.getItem('htr_playlists') || '{}');
   all[userEmail] = { name, songs: playlist, saved: new Date().toISOString() };
   localStorage.setItem('htr_playlists', JSON.stringify(all));
   const btn = document.getElementById('save-btn');
-  btn.textContent = 'Saved âœ“'; btn.classList.add('saved');
+  btn.textContent = 'Saved ✓'; btn.classList.add('saved');
   setTimeout(() => { btn.textContent = 'Save'; btn.classList.remove('saved'); }, 2000);
   showToast('Playlist saved!');
 }
@@ -311,11 +311,11 @@ function loadFromStorage() {
   if (saved) {
     playlist = saved.songs || [];
     document.getElementById('playlist-name').value = saved.name || 'My Playlist';
-    showToast('Welcome back â€” playlist loaded!');
+    showToast('Welcome back — playlist loaded!');
   }
 }
 
-// â”€â”€ CATALOG â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CATALOG ──────────────────────────────────────────────────────
 function populateArtistFilter() {
   const artists = [...new Set(CATALOG.map(s => s.artist))].sort();
   const sel = document.getElementById('artist-filter');
@@ -350,7 +350,7 @@ function renderCatalog() {
   });
 }
 
-// â”€â”€ PLAYLIST â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── PLAYLIST ─────────────────────────────────────────────────────
 function renderPlaylist() {
   const list = document.getElementById('playlist-list');
   list.innerHTML = '';
@@ -360,7 +360,7 @@ function renderPlaylist() {
     return;
   }
   const mins = Math.round(playlist.length * 3.5), hrs = Math.floor(mins / 60), rem = mins % 60;
-  document.getElementById('pl-stats').textContent = `${playlist.length} songs Â· ${hrs > 0 ? `~${hrs}h ${rem}m` : `~${mins} min`}`;
+  document.getElementById('pl-stats').textContent = `${playlist.length} songs · ${hrs > 0 ? `~${hrs}h ${rem}m` : `~${mins} min`}`;
   playlist.forEach((song, idx) => {
     const playing = idx === currentIdx && isPlaying;
     const item = document.createElement('div');
@@ -419,7 +419,7 @@ function shufflePlaylist() {
 
 function playAll() { if (playlist.length) playFromPlaylist(0); }
 
-// â”€â”€ PLAYBACK â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── PLAYBACK ─────────────────────────────────────────────────────
 function catalogPlay(id) {
   const song = CATALOG.find(s => s.id === id);
   if (!song) return;
@@ -460,9 +460,9 @@ function setVolume(v) { aud.volume = v; document.getElementById('pb-vol').style.
 function updatePlayerBar(song) {
   const art = document.getElementById('pb-art'), title = document.getElementById('pb-title'),
         artist = document.getElementById('pb-artist'), play = document.getElementById('pb-play');
-  if (!song) { art.src = ''; title.textContent = 'â€”'; artist.textContent = 'Select a song to play'; play.innerHTML = '&#9654;'; isPlaying = false; return; }
+  if (!song) { art.src = ''; title.textContent = '—'; artist.textContent = 'Select a song to play'; play.innerHTML = '&#9654;'; isPlaying = false; return; }
   art.src = song.image; title.textContent = song.title;
-  artist.textContent = song.artist + ' Â· ' + song.album;
+  artist.textContent = song.artist + ' · ' + song.album;
   play.innerHTML = isPlaying ? '&#9646;&#9646;' : '&#9654;';
 }
 

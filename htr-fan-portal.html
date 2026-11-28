@@ -112,7 +112,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 
 .avatar-opt.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,168,75,.3)}
 
-.avatar-opt.selected::after{content:'Ã¢Å“&#x201C;';position:absolute;bottom:2px;right:2px;background:var(--gold);color:var(--black);width:18px;height:18px;border-radius:50%;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.avatar-opt.selected::after{content:'\2713';position:absolute;bottom:2px;right:2px;background:var(--gold);color:var(--black);width:18px;height:18px;border-radius:50%;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 .profile-hero{background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--border);padding:40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;margin-bottom:24px}
 
@@ -425,7 +425,7 @@ textarea.form-input{resize:vertical;min-height:100px}
 
         <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.06em;margin-bottom:8px">Who's Next Vote</div>
 
-        <div style="font-size:.85rem;color:var(--muted);line-height:1.6">Vote on which developing artist gets the full HTR treatment. Your vote counts Ã¢â‚¬&#x201D; and your history follows you.</div>
+        <div style="font-size:.85rem;color:var(--muted);line-height:1.6">Vote on which developing artist gets the full HTR treatment. Your vote counts &mdash; and your history follows you.</div>
 
       </div>
 
@@ -473,11 +473,11 @@ textarea.form-input{resize:vertical;min-height:100px}
 
     <div class="profile-hero" id="profile-hero">
 
-      <div class="profile-avatar-big" id="profile-avatar-big">Ã°Å¸â€˜Â¤</div>
+      <div class="profile-avatar-big" id="profile-avatar-big">&#x1F464;</div>
 
       <div>
 
-        <div class="profile-name" id="profile-name-el">Ã¢â‚¬&#x201D;</div>
+        <div class="profile-name" id="profile-name-el">&mdash;</div>
 
         <div class="profile-handle" id="profile-handle-el"></div>
 
@@ -728,7 +728,7 @@ textarea.form-input{resize:vertical;min-height:100px}
 
       <div class="modal-logo">HTR</div>
 
-      <button class="modal-close" onclick="closeModal('auth-modal')">Ã¢Å“&bull;</button>
+      <button class="modal-close" onclick="closeModal('auth-modal')">&#x2715;</button>
 
     </div>
 
@@ -850,7 +850,7 @@ textarea.form-input{resize:vertical;min-height:100px}
 
       <div class="modal-logo">HTR</div>
 
-      <button class="modal-close" onclick="closeModal('avatar-modal')">Ã¢Å“&bull;</button>
+      <button class="modal-close" onclick="closeModal('avatar-modal')">&#x2715;</button>
 
     </div>
 
@@ -1347,7 +1347,7 @@ function updateNav(user){
 
     const av=AVATARS.find(a=>a.id===userProfile.avatar);
 
-    document.getElementById('nav-avatar-el').innerHTML=av?av.e:'Ã°Å¸â€˜Â¤';
+    document.getElementById('nav-avatar-el').innerHTML=av?av.e:'&#x1F464;';
 
     document.getElementById('nav-admin-btn').style.display=ADMIN_EMAILS.includes(user.email)?'':'none';
 
@@ -1371,7 +1371,7 @@ async function loadProfile(){
 
   const av=AVATARS.find(a=>a.id===p.avatar);
 
-  document.getElementById('profile-avatar-big').innerHTML=av?av.e:'Ã°Å¸â€˜Â¤';
+  document.getElementById('profile-avatar-big').innerHTML=av?av.e:'&#x1F464;';
 
   const plSnap=await getDocs(query(collection(db,'playlists'),where('userId','==',currentUser.uid)));
 
@@ -1520,9 +1520,9 @@ window.saveAvatar = async function(){
 
   const av=AVATARS.find(a=>a.id===selectedAvatar);
 
-  document.getElementById('profile-avatar-big').innerHTML=av?av.e:'Ã°Å¸â€˜Â¤';
+  document.getElementById('profile-avatar-big').innerHTML=av?av.e:'&#x1F464;';
 
-  document.getElementById('nav-avatar-el').innerHTML=av?av.e:'Ã°Å¸â€˜Â¤';
+  document.getElementById('nav-avatar-el').innerHTML=av?av.e:'&#x1F464;';
 
   closeModal('avatar-modal');
 
@@ -1820,7 +1820,7 @@ function suggestionHTML(id,s,showUpvote){
 
   const hasVoted=(s.upvotedBy||[]).includes(currentUser?.uid);
 
-  return `<div class="suggestion-item"><div><div class="suggestion-type">${typeMap[s.type]||s.type}</div><div class="suggestion-text">${s.text}</div><div style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:6px">Ã¢â‚¬&#x201D; ${s.userName||'Fan'} &middot; ${fmtDate(s.createdAt)}</div></div>${showUpvote?`<button class="upvote-btn ${hasVoted?'voted':''}" onclick="upvoteSuggestion('${id}',this)">&#9650; ${s.upvotes||0}</button>`:''}</div>`;
+  return `<div class="suggestion-item"><div><div class="suggestion-type">${typeMap[s.type]||s.type}</div><div class="suggestion-text">${s.text}</div><div style="font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:6px">&mdash; ${s.userName||'Fan'} &middot; ${fmtDate(s.createdAt)}</div></div>${showUpvote?`<button class="upvote-btn ${hasVoted?'voted':''}" onclick="upvoteSuggestion('${id}',this)">&#9650; ${s.upvotes||0}</button>`:''}</div>`;
 
 }
 

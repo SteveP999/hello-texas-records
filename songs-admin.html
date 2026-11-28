@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Texas Records â€” Song Manager</title>
+    <title>Hello Texas Records — Song Manager</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,7 +14,7 @@
             min-height: 100vh;
         }
 
-        /* â”€â”€ Password Gate â”€â”€ */
+        /* ── Password Gate ── */
         #password-gate {
             position: fixed;
             inset: 0;
@@ -93,7 +93,7 @@
             min-height: 18px;
         }
 
-        /* â”€â”€ Header â”€â”€ */
+        /* ── Header ── */
         header {
             background: linear-gradient(180deg, #2d1a00 0%, #1a1008 100%);
             border-bottom: 2px solid #8b6914;
@@ -139,7 +139,7 @@
 
         .btn-outline:hover { background: #2d1a00; border-color: #d4af37; }
 
-        /* â”€â”€ Layout â”€â”€ */
+        /* ── Layout ── */
         .main-wrap {
             max-width: 1100px;
             margin: 0 auto;
@@ -150,7 +150,7 @@
             align-items: start;
         }
 
-        /* â”€â”€ Panel â”€â”€ */
+        /* ── Panel ── */
         .panel {
             background: #2d1a00;
             border: 1px solid #5c4010;
@@ -185,7 +185,7 @@
 
         .panel-body { padding: 20px 24px; }
 
-        /* â”€â”€ Voting Round Banner â”€â”€ */
+        /* ── Voting Round Banner ── */
         .round-banner {
             background: #1a1008;
             border: 1px solid #3d2500;
@@ -233,7 +233,7 @@
 
         .btn-new-round:hover { background: #5a2a00; }
 
-        /* â”€â”€ Song Row â”€â”€ */
+        /* ── Song Row ── */
         #song-list { display: flex; flex-direction: column; gap: 14px; }
 
         .song-row {
@@ -295,7 +295,7 @@
             white-space: nowrap;
         }
 
-        /* â”€â”€ Toggle â”€â”€ */
+        /* ── Toggle ── */
         .toggle { position: relative; width: 36px; height: 20px; cursor: pointer; }
         .toggle input { display: none; }
 
@@ -323,7 +323,7 @@
         #empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 14px; }
         #empty-state p { color: #a08050; font-style: italic; line-height: 1.7; }
 
-        /* â”€â”€ Add Song Form â”€â”€ */
+        /* ── Add Song Form ── */
         .form-group { margin-bottom: 20px; }
 
         .form-label {
@@ -384,7 +384,7 @@
 
         .btn-add:hover { background: #d4af37; }
 
-        /* â”€â”€ Tip box â”€â”€ */
+        /* ── Tip box ── */
         .tip-box {
             background: #1a1008;
             border: 1px solid #3d2500;
@@ -397,7 +397,7 @@
         .tip-box p { font-size: 0.78rem; color: #8b6914; line-height: 1.6; }
         .tip-box code { background: #2d1a00; color: #d4af37; padding: 1px 5px; border-radius: 3px; font-size: 0.75rem; }
 
-        /* â”€â”€ Toast â”€â”€ */
+        /* ── Toast ── */
         #toast {
             position: fixed;
             bottom: 30px;
@@ -420,7 +420,7 @@
         #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         #toast.error { border-color: #cc5544; color: #cc5544; }
 
-        /* â”€â”€ Delete Modal â”€â”€ */
+        /* ── Delete Modal ── */
         #delete-modal {
             position: fixed; inset: 0;
             background: rgba(8, 4, 1, 0.9);
@@ -465,7 +465,7 @@
 
         .btn-delete:hover { background: #7a2510; }
 
-        /* â”€â”€ New Round Confirm Modal â”€â”€ */
+        /* ── New Round Confirm Modal ── */
         #round-modal {
             position: fixed; inset: 0;
             background: rgba(8, 4, 1, 0.9);
@@ -501,7 +501,7 @@
 
         .btn-confirm-round:hover { background: #d4af37; }
 
-        /* â”€â”€ Config notice â”€â”€ */
+        /* ── Config notice ── */
         #config-notice {
             background: #1a0800;
             border: 1px solid #cc5544;
@@ -514,10 +514,10 @@
         #config-notice p { color: #cc8866; font-size: 0.85rem; line-height: 1.6; }
         #config-notice strong { color: #cc5544; }
 
-        /* â”€â”€ Footer â”€â”€ */
+        /* ── Footer ── */
         footer { text-align: center; padding: 24px; color: #3d2500; font-size: 0.78rem; border-top: 1px solid #2d1a00; }
 
-        /* â”€â”€ Responsive â”€â”€ */
+        /* ── Responsive ── */
         @media (max-width: 760px) {
             .main-wrap { grid-template-columns: 1fr; }
             header { flex-direction: column; align-items: flex-start; }
@@ -533,7 +533,7 @@
         <div class="gate-logo">ðŸŽ›ï¸</div>
         <h2>Song Manager</h2>
         <p class="gate-sub">Hello Texas Records &mdash; Admin Access</p>
-        <input type="password" id="admin-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
+        <input type="password" id="admin-password" placeholder="••••••••" />
         <button class="btn-gold" onclick="checkPassword()">Enter</button>
         <div class="error-msg" id="pw-error"></div>
     </div>
@@ -554,9 +554,9 @@
 <!-- â•â• New Round Confirmation Modal â•â• -->
 <div id="round-modal">
     <div class="round-modal-box">
-        <div class="modal-icon">ðŸ”„</div>
+        <div class="modal-icon">🔄</div>
         <h3>Start New Voting Round?</h3>
-        <p>This will <span class="warning">reset voting access for all listeners</span> â€” everyone will be able to vote again, including people who already submitted.<br><br>
+        <p>This will <span class="warning">reset voting access for all listeners</span> — everyone will be able to vote again, including people who already submitted.<br><br>
         Use this when you've added new songs and are ready for a fresh round of feedback.</p>
         <div class="modal-btns">
             <button class="btn-cancel" onclick="closeRoundModal()">Cancel</button>
@@ -575,14 +575,14 @@
         <p>Song Manager &mdash; Listening Room Admin</p>
     </div>
     <div class="header-right">
-        <a href="listening-room.html?preview" class="btn-outline" target="_blank">Preview Listening Room â†—</a>
+        <a href="listening-room.html?preview" class="btn-outline" target="_blank">Preview Listening Room ↗</a>
     </div>
 </header>
 
 <!-- â•â• Main â•â• -->
 <div class="main-wrap">
 
-    <!-- â”€â”€ Left: Song List â”€â”€ -->
+    <!-- ── Left: Song List ── -->
     <div>
         <div id="config-notice">
             <p><strong>Setup required:</strong> Open this file in a text editor and paste your JSONBin credentials into the CONFIG section at the top of the &lt;script&gt; tag.</p>
@@ -599,21 +599,21 @@
                 <div class="round-banner">
                     <div class="round-info">
                         <div class="round-label">Voting Round</div>
-                        <div class="round-id" id="round-id-display">Loadingâ€¦</div>
+                        <div class="round-id" id="round-id-display">Loading…</div>
                     </div>
-                    <button class="btn-new-round" onclick="openRoundModal()">ðŸ”„ Start New Round</button>
+                    <button class="btn-new-round" onclick="openRoundModal()">🔄 Start New Round</button>
                 </div>
 
                 <div id="song-list"></div>
                 <div id="empty-state">
-                    <div class="empty-icon">ðŸŽµ</div>
+                    <div class="empty-icon">🎵</div>
                     <p>No songs added yet.<br>Use the form to add your first track.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- â”€â”€ Right: Add Song Form â”€â”€ -->
+    <!-- ── Right: Add Song Form ── -->
     <div class="panel">
         <div class="panel-header">
             <h2>Add New Song</h2>
@@ -639,7 +639,7 @@
 
             <div class="form-group">
                 <label class="form-label" for="input-a-url">Dropbox Audio URL</label>
-                <input class="form-input" type="url" id="input-a-url" placeholder="https://www.dropbox.com/â€¦?raw=1" />
+                <input class="form-input" type="url" id="input-a-url" placeholder="https://www.dropbox.com/…?raw=1" />
             </div>
 
             <hr class="form-divider">
@@ -652,7 +652,7 @@
 
             <div class="form-group">
                 <label class="form-label" for="input-b-url">Dropbox Audio URL</label>
-                <input class="form-input" type="url" id="input-b-url" placeholder="https://www.dropbox.com/â€¦?raw=1" />
+                <input class="form-input" type="url" id="input-b-url" placeholder="https://www.dropbox.com/…?raw=1" />
             </div>
 
             <button class="btn-add" id="add-btn" onclick="addSong()">+ Add Song to Listening Room</button>
@@ -669,7 +669,7 @@
 <!-- â•â• JavaScript â•â• -->
 <script>
     // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-    //  CONFIG â€” paste your credentials here
+    //  CONFIG — paste your credentials here
     // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
     const CONFIG = {
         jsonbinId:     '69eae96336566621a8e6eb25',
@@ -684,7 +684,7 @@
     let sessionId = '';
     let deleteIndex = null;
 
-    // â”€â”€ Password gate â”€â”€
+    // ── Password gate ──
     function checkPassword() {
         const input = document.getElementById('admin-password').value;
         if (input === CONFIG.adminPassword) {
@@ -700,7 +700,7 @@
         if (e.key === 'Enter') checkPassword();
     });
 
-    // â”€â”€ Init â”€â”€
+    // ── Init ──
     async function init() {
         if (CONFIG.jsonbinId === 'YOUR_BIN_ID_HERE') {
             document.getElementById('config-notice').style.display = 'block';
@@ -713,7 +713,7 @@
         await loadSongs();
     }
 
-    // â”€â”€ Load from JSONBin â”€â”€
+    // ── Load from JSONBin ──
     async function loadSongs() {
         try {
             const res = await fetch(JSONBIN_URL + '/latest', {
@@ -730,7 +730,7 @@
         }
     }
 
-    // â”€â”€ Save to JSONBin â”€â”€
+    // ── Save to JSONBin ──
     async function saveSongs() {
         if (CONFIG.jsonbinId === 'YOUR_BIN_ID_HERE') {
             showToast('Configure JSONBin credentials to save.', true);
@@ -746,13 +746,13 @@
                 body: JSON.stringify({ sessionId, songs })
             });
             if (!res.ok) throw new Error('Save failed');
-            showToast('âœ“ Saved to Listening Room');
+            showToast('✓ Saved to Listening Room');
         } catch (err) {
             showToast('Save failed. Check your connection.', true);
         }
     }
 
-    // â”€â”€ Voting Round â”€â”€
+    // ── Voting Round ──
     function newSessionId() {
         return new Date().toISOString().slice(0, 19).replace('T', ' ');
     }
@@ -775,14 +775,14 @@
         sessionId = newSessionId();
         updateRoundDisplay();
         await saveSongs();
-        showToast('âœ“ New voting round started â€” all listeners can vote again');
+        showToast('✓ New voting round started — all listeners can vote again');
     }
 
     document.getElementById('round-modal').addEventListener('click', function(e) {
         if (e.target === this) closeRoundModal();
     });
 
-    // â”€â”€ Render song list â”€â”€
+    // ── Render song list ──
     function renderSongs() {
         const list  = document.getElementById('song-list');
         const empty = document.getElementById('empty-state');
@@ -816,9 +816,9 @@
                             <div class="toggle-track"></div>
                             <div class="toggle-thumb"></div>
                         </label>
-                        <button class="icon-btn" onclick="moveUp(${i})" title="Move up" ${isFirst ? 'disabled' : ''}>â–²</button>
-                        <button class="icon-btn" onclick="moveDown(${i})" title="Move down" ${isLast ? 'disabled' : ''}>â–¼</button>
-                        <button class="icon-btn danger" onclick="openDeleteModal(${i})" title="Remove song">âœ•</button>
+                        <button class="icon-btn" onclick="moveUp(${i})" title="Move up" ${isFirst ? 'disabled' : ''}>▲</button>
+                        <button class="icon-btn" onclick="moveDown(${i})" title="Move down" ${isLast ? 'disabled' : ''}>▼</button>
+                        <button class="icon-btn danger" onclick="openDeleteModal(${i})" title="Remove song">✕</button>
                     </div>
                 </div>
                 <div class="version-pills">
@@ -829,7 +829,7 @@
         }).join('');
     }
 
-    // â”€â”€ Add song â”€â”€
+    // ── Add song ──
     function addSong() {
         const title  = document.getElementById('input-title').value.trim();
         const aLabel = document.getElementById('input-a-label').value.trim() || 'Version A';
@@ -855,14 +855,14 @@
         document.getElementById('input-title').focus();
     }
 
-    // â”€â”€ Toggle active â”€â”€
+    // ── Toggle active ──
     function toggleActive(index) {
         songs[index].active = !songs[index].active;
         renderSongs();
         saveSongs();
     }
 
-    // â”€â”€ Move up/down â”€â”€
+    // ── Move up/down ──
     function moveUp(index) {
         if (index === 0) return;
         [songs[index - 1], songs[index]] = [songs[index], songs[index - 1]];
@@ -875,7 +875,7 @@
         renderSongs(); saveSongs();
     }
 
-    // â”€â”€ Delete modal â”€â”€
+    // ── Delete modal ──
     function openDeleteModal(index) {
         deleteIndex = index;
         document.getElementById('modal-song-name').textContent = '"' + songs[index].title + '"';
@@ -899,7 +899,7 @@
         if (e.target === this) closeDeleteModal();
     });
 
-    // â”€â”€ Toast â”€â”€
+    // ── Toast ──
     function showToast(msg, isError = false) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
@@ -908,12 +908,12 @@
         toast._timer = setTimeout(() => { toast.className = ''; }, 3500);
     }
 
-    // â”€â”€ HTML escape â”€â”€
+    // ── HTML escape ──
     function escHtml(str) {
         return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    // â”€â”€ Sample data for unconfigured demo â”€â”€
+    // ── Sample data for unconfigured demo ──
     function getSampleSongs() {
         return [
             {
