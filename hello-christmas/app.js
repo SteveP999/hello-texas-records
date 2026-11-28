@@ -275,14 +275,20 @@ function robotInit(){
     <span class="rb-stand" aria-hidden="true"><img class="rb-still" src="robot/vanta-still.webp" alt="">${VANTA_WEBKIT?'<img class="rb-anim" alt="">':'<video class="rb-anim" muted playsinline preload="none" disablepictureinpicture disableremoteplayback><source src="robot/vanta-play.webm" type="video/webm"></video>'}</span>
   </button>
   <span class="rb-bubble" id="rb-bubble" role="status">Who lost the batteries?</span>
+  <div class="rb-picks" role="group" aria-label="Pick a Vanta song"><button type="button" class="rb-pick" data-pick="tl" tabindex="-1">▶ Play “Too Loud”</button><button type="button" class="rb-pick" data-pick="bni" tabindex="-1">▶ Play “Batteries Not Included”</button></div>
 </div><div class="rb-toast" role="status" aria-live="polite"></div>`;
   scene.append(layer);
   const r=$('#robot');
   r.querySelector('.rb-btn').addEventListener('click',()=>{
     if(robotBusy)return;
-    if(robotState.done){robotCard();return}
+    if(robotState.done){robotPicks();return}
     r.classList.add('show-bubble');clearTimeout(r._bt);r._bt=setTimeout(()=>r.classList.remove('show-bubble'),3200);   // phones: tap shows the hint
   });
+  const pk=r.querySelector('.rb-picks');
+  pk.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;hidePicks();
+    if(b.dataset.pick==='tl')showBonus('Vanta','Too Loud',bonusVideoIds['Vanta']);else show(songs.findIndex(s=>s[0]==='Vanta')+1)});
+  pk.addEventListener('mouseenter',()=>clearTimeout(r._pt));pk.addEventListener('mouseleave',()=>{if(r.classList.contains('show-picks'))r._pt=setTimeout(hidePicks,4000)});
+  pk.addEventListener('focusin',()=>clearTimeout(r._pt));
   ['robot/vanta-still.webp','robot/lying-4.webp'].forEach(s=>{const i=new Image();i.src=s});
   robotState=readLocal(ROBOT_KEY);renderRobot();renderBatteries();
   window.addEventListener('online',()=>{if(member)flushPending()});
@@ -384,7 +390,7 @@ function vantaLoop(){   // powered on: he plays on a loop, silently (still pictu
 }
 function playPerformance(fromLying){   // the moment the fourth battery goes in
   const r=$('#robot');if(!r||robotBusy)return;
-  if(reduceMotion()){renderRobot();robotCard();return}
+  if(reduceMotion()){renderRobot();robotPicks();return}
   robotBusy=true;r.classList.remove('on','off','jolt','show-bubble','playing','charging','rising');
   r.querySelector('.rb-lying').src='robot/lying-4.webp';vantaReady();
   r.classList.add('charging');
@@ -392,12 +398,12 @@ function playPerformance(fromLying){   // the moment the fourth battery goes in
     const ok=await startVanta();
     r.classList.remove('charging');robotBusy=false;renderRobot();
     if(ok){r.classList.add('rising','playing');setTimeout(()=>r.classList.remove('rising'),700)}
-    setTimeout(()=>{if(!dialog.open)robotCard()},ok?6000:300);   // let him get going, then ask what to play
+    setTimeout(robotPicks,ok?12000:300);   // after his first time through, offer the songs (he keeps playing)
   },800);
 }
-function robotCard(){
-  modal(`<div class="eyebrow">He’s alive</div><h2>Vanta’s robot is on</h2><p>Four batteries, one robot, zero volume knob. What’s he playing?</p><div class="actions"><button class="primary pick-bni">▶ Batteries Not Included</button><button class="primary pick-tl">▶ Too Loud</button><button class="ghost closeaction">Not now</button></div>`);
-  dialog.querySelector('.closeaction').onclick=()=>dialog.close();
-  dialog.querySelector('.pick-bni').onclick=()=>{dialog.close();show(songs.findIndex(s=>s[0]==='Vanta')+1)};
-  dialog.querySelector('.pick-tl').onclick=()=>{dialog.close();showBonus('Vanta','Too Loud',bonusVideoIds['Vanta'])};
+function robotPicks(){   // two small play buttons beside him for about 10 seconds; he never stops playing
+  const r=$('#robot');if(!r||!robotState.done)return;
+  r.classList.add('show-picks');r.querySelectorAll('.rb-pick').forEach(b=>b.tabIndex=0);
+  clearTimeout(r._pt);r._pt=setTimeout(hidePicks,10000);
 }
+function hidePicks(){const r=$('#robot');if(!r)return;clearTimeout(r._pt);r.classList.remove('show-picks');r.querySelectorAll('.rb-pick').forEach(b=>b.tabIndex=-1)}
