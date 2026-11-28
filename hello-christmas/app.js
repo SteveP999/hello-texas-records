@@ -28,14 +28,14 @@ const eggs=[
 {day:12,artist:'Daniel Kincaid',title:'This Time Next Christmas',bonus:'I Was a Song?',icon:'🟢',label:'Christmas wreath',x:96,y:14},
 {day:16,artist:'Cheap Silver',title:'All I Got Was Trouble',bonus:'I’m a Fool',icon:'🌿',label:'mistletoe',x:64,y:7},
 {day:20,artist:'Avery Ivey',title:'My Favorite Kind of Christmas',bonus:'Wildflower',icon:'☕☕',label:'two cups of coffee',x:88,y:73}];
-// Fireside surprises: six artists who aren't on the Christmas album. Always visible; playable on their day (Insiders: now).
+// Fireside surprises: six artists who aren't on the Christmas album. Guests see each one appear on its day (like the presents); Insiders see all.
 // x/y/w are % of the room picture. id:'' = video coming soon.
 const fireside=[
-{day:2, artist:'Parsons Cross',  title:'Touching Heaven',            id:'kT4DwGIQ-7g',img:'fireside/parsons-cross.webp',  x:9.6, y:50,  w:6,   what:'stocking'},
+{day:2, artist:'Parsons Cross',  title:'Touching Heaven',            id:'kT4DwGIQ-7g',img:'fireside/parsons-cross.webp',  x:7.7, y:46.6,w:5.6,   what:'stocking'},
 {day:6, artist:'September Skies',title:'Butterflies',                id:'SO5dhlgEASw',img:'fireside/september-skies.webp',x:51.6,y:27.5,w:7.8, what:'butterfly'},
-{day:10,artist:'Silent Oblivion',title:'Lift Off',                   id:'5q429V93qZM',img:'fireside/silent-oblivion.webp',x:43.4,y:50,  w:6,   what:'stocking'},
-{day:14,artist:'Velvet Static',  title:'Hit the Peak',               id:'mZ-_JQdR29k',img:'fireside/velvet-static.webp',  x:15.7,y:50,  w:6,   what:'stocking'},
-{day:18,artist:'BENDER',         title:'Nothing Left in These Lungs',id:'',           img:'fireside/bender.webp',         x:37.3,y:50,  w:6,   what:'stocking'},
+{day:10,artist:'Silent Oblivion',title:'Lift Off',                   id:'5q429V93qZM',img:'fireside/silent-oblivion.webp',x:45.9,y:46.6,w:5.6,   what:'stocking'},
+{day:14,artist:'Velvet Static',  title:'Hit the Peak',               id:'mZ-_JQdR29k',img:'fireside/velvet-static.webp',  x:13.4,y:46.6,w:5.6,   what:'stocking'},
+{day:18,artist:'BENDER',         title:'Nothing Left in These Lungs',id:'',           img:'fireside/bender.webp',         x:40.3,y:46.6,w:5.6,   what:'stocking'},
 {day:22,artist:'Stephen Parsons',title:'Enjoy the Ride',             id:'',           img:'fireside/stephen-parsons.webp',x:12.6,y:75.5,w:10.5,what:'truck'}];
 const bonusVideoIds={'PULSE7':'1vS9V5XWL34','Ivey Wilder':'mDsZ8pSADSE','Lori Hayes':'ngkxU-BjJIM','Sawyer Price':'Oc64NmV4Nko','Harlan Rhodes':'mlcc5b50KJ8','Vincent Cole':'ZFJsBPMDdR0','Night Shift':'8lA1sOPqRCw','The Brightons':'smE2f1v082g','Avery Ivey':'Q9NzKjGDa5E','Hello Texas':'UGzt6yG8ohE','Hill Country Line':'1_WL4ipRdsI','Vanta':'nQY5aimo9pU','Bailey Wade':'nZepmSyCRDY'};
 const artistLogos={'Night Shift':'logos/night-shift-supplied.webp','Sawyer Price':'logos/sawyer-price.webp','Vincent Cole':'logos/vincent-cole.webp','The Brightons':'logos/brightons.webp','Quincy Cade':'logos/quincy-qc-custom.webp','Vanta':'logos/vanta-logo-trim.webp','Daniel Kincaid':'logos/daniel-kincaid-logo.webp','PULSE7':'logos/pulse7-logo-trim.webp','Twyla Tate':'logos/twyla-tate-logo.webp','Harlan Rhodes':'logos/harlan-rhodes-logo-trim.webp','Darrell Clayborn':'logos/darrell-clayborn-logo.webp','NightStrike':'logos/nightstrike-logo-trim.webp','Skyline Theory':'logos/skyline-theory-logo-trim.webp','Bailey Wade':'logos/bailey-wade-logo.webp','Ivey Wilder':'logos/ivey-two-line.webp','Quiet Damage':'logos/quiet-damage-clear.webp','Riven Ashton':'logos/riven-ashton-logo.webp','Hello Texas':'logos/hello-texas-large.webp','Avery Ivey':'logos/avery-ivey-logo.webp','Rio Valencia':'logos/rio-rv.webp','The Long Weekend':'logos/long-weekend-supplied.webp','Elliott Kessler':'logos/elliott-ek.webp','Lori Hayes':'logos/lori-supplied.webp','Taylor Martin':'logos/taylor-supplied.webp','Hill Country Line':'logos/hill-country-supplied.webp','Western Fires':'logos/western-fires-wf.webp','Brent Alan':'logos/brent-alan-custom.webp'};
@@ -138,6 +138,6 @@ function firesideButton(s,index,inRow){
 }
 function renderFireside(){
   const wall=$('#fireside'),row=$('#mobile-fireside');
-  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>wall.append(firesideButton(s,i,false)))}
-  if(row){row.innerHTML='';fireside.map((s,i)=>[s,i]).sort((a,b)=>a[0].day-b[0].day).forEach(([s,i])=>row.append(firesideButton(s,i,true)))}
+  if(wall){wall.innerHTML='';fireside.forEach((s,i)=>{if(s.day<=maxDay)wall.append(firesideButton(s,i,false))})}
+  if(row){row.innerHTML='';const avail=fireside.map((s,i)=>[s,i]).filter(([s])=>s.day<=maxDay).sort((a,b)=>a[0].day-b[0].day);avail.forEach(([s,i])=>row.append(firesideButton(s,i,true)));row.parentElement.hidden=!avail.length}
 }
