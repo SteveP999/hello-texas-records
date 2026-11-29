@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Damn Band · Style Reveal · Hello Texas Records</title>
+<meta name="description" content="One song. 102 costumes. Hello Texas Records' first song, played in the style of 102 different bands. Listen, take the clues, and see who it's dressed up as.">
+<meta property="og:title" content="Same Damn Band · Style Reveal">
+<meta property="og:description" content="One song. 102 costumes. Can you hear who it's dressed up as?">
+<meta property="og:image" content="https://hellotexasrecords.com/same-damn-band/cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121011;--ink2:#1b1718;--ink3:#262021;--line:#3a3031;
+  --paper:#f4e3c7;--paper2:#c9ac90;--muted:#a8978a;
+  --sun:#f0a44b;--sun2:#e2703a;--dusk:#6e8fb5;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0 0 auto 0;height:70vh;background:url(cover.webp) center 30%/cover;filter:blur(40px) saturate(1.2);opacity:.28;z-index:-1;mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}
+a{color:var(--sun)}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:18px 20px}
+.brand{color:var(--paper);text-decoration:none;font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.brand:hover{opacity:1}
+.top nav a{font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--paper2);text-decoration:none}
+.top nav a:hover{color:var(--paper)}
+
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+.eyebrow{font:600 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--sun)}
+h1,h2,.bebas{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92;margin:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:linear-gradient(180deg,var(--sun),var(--sun2));color:#1a0f08;box-shadow:0 8px 24px #e2703a44}
+.btn-sun:hover{box-shadow:0 10px 30px #e2703a77;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1.5px solid #f4e3c755;color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper);background:#f4e3c70d}
+.btn-small{padding:10px 18px;font-size:15px}
+.btn:focus-visible,.disc-btn:focus-visible,.link:focus-visible{outline:3px solid var(--dusk);outline-offset:3px}
+.link{background:none;border:0;padding:6px 4px;color:var(--paper2);font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.link:hover{color:var(--paper)}
+
+/* welcome */
+.welcome{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:48px;align-items:center;padding:20px 0 40px}
+.cover{width:100%;aspect-ratio:1;border-radius:var(--r);box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff14;display:block}
+.welcome h1{font-size:clamp(64px,9vw,118px);margin:14px 0 6px}
+.welcome .lede{font:600 clamp(22px,2.6vw,30px)/1.15 'Barlow Condensed',sans-serif;color:var(--paper);margin:0 0 14px}
+.welcome p{color:var(--paper2);max-width:520px;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* intro story */
+.story{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:44px;align-items:center;padding:20px 0 40px}
+.story .cover{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015)}}
+.lines{min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.line{font:600 clamp(22px,2.6vw,32px)/1.2 'Barlow Condensed',sans-serif;color:var(--paper);opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s,color .6s}
+.line.on{opacity:1;transform:none}
+.line.past{color:#f4e3c766}
+.line.last{color:var(--sun)}
+.story-bar{height:4px;border-radius:4px;background:#ffffff14;overflow:hidden;margin:26px 0 10px}
+.story-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun2),var(--sun));transition:width .3s linear}
+.story-status{font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+
+/* game */
+.game{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start;padding:10px 0 30px}
+.roundbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.roundbar h2{font-size:clamp(40px,5vw,56px)}
+.roundbar .count{font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:600 17px/1.2 'Barlow Condensed',sans-serif;color:var(--paper)}
+.pips{display:inline-flex;gap:4px}
+.pips i{width:16px;height:8px;border-radius:2px;background:#ffffff1f}
+.pips i.on{background:var(--sun)}
+.cat small{display:block;white-space:nowrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+.deck{display:flex;flex-direction:column;align-items:center;gap:16px}
+.disc-wrap{position:relative;width:300px;max-width:78vw;aspect-ratio:1}
+.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .track{stroke:#ffffff14}
+.ring .fill{stroke:url(#sunGrad);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.tick{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--ink3);border:2px solid #ffffff33;transition:background .3s,border-color .3s}
+.tick.hit{background:var(--sun);border-color:var(--sun)}
+.disc{position:absolute;inset:16px;border-radius:50%;background:url(cover.webp) center/cover;box-shadow:0 18px 50px #000b,inset 0 0 0 1px #ffffff1a;overflow:hidden}
+.disc::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 3px,#00000022 3px 4px),radial-gradient(circle,#0000 0 30%,#000a 72%)}
+.disc.spin{animation:spin 9s linear infinite}
+.disc.spin.paused{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(1turn)}}
+.disc-btn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 24px #000a;transition:transform .15s}
+.disc-btn:hover{transform:scale(1.05)}
+.disc-btn svg{width:34px;height:34px}
+.time{font:400 40px/1 'Bebas Neue',sans-serif;letter-spacing:.04em}
+.status{font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-height:20px;text-align:center}
+.status.err{color:#ff9b7a}
+
+.clues{display:flex;flex-direction:column;gap:12px}
+.clue{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--ink2);padding:16px 18px;min-height:86px;overflow:hidden;transition:border-color .4s,background .4s}
+.clue .head{display:flex;justify-content:space-between;gap:10px;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.clue .when{font-weight:600;letter-spacing:.1em;color:#a8978aaa}
+.clue .text{margin-top:6px;font:600 21px/1.3 'Barlow Condensed',sans-serif;color:var(--paper)}
+.clue.locked .text{color:transparent;text-shadow:0 0 12px #f4e3c766;user-select:none}
+.clue.open{border-color:#f0a44b77;background:linear-gradient(180deg,#2a1f19,var(--ink2))}
+.clue.open .head{color:var(--sun)}
+.clue.open .text{animation:clueIn .55s ease-out}
+@keyframes clueIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.reveal-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.reveal-row .hint{font-size:14px;color:var(--muted)}
+
+.reveal{margin-top:14px;border-radius:var(--r);padding:26px 26px 24px;background:radial-gradient(120% 140% at 0% 0%,#4a2a17 0%,#241a18 45%,var(--ink2) 100%);border:1px solid #f0a44b55;box-shadow:0 20px 60px #0009;animation:pop .5s cubic-bezier(.2,1.3,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+.reveal .band{font:400 clamp(48px,7vw,84px)/.9 'Bebas Neue',sans-serif;margin:10px 0 14px;color:#fff3dd;text-shadow:0 4px 30px #f0a44b55}
+.reveal .tag{display:inline-block;margin-left:8px;padding:4px 10px;border-radius:999px;background:#ffffff14;font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--paper2);vertical-align:middle}
+.reveal .actions{margin-top:20px}
+
+.tools{grid-column:1/-1;display:flex;justify-content:center;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:#1b1718cc;padding:24px}
+.panel h2{font-size:38px;margin-bottom:10px}
+.panel p{color:var(--paper2);margin:0 0 10px}
+.ranks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ranks li{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;font:600 18px/1.2 'Barlow Condensed',sans-serif}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 20px 40px}
+footer a{color:var(--paper2)}
+
+@media(max-width:860px){
+  .welcome,.story,.game,.about{grid-template-columns:1fr;gap:24px}
+  .welcome .cover{max-width:360px;margin:0 auto}
+  .story .cover{max-width:220px;margin:0 auto}
+  .lines{min-height:240px}
+  .welcome{text-align:center}.welcome p{margin-left:auto;margin-right:auto}.actions{justify-content:center}
+  .disc-wrap{width:250px}
+  .roundbar{padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Hello Texas Records</a>
+  <nav><a href="#about">How it works</a></nav>
+</header>
+
+<main>
+  <!-- 1. welcome -->
+  <section id="welcome" class="welcome" aria-labelledby="t1">
+    <img class="cover" src="cover.webp" alt="Same Damn Band album cover: two musicians from behind, facing a festival crowd at sunset">
+    <div>
+      <div class="eyebrow">Where Hello Texas Records started</div>
+      <h1 id="t1">Same Damn Band</h1>
+      <p class="lede">One song. <span id="countA">102</span> costumes. Can you hear who it’s dressed up as?</p>
+      <p>Same lyrics, same melody. The only thing that changes is the band it’s pretending to be. Listen, let the clues pile up, and reveal it whenever you’re ready.</p>
+      <div class="actions">
+        <button class="btn btn-sun" id="playStory">▶ Hear how it started</button>
+        <button class="btn btn-ghost" id="skipToGame">Skip to the game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. the story (original song + intro lines) -->
+  <section id="story" class="story hidden" aria-labelledby="t2">
+    <img class="cover" src="cover.webp" alt="">
+    <div>
+      <div class="eyebrow" id="t2">The original · Same Damn Band</div>
+      <div class="lines" id="lines" aria-live="polite"></div>
+      <div class="story-bar"><i id="storyBar"></i></div>
+      <div class="story-status" id="storyStatus">Warming up…</div>
+      <div class="actions">
+        <button class="btn btn-sun hidden" id="storyStart">Start the game</button>
+        <button class="btn btn-ghost btn-small" id="storySkip">Skip to the game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. the game -->
+  <section id="game" class="game hidden" aria-labelledby="t3">
+    <div class="roundbar">
+      <div>
+        <div class="count" id="roundCount">Round 1</div>
+        <h2 id="t3">In the style of…</h2>
+      </div>
+      <div class="cat"><span class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><small>Category <span id="catNum">1</span></small><span id="catLabel">Obvious</span></span></div>
+    </div>
+
+    <div class="deck">
+      <div class="disc-wrap">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sunGrad" x1="0" x2="1"><stop offset="0" stop-color="#e2703a"/><stop offset="1" stop-color="#f0a44b"/></linearGradient></defs><circle class="track" cx="50" cy="50" r="46"/><circle class="fill" id="ringFill" cx="50" cy="50" r="46"/></svg>
+        <span class="tick" data-at="20" title="Clue 1"></span><span class="tick" data-at="40" title="Clue 2"></span><span class="tick" data-at="50" title="Clue 3"></span>
+        <div class="disc spin paused" id="disc"></div>
+        <button class="disc-btn" id="playPause" aria-label="Play"><svg viewBox="0 0 24 24" id="ppIcon"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="time" id="time" aria-hidden="true">0:00</div>
+      <div class="status" id="status" role="status">Press play</div>
+    </div>
+
+    <div>
+      <div id="cluesWrap">
+        <div class="clues" aria-live="polite">
+          <div class="clue locked" data-i="0"><div class="head"><span>Clue 1 · Hard</span><span class="when"></span></div><div class="text">Hidden until twenty seconds</div></div>
+          <div class="clue locked" data-i="1"><div class="head"><span>Clue 2 · Medium</span><span class="when"></span></div><div class="text">Hidden until forty seconds</div></div>
+          <div class="clue locked" data-i="2"><div class="head"><span>Clue 3 · You should get it</span><span class="when"></span></div><div class="text">Hidden until fifty seconds</div></div>
+        </div>
+        <div class="reveal-row">
+          <button class="btn btn-ghost" id="revealBtn">Reveal the band</button>
+          <span class="hint" id="revealHint">Reveals itself at 1:00</span>
+        </div>
+      </div>
+      <div class="reveal hidden" id="revealCard" aria-live="assertive">
+        <div class="eyebrow">In the style of</div>
+        <div class="band" id="bandName"></div>
+        <div class="cat"><span class="pips" id="pips2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><small>Category <span id="catNum2"></span></small><span id="catLabel2"></span></span><span class="tag hidden" id="earlyTag">Peeked early</span></div>
+        <div class="actions">
+          <button class="btn btn-sun" id="nextBtn">Next band →</button>
+          <button class="btn btn-ghost btn-small" id="origBtn">▶ Hear the original</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools">
+      <button class="link" id="shuffleBtn">Shuffle the deck</button>
+      <button class="link" id="replayStory">Replay the story</button>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-label="About the game">
+    <div class="panel">
+      <h2>Why this exists</h2>
+      <p>The song stays the song. The costume changes. That’s the point.</p>
+      <p>A good song is a good song when it’s written well. Same lyrics. Different prompts. Different results. This was the first song Hello Texas ever wrote, so it got to wear every outfit in the closet.</p>
+    </div>
+    <div class="panel">
+      <h2>The categories</h2>
+      <ul class="ranks" id="ranks"></ul>
+    </div>
+  </section>
+</main>
+<footer><a href="/">Hello Texas Records</a> · Belton, Texas</footer>
+
+<audio id="mystery" preload="none"></audio>
+<audio id="original" preload="none"></audio>
+
+<script>
+(()=>{
+const CLUE_AT=[20,40,50], REVEAL_AT=60;
+const STORY_TEXT_AT=5, STORY_SING_AT=20, STORY_DRUMS_AT=42, STORY_CHORUS_AT=66, STORY_END_AT=90;
+const STORY=[
+  'Hello Texas started writing music in January 2026 after a phone conversation with Steve Peters and Stephen Bender.',
+  'This was the first song they wrote together with plans to get together and figure out how to play it on guitar.',
+  'But they found Artificial Intelligence and were able to elevate it much more quickly.',
+  'This is their story.',
+  'A good song is a good song when it’s written well.',
+  'To prove it, we generated the same song with different styles.',
+  'This is how AI generates it. Same lyrics. Different prompts.',
+  'Here are the results:'
+];
+const RANKS={1:'Obvious',2:'Yeah. That’s pretty good!',3:'I can hear it. I guess.',4:'Thank God for the clues! I’d have never known.',5:'What? That doesn’t sound like them at all!'};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const mystery=$('#mystery'), original=$('#original');
+let data=null, queue=[], idx=0, round=0, revealed=false, early=false, storyTimer=null, storyT=0, origOn=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function buildQueue(){   // easy to hard, then around again: 1,2,3,4,5,1,2,…  (shuffled inside each category)
+  const g={1:[],2:[],3:[],4:[],5:[]};data.tracks.forEach(t=>g[t.rank>=1&&t.rank<=5?t.rank:3].push(t));
+  for(const k in g)g[k]=shuffle(g[k]);
+  const out=[];let more=true;while(more){more=false;for(let r=1;r<=5;r++)if(g[r].length){out.push(g[r].shift());more=true}}
+  return out;
+}
+function show(id){['welcome','story','game'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id))}
+function setPips(el,n){[...el.children].forEach((p,i)=>p.classList.toggle('on',i<n))}
+function fade(a,ms=900){if(!a||a.paused)return;const v0=a.volume,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/ms);a.volume=v0*(1-k);if(k<1)requestAnimationFrame(step);else{a.pause();a.volume=1}};requestAnimationFrame(step)}
+
+// ---- the story ----
+function playStory(){
+  stopRound();show('story');storyT=0;
+  $('#lines').innerHTML=STORY.map((l,i)=>`<div class="line${i===STORY.length-1?' last':''}">${l}</div>`).join('');
+  $('#storyStart').classList.add('hidden');$('#storySkip').classList.remove('hidden');$('#storyBar').style.width='0';
+  $('#storyStatus').textContent='Warming up…';
+  original.src=data.intro;original.currentTime=0;original.volume=1;
+  original.play().catch(()=>{$('#storyStatus').textContent='The song wouldn’t start. Tap “Skip to the game” to jump in.'});
+  clearInterval(storyTimer);storyTimer=setInterval(tickStory,250);
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+function tickStory(){
+  storyT=original.paused&&original.currentTime===0?storyT:original.currentTime;
+  const step=(STORY_END_AT-STORY_TEXT_AT)/STORY.length, ls=$$('#lines .line');
+  let lastOn=-1;ls.forEach((l,i)=>{if(storyT>=STORY_TEXT_AT+step*i){l.classList.add('on');lastOn=i}});
+  ls.forEach((l,i)=>l.classList.toggle('past',i<lastOn&&!l.classList.contains('last')));
+  $('#storyBar').style.width=Math.min(100,storyT/STORY_END_AT*100)+'%';
+  $('#storyStatus').textContent=storyT<STORY_SING_AT?'The original · intro':storyT<STORY_DRUMS_AT?'The original · first verse':storyT<STORY_CHORUS_AT?'The original · here come the drums':'The original · chorus';
+  if(storyT>=STORY_END_AT)endStory();
+}
+function endStory(){
+  clearInterval(storyTimer);storyTimer=null;fade(original,2500);
+  $$('#lines .line').forEach(l=>l.classList.add('on'));$('#storyBar').style.width='100%';
+  $('#storyStatus').textContent='That’s the original. Now let’s play dress-up.';
+  $('#storyStart').classList.remove('hidden');$('#storySkip').classList.add('hidden');$('#storyStart').focus();
+}
+function toGame(){clearInterval(storyTimer);storyTimer=null;fade(original,800);show('game');startRound(true);$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+
+// ---- a round ----
+function track(){return queue[idx]}
+function resetRoundUI(){
+  const t=track();revealed=false;early=false;origOn=false;
+  $('#roundCount').textContent=`Round ${round} · ${data.tracks.length} versions`;
+  setPips($('#pips'),t.rank);$('#catNum').textContent=t.rank;$('#catLabel').textContent=RANKS[t.rank];
+  $$('.clue').forEach((c,i)=>{c.className='clue locked';c.querySelector('.text').textContent=['Hidden until twenty seconds','Hidden until forty seconds','Hidden until fifty seconds'][i];c.querySelector('.when').textContent='at '+fmt(CLUE_AT[i])});
+  $('#cluesWrap').classList.remove('hidden');$('#revealCard').classList.add('hidden');
+  $('#revealHint').textContent='Reveals itself at '+fmt(REVEAL_AT);
+  $$('.tick').forEach(k=>k.classList.remove('hit'));
+  render(0);
+}
+function startRound(autoplay){
+  original.pause();
+  resetRoundUI();
+  const t=track();
+  mystery.src=t.audio;mystery.currentTime=0;mystery.volume=1;
+  setStatus('Loading…');
+  if(autoplay)mystery.play().catch(()=>setStatus('Press play'));
+}
+function stopRound(){mystery.pause();original.pause()}
+function setStatus(s,err){const el=$('#status');el.textContent=s;el.classList.toggle('err',!!err)}
+function render(t){
+  $('#time').textContent=fmt(t);
+  const C=2*Math.PI*46,f=$('#ringFill');f.style.strokeDasharray=C;f.style.strokeDashoffset=C*(1-Math.min(1,t/REVEAL_AT));
+  $$('.tick').forEach(k=>k.classList.toggle('hit',t>=+k.dataset.at));
+  if(revealed)return;
+  $$('.clue').forEach((c,i)=>{
+    if(t>=CLUE_AT[i]&&c.classList.contains('locked')){c.className='clue open';c.querySelector('.text').textContent=track().clues[i]||'';c.querySelector('.when').textContent=''}
+    else if(c.classList.contains('locked'))c.querySelector('.when').textContent=t>0?'in '+Math.ceil(CLUE_AT[i]-t)+'s':'at '+fmt(CLUE_AT[i]);
+  });
+  if(t>0)$('#revealHint').textContent='Reveals itself in '+Math.max(0,Math.ceil(REVEAL_AT-t))+'s';
+  if(t>=REVEAL_AT)reveal(false);
+}
+function reveal(isEarly){
+  if(revealed)return;revealed=true;early=isEarly;const t=track();
+  // show whatever clues they skipped, so nobody misses the jokes
+  $$('.clue').forEach((c,i)=>{if(c.classList.contains('locked')){c.className='clue open';c.querySelector('.text').textContent=t.clues[i]||'';c.querySelector('.when').textContent=''}});
+  $('#bandName').textContent=t.band;setPips($('#pips2'),t.rank);$('#catNum2').textContent=t.rank;$('#catLabel2').textContent=RANKS[t.rank];
+  $('#earlyTag').classList.toggle('hidden',!isEarly);
+  $('#revealCard').classList.remove('hidden');$('.reveal-row').classList.add('hidden');
+  $('#origBtn').textContent='▶ Hear the original';
+  if(!mystery.paused)setStatus('Still playing · '+t.band);
+  $('#nextBtn').focus({preventScroll:true});
+  if(innerWidth<860)$('#revealCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+}
+function next(){idx=(idx+1)%queue.length;round++;$('.reveal-row').classList.remove('hidden');startRound(true);if(innerWidth<860)$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+function toggleOriginal(){   // after the reveal: flip between this version and the original
+  if(!origOn){mystery.pause();original.src=data.intro;original.currentTime=STORY_SING_AT;original.play().catch(()=>{});origOn=true;$('#origBtn').textContent='▶ Back to '+track().band;setStatus('Playing the original')}
+  else{original.pause();origOn=false;mystery.play().catch(()=>{});$('#origBtn').textContent='▶ Hear the original'}
+}
+
+// ---- audio events ----
+mystery.addEventListener('timeupdate',()=>render(mystery.currentTime));
+mystery.addEventListener('playing',()=>{$('#disc').classList.remove('paused');setIcon(true);setStatus(revealed?'Still playing · '+track().band:'Listen…')});
+mystery.addEventListener('pause',()=>{$('#disc').classList.add('paused');setIcon(false);if(!origOn&&mystery.currentTime>0&&!mystery.ended)setStatus('Paused')});
+mystery.addEventListener('waiting',()=>{if(!revealed)setStatus('Loading…')});
+mystery.addEventListener('ended',()=>{if(!revealed)reveal(false);setStatus('That’s the whole song')});
+mystery.addEventListener('error',()=>{if(mystery.src)setStatus('This one won’t load. Try “Next band” after the reveal.',true);if(!revealed&&mystery.getAttribute('src'))reveal(false)});
+original.addEventListener('ended',()=>{if(origOn){origOn=false;$('#origBtn').textContent='▶ Hear the original'}});
+function setIcon(playing){$('#playPause').setAttribute('aria-label',playing?'Pause':'Play');$('#ppIcon').innerHTML=playing?'<path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path fill="currentColor" d="M8 5v14l11-7z"/>'}
+
+// ---- controls ----
+$('#playStory').onclick=playStory;$('#replayStory').onclick=playStory;
+$('#skipToGame').onclick=toGame;$('#storySkip').onclick=toGame;$('#storyStart').onclick=toGame;
+$('#playPause').onclick=()=>{if(origOn)toggleOriginal();else if(mystery.paused)mystery.play().catch(()=>setStatus('Couldn’t play that one',true));else mystery.pause()};
+$('#revealBtn').onclick=()=>reveal(true);
+$('#nextBtn').onclick=next;$('#origBtn').onclick=toggleOriginal;
+$('#shuffleBtn').onclick=()=>{queue=buildQueue();idx=0;round=1;$('.reveal-row').classList.remove('hidden');startRound(true)};
+document.addEventListener('keydown',e=>{
+  if($('#game').classList.contains('hidden')||e.target.closest('input,textarea'))return;
+  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();$('#playPause').click()}
+  else if(e.key==='r'&&!revealed)reveal(true);
+  else if(e.key==='n'&&revealed)next();
+});
+
+// ---- boot ----
+$('#ranks').innerHTML=[1,2,3,4,5].map(r=>`<li><span class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span><span>${r} · ${RANKS[r]}</span></li>`).join('');
+$$('.tick').forEach(k=>{const a=(+k.dataset.at/REVEAL_AT)*2*Math.PI-Math.PI/2,R=46;k.style.left=(50+Math.cos(a)*R)+'%';k.style.top=(50+Math.sin(a)*R)+'%'});   // clue marks on the ring
+fetch('tracks.json').then(r=>r.json()).then(d=>{data=d;queue=buildQueue();idx=0;round=1;$('#countA').textContent=d.tracks.length;resetRoundUI()})
+  .catch(()=>{$('#welcome .actions').innerHTML='<p>The game didn’t load. Refresh to try again.</p>'});
+})();
+</script>
+</body>
+</html>
