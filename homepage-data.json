@@ -85,8 +85,16 @@
       "albumOrder": 1,
       "audio": "https://www.dropbox.com/scl/fi/gw76ynyxtfrz0gfuf6ea3/rio-valencia-buenos-noches-mp3.mp3?rlkey=8aygdxdod8fpkiqinlyfk701h&raw=1",
       "needsWav": false,
-      "streaming": {},
-      "hasSrt": false
+      "streaming": {
+        "spotify": "",
+        "apple": "",
+        "youtubeMusic": ""
+      },
+      "hasSrt": false,
+      "sunoPrompt": "Modern Latin Pop, Slow Reggaeton, 88 BPM, Warm nylon guitar introduces the melody before muted reggaeton dembow and deep sub bass settle into an understated groove, A lyrical muted trumpet answers the lead vocal throughout the chorus, becoming the signature melodic motif, Soft hand percussion, electric piano, subtle synth pads and gentle ambient textures create a warm urban midnight atmosphere, Smooth intimate male vocal with natural phrasing and restrained emotion, Contemporary Latin radio production with spacious stereo imaging, warm analog character, expressive dynamics, English lyrics naturally woven with conversational Spanish phrases, no rap sections, no vocal runs, cinematic but understated, âEDM drops, âtrap hi-hats, âdance-pop, âorchestral, âmariachi, âsalsa horns, âhard reggaeton, âaggressive vocals, âgospel choir, âacoustic ballad, âarena rock, âlo-fi, âtropical house, âdubstep",
+      "sunoDate": "06/24/2026",
+      "sunoLink": "https://suno.com/s/HgKshiIU1udXn3x9",
+      "lyrics": "[Verse 1]\nThe last song fades from the corner bar\nBut neither of us heads for home\nYour fingers brush against my hand\nLike they know just where to land\nYou grin and whisper,\n\"Ven conmigo.\"\n\n[Pre-Chorus]\nNo destination,\nNo reason why.\nJust one more corner\nBefore goodnight.\n\n[Chorus]\nBuenos noches,\nEverybody says it first.\nWe just smile\nLike we've forgotten how it works.\nQuÃ©date un poco,\nLet the moon watch us from above.\nBuenos nochesâ\nHardest words when you're in love.\n\n[Verse 2]\nMy jacket wrapped around your shoulders,\nSummer breeze across the square.\nSomeone plays an old bolero,\nFloating softly through the air.\nYou laugh and tell me,\n\"No te vayas.\"\n\n[Pre-Chorus]\nOne more story,\nOne more street.\nThe city's quieter\nWith every step we keep.\n\n[Chorus]\nBuenos noches,\nEverybody says it first.\nWe just smile\nLike we've forgotten how it works.\nQuÃ©date un poco,\nLeave another minute free.\nBuenos nochesâ\nNot quite yet... don't leave me.\n\n[Bridge]\nMorning's waiting\nSomewhere else.\nRight now the city\nKeeping us to itself.\nNo need to hurry,\nNothing to prove.\nJust one more street\nWith you.\n\n[Final Chorus]\nBuenos noches,\nNow the sky is turning blue.\nStill I'm hoping\nThere's another walk with you.\nHasta maÃ±ana...\nSounds a little easier now.\nBuenos nochesâ\nI'll find you again somehow.\n\n[Outro]\nBuenas noches...\nHasta maÃ±ana..."
     },
     {
       "id": "taylor-martin-she-loved-horses",
@@ -226,49 +234,6 @@
       "trackNumber": 2
     },
     {
-      "id": "rio-valencia-fuego-lento",
-      "artistId": "rio-valencia",
-      "artist": "Rio Valencia",
-      "title": "Fuego Lento",
-      "album": "Midnight Line",
-      "genre": "Latin pop / reggaeton fusion",
-      "releaseType": "single",
-      "releaseDate": "2026-05-27",
-      "coverImage": "https://raw.githubusercontent.com/SteveP999/Rio-Valencia/main/images/covers/rio-valencia-fuego-lento-cover.png",
-      "albumCover": "https://raw.githubusercontent.com/SteveP999/Rio-Valencia/main/images/covers/rio-valencia-midnight-line-ALBUM-cover.png",
-      "audioFile": "https://www.dropbox.com/scl/fi/oxbuh9er967uqk8vh0v17/rio-valencia-fuego-lento-mp3.mp3?rlkey=4raf1rl7xr3exlmd721dsst2a&raw=1",
-      "audioSrc": "https://www.dropbox.com/scl/fi/oxbuh9er967uqk8vh0v17/rio-valencia-fuego-lento-mp3.mp3?rlkey=4raf1rl7xr3exlmd721dsst2a&raw=1",
-      "youtubeUrl": "",
-      "videos": [],
-      "featured": false,
-      "explicit": false,
-      "includeOnRadio": true,
-      "includeOnHomepage": true,
-      "tags": [],
-      "unique": "REG",
-      "radio": "RAD",
-      "writer": "P",
-      "trackTime": "3:18",
-      "workNo": "80223561",
-      "regDate": "06/01/2026",
-      "iswc": "T3410060850",
-      "songview": "Reconciled",
-      "liveDate": "",
-      "releaseId": "",
-      "upc": "",
-      "isrc": "",
-      "regTitle": "FUEGO LENTO",
-      "regArtists": [
-        "PETERS STEVEN SCOTT MR"
-      ],
-      "trackNumber": 3,
-      "albumOrder": 3,
-      "audio": "https://www.dropbox.com/scl/fi/oxbuh9er967uqk8vh0v17/rio-valencia-fuego-lento-mp3.mp3?rlkey=4raf1rl7xr3exlmd721dsst2a&raw=1",
-      "needsWav": false,
-      "streaming": {},
-      "hasSrt": false
-    },
-    {
       "id": "skyline-theory-ghost-in-the-mirror",
       "artistId": "skyline-theory",
       "artist": "Skyline Theory",
@@ -402,10 +367,10 @@
         "youtubeMusic": ""
       },
       "hasSrt": false,
-      "sunoPrompt": "[Intro – JAEHYUN, soft / breathy]\nYeah…\nJust for two nights\n\n[Verse 1 – MINJAE, JISSUNG]\nWe don’t talk about forever\nWe don’t say where this goes\nCity lights, we’re getting closer\nBut we already know\n\n[Pre-Chorus – SEUNGHO, DOYUN]\nDon’t say my name like you mean it\nDon’t make this harder to leave\nWe’re just a spark in the evening\nBurning fast, make-believe\n\n[Chorus – ALL (JAEHYUN lead)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nNo tomorrow in your eyes\nSo don’t you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Post-Chorus – HYUK, TAEWOON (rhythmic)]\nTwo nights, two nights\nNo strings, no ties\nTwo nights, two nights\nThen we disappear by sunrise\n\n[Verse 2 – TAEWOON (rap), HYUK]\nNo names, no past, just a moment\nNo promises left unspoken\nTouch burns but we don’t show it\nClock ticks but we stay frozen\n\nYeah we dance like we’re timeless\nBut we’re running out of time, yeah\nYou look at me like it’s forever\nBut forever’s not tonight, yeah\n\n[Pre-Chorus – DOYUN, SEUNGHO]\nDon’t hold me close like you need it\nDon’t make me something to keep\nWe’re just a dream in the moonlight\nGone the second we sleep\n\n[Chorus – ALL (JAEHYUN lead)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nNo tomorrow in your eyes\nSo don’t you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Bridge – JISSUNG, MINJAE, stripped]\nWhat if we stayed?\nWhat if we lied?\nWhat if this moment could rewrite time?\n\n[Build – ALL, layered harmonies]\nBut we both know\nWhere this goes\n\n[Final Chorus – ALL (full power)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nEven if it’s all a lie\nI’ll believe it for tonight\n\nTwo nights, we can be reckless\nLet the memory be endless\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Outro – JAEHYUN, soft fade]\nJust for two nights…",
+      "sunoPrompt": "[Intro â JAEHYUN, soft / breathy]\nYeahâ¦\nJust for two nights\n\n[Verse 1 â MINJAE, JISSUNG]\nWe donât talk about forever\nWe donât say where this goes\nCity lights, weâre getting closer\nBut we already know\n\n[Pre-Chorus â SEUNGHO, DOYUN]\nDonât say my name like you mean it\nDonât make this harder to leave\nWeâre just a spark in the evening\nBurning fast, make-believe\n\n[Chorus â ALL (JAEHYUN lead)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nNo tomorrow in your eyes\nSo donât you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Post-Chorus â HYUK, TAEWOON (rhythmic)]\nTwo nights, two nights\nNo strings, no ties\nTwo nights, two nights\nThen we disappear by sunrise\n\n[Verse 2 â TAEWOON (rap), HYUK]\nNo names, no past, just a moment\nNo promises left unspoken\nTouch burns but we donât show it\nClock ticks but we stay frozen\n\nYeah we dance like weâre timeless\nBut weâre running out of time, yeah\nYou look at me like itâs forever\nBut foreverâs not tonight, yeah\n\n[Pre-Chorus â DOYUN, SEUNGHO]\nDonât hold me close like you need it\nDonât make me something to keep\nWeâre just a dream in the moonlight\nGone the second we sleep\n\n[Chorus â ALL (JAEHYUN lead)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nNo tomorrow in your eyes\nSo donât you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Bridge â JISSUNG, MINJAE, stripped]\nWhat if we stayed?\nWhat if we lied?\nWhat if this moment could rewrite time?\n\n[Build â ALL, layered harmonies]\nBut we both know\nWhere this goes\n\n[Final Chorus â ALL (full power)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nEven if itâs all a lie\nIâll believe it for tonight\n\nTwo nights, we can be reckless\nLet the memory be endless\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Outro â JAEHYUN, soft fade]\nJust for two nightsâ¦",
       "sunoDate": "4/17/2026",
       "sunoLink": "https://suno.com/s/7rnGu7kMchvaFOzb",
-      "lyrics": "[Intro – JAEHYUN, soft / breathy]\nYeah…\nJust for two nights\n\n[Verse 1 – MINJAE, JISSUNG]\nWe don’t talk about forever\nWe don’t say where this goes\nCity lights, we’re getting closer\nBut we already know\n\n[Pre-Chorus – SEUNGHO, DOYUN]\nDon’t say my name like you mean it\nDon’t make this harder to leave\nWe’re just a spark in the evening\nBurning fast, make-believe\n\n[Chorus – ALL (JAEHYUN lead)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nNo tomorrow in your eyes\nSo don’t you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Post-Chorus – HYUK, TAEWOON (rhythmic)]\nTwo nights, two nights\nNo strings, no ties\nTwo nights, two nights\nThen we disappear by sunrise\n\n[Verse 2 – TAEWOON (rap), HYUK]\nNo names, no past, just a moment\nNo promises left unspoken\nTouch burns but we don’t show it\nClock ticks but we stay frozen\n\nYeah we dance like we’re timeless\nBut we’re running out of time, yeah\nYou look at me like it’s forever\nBut forever’s not tonight, yeah\n\n[Pre-Chorus – DOYUN, SEUNGHO]\nDon’t hold me close like you need it\nDon’t make me something to keep\nWe’re just a dream in the moonlight\nGone the second we sleep\n\n[Chorus – ALL (JAEHYUN lead)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nNo tomorrow in your eyes\nSo don’t you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Bridge – JISSUNG, MINJAE, stripped]\nWhat if we stayed?\nWhat if we lied?\nWhat if this moment could rewrite time?\n\n[Build – ALL, layered harmonies]\nBut we both know\nWhere this goes\n\n[Final Chorus – ALL (full power)]\nWe only got two nights, don’t waste it\nHearts on fire, can’t fake this\nEven if it’s all a lie\nI’ll believe it for tonight\n\nTwo nights, we can be reckless\nLet the memory be endless\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Outro – JAEHYUN, soft fade]\nJust for two nights…"
+      "lyrics": "[Intro â JAEHYUN, soft / breathy]\nYeahâ¦\nJust for two nights\n\n[Verse 1 â MINJAE, JISSUNG]\nWe donât talk about forever\nWe donât say where this goes\nCity lights, weâre getting closer\nBut we already know\n\n[Pre-Chorus â SEUNGHO, DOYUN]\nDonât say my name like you mean it\nDonât make this harder to leave\nWeâre just a spark in the evening\nBurning fast, make-believe\n\n[Chorus â ALL (JAEHYUN lead)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nNo tomorrow in your eyes\nSo donât you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Post-Chorus â HYUK, TAEWOON (rhythmic)]\nTwo nights, two nights\nNo strings, no ties\nTwo nights, two nights\nThen we disappear by sunrise\n\n[Verse 2 â TAEWOON (rap), HYUK]\nNo names, no past, just a moment\nNo promises left unspoken\nTouch burns but we donât show it\nClock ticks but we stay frozen\n\nYeah we dance like weâre timeless\nBut weâre running out of time, yeah\nYou look at me like itâs forever\nBut foreverâs not tonight, yeah\n\n[Pre-Chorus â DOYUN, SEUNGHO]\nDonât hold me close like you need it\nDonât make me something to keep\nWeâre just a dream in the moonlight\nGone the second we sleep\n\n[Chorus â ALL (JAEHYUN lead)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nNo tomorrow in your eyes\nSo donât you fall in love tonight\n\nTwo nights, we can be reckless\nNo regrets when the sun hits\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Bridge â JISSUNG, MINJAE, stripped]\nWhat if we stayed?\nWhat if we lied?\nWhat if this moment could rewrite time?\n\n[Build â ALL, layered harmonies]\nBut we both know\nWhere this goes\n\n[Final Chorus â ALL (full power)]\nWe only got two nights, donât waste it\nHearts on fire, canât fake this\nEven if itâs all a lie\nIâll believe it for tonight\n\nTwo nights, we can be reckless\nLet the memory be endless\nWhen it fades, we say goodbye\nBut we were everything for two nights\n\n[Outro â JAEHYUN, soft fade]\nJust for two nightsâ¦"
     },
     {
       "id": "skyline-theory-stay-until-the-sunrise",
@@ -535,6 +500,49 @@
       "needsWav": false,
       "streaming": {},
       "hasSrt": false
+    },
+    {
+      "id": "skyline-theory-echoes-in-the-dark",
+      "artistId": "skyline-theory",
+      "artist": "Skyline Theory",
+      "title": "Echoes in the Dark",
+      "album": "Fade and Fire",
+      "genre": "EDM / progressive house",
+      "releaseType": "single",
+      "releaseDate": "",
+      "coverImage": "https://raw.githubusercontent.com/SteveP999/Skyline-Theory/main/images/covers/skyline-theory-echoes-in-the-dark-cover.png",
+      "albumCover": "https://raw.githubusercontent.com/SteveP999/Skyline-Theory/main/images/covers/skyline-theory-fade-and-fire-ALBUM-cover.png",
+      "audioFile": "https://www.dropbox.com/scl/fi/qck713fejn6mkdbixgz5b/Echoes-in-the-Dark-Mastered-MP3.mp3?rlkey=c12ew6a676oja0lsg36g5cg9f&raw=1",
+      "audioSrc": "https://www.dropbox.com/scl/fi/qck713fejn6mkdbixgz5b/Echoes-in-the-Dark-Mastered-MP3.mp3?rlkey=c12ew6a676oja0lsg36g5cg9f&raw=1",
+      "youtubeUrl": "",
+      "videos": [],
+      "featured": false,
+      "explicit": false,
+      "includeOnRadio": true,
+      "includeOnHomepage": true,
+      "tags": [],
+      "unique": "REG",
+      "radio": "RAD",
+      "writer": "P",
+      "trackTime": "4:50",
+      "workNo": "78905436",
+      "regDate": "04/21/2026",
+      "iswc": "T3403081807",
+      "songview": "Reconciled",
+      "liveDate": "",
+      "releaseId": "",
+      "upc": "",
+      "isrc": "",
+      "regTitle": "ECHO IN THE DARK",
+      "regArtists": [
+        "PETERS STEVEN SCOTT MR"
+      ],
+      "trackNumber": 2,
+      "albumOrder": 2,
+      "audio": "https://www.dropbox.com/scl/fi/qck713fejn6mkdbixgz5b/Echoes-in-the-Dark-Mastered-MP3.mp3?rlkey=c12ew6a676oja0lsg36g5cg9f&raw=1",
+      "needsWav": false,
+      "streaming": {},
+      "hasSrt": false
     }
   ],
   "featuredArtists": [
@@ -652,8 +660,10 @@
         "Roster Photos/september-skies-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "Happy Days",
-      "tagline": "Alternative rock that fills a stadium with one chord"
+      "latestTitle": "No Words Fill the Page",
+      "tagline": "Alternative rock that fills a stadium with one chord",
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "avery-ivey",
@@ -762,7 +772,7 @@
       },
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "I'll See You There",
+      "latestTitle": "Smoke My Smoke",
       "heroLogoScale": 2.25,
       "heroLogoMaxHeight": 560,
       "heroLogoOffsetY": 0,
@@ -833,7 +843,9 @@
         "Roster Photos/stephen-parsons-roster-photo.png",
         "htr-logo.png"
       ],
-      "tagline": "Raw. Honest. No filter."
+      "tagline": "Raw. Honest. No filter.",
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "parsons-cross",
@@ -863,7 +875,9 @@
         "htr-logo.png"
       ],
       "latestTitle": "The Return",
-      "tagline": "Worship that doesn't ask permission"
+      "tagline": "Worship that doesn't ask permission",
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "rio-valencia",
@@ -892,7 +906,7 @@
         "Roster Photos/rio-valencia-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "Fuego Lento",
+      "latestTitle": "Buenos Noches",
       "tagline": "Latin fire with no boundaries"
     },
     {
@@ -1127,7 +1141,9 @@
         "htr-logo.png"
       ],
       "latestTitle": "Bubblegum",
-      "tagline": "Alt-rock built for lift-off"
+      "tagline": "Alt-rock built for lift-off",
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "bailey-wade",
@@ -1442,7 +1458,9 @@
         "Roster Photos/bender/bender-roster-photo.png",
         "Roster Photos/bender-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "brent-alan",
@@ -1499,35 +1517,6 @@
       "imageCandidates": [
         "Roster Photos/riven-ashton/riven-ashton-roster-photo.png",
         "Roster Photos/riven-ashton-roster-photo.png",
-        "htr-logo.png"
-      ]
-    },
-    {
-      "id": "hello-christmas",
-      "name": "Hello Christmas",
-      "githubRepo": "SteveP999/hello-christmas",
-      "siteUrl": "https://hello-christmas.hellotexasrecords.com",
-      "genre": "Christmas Music",
-      "tagline": "Merry Christmas From Hello Texas",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Hello Christmas by HTR Collective",
-      "logo": "images/logos/hello-christmas-logo.png",
-      "heroImage": "Roster Photos/hello-christmas/hello-christmas-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/hello-christmas/hello-christmas-roster-photo.png",
-        "Roster Photos/hello-christmas-roster-photo.png",
         "htr-logo.png"
       ]
     },
