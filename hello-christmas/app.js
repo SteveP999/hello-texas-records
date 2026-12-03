@@ -34,7 +34,7 @@ const songs=[
 const eggs=[
 {day:4,artist:'The Brightons',title:'Paper and Bows',bonus:'Yesterday’s Girl',icon:'🎁',label:'sloppily wrapped package',x:61,y:77},
 {day:8,artist:'Honey Belles',title:'Candy Cane Hearts',bonus:'Sugar in My Coffee',icon:'💝',label:'candy cane heart',x:45,y:44},
-{day:12,artist:'Daniel Kincaid',title:'This Time Next Christmas',bonus:'I Was a Song?',icon:'🟢',label:'Christmas wreath',x:96,y:14},
+{day:12,artist:'Daniel Kincaid',title:'This Time Next Christmas',bonus:'I Was a Song',icon:'🟢',label:'Christmas wreath',x:96,y:14},
 {day:16,artist:'Cheap Silver',title:'All I Got Was Trouble',bonus:'I’m a Fool',icon:'🌿',label:'mistletoe',x:64,y:7},
 {day:20,artist:'Avery Ivey',title:'My Favorite Kind of Christmas',bonus:'Wildflower',icon:'☕☕',label:'two cups of coffee',x:88,y:73}];
 // Fireside surprises: six artists who aren't on the Christmas album. Guests see each on its day; Insiders see all, darkened until its day.
