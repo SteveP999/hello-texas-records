@@ -213,6 +213,7 @@ footer a{color:var(--paper2)}
         <div class="reveal-row">
           <button class="btn btn-ghost" id="revealBtn">Reveal the band</button>
           <span class="hint" id="revealHint">Reveals itself at 1:00</span>
+          <button class="btn btn-sun btn-small hidden" id="skipBtn">Skip this one →</button>
         </div>
       </div>
       <div class="reveal hidden" id="revealCard" aria-live="assertive">
@@ -267,7 +268,7 @@ const RANKS={1:'Obvious',2:'Yeah. That’s pretty good!',3:'I can hear it. I gue
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const mystery=$('#mystery'), original=$('#original');
-let data=null, queue=[], idx=0, round=0, revealed=false, early=false, storyTimer=null, storyT=0, origOn=false;
+let fails=0,data=null, queue=[], idx=0, round=0, revealed=false, early=false, storyTimer=null, storyT=0, origOn=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -319,6 +320,7 @@ function resetRoundUI(){
   $$('.clue').forEach((c,i)=>{c.className='clue locked';c.querySelector('.text').textContent=['Hidden until twenty seconds','Hidden until forty seconds','Hidden until fifty seconds'][i];c.querySelector('.when').textContent='at '+fmt(CLUE_AT[i])});
   $('#cluesWrap').classList.remove('hidden');$('#revealCard').classList.add('hidden');
   $('#revealHint').textContent='Reveals itself at '+fmt(REVEAL_AT);
+  $('#skipBtn').classList.add('hidden');$('#revealBtn').classList.remove('hidden');$('#revealHint').classList.remove('hidden');
   $$('.tick').forEach(k=>k.classList.remove('hit'));
   render(0);
 }
@@ -368,7 +370,13 @@ mystery.addEventListener('playing',()=>{$('#disc').classList.remove('paused');se
 mystery.addEventListener('pause',()=>{$('#disc').classList.add('paused');setIcon(false);if(!origOn&&mystery.currentTime>0&&!mystery.ended)setStatus('Paused')});
 mystery.addEventListener('waiting',()=>{if(!revealed)setStatus('Loading…')});
 mystery.addEventListener('ended',()=>{if(!revealed)reveal(false);setStatus('That’s the whole song')});
-mystery.addEventListener('error',()=>{if(mystery.src)setStatus('This one won’t load. Try “Next band” after the reveal.',true);if(!revealed&&mystery.getAttribute('src'))reveal(false)});
+mystery.addEventListener('error',()=>{   // a version that won't load: say so and offer a skip. Never give the answer away.
+  if(!mystery.getAttribute('src'))return;
+  fails++;$('#disc').classList.add('paused');setIcon(false);
+  setStatus(fails>=3?'The band versions are offline right now. Check back soon.':'This version won’t load right now.',true);
+  if(!revealed){$('#revealBtn').classList.add('hidden');$('#revealHint').classList.add('hidden');$('#skipBtn').classList.remove('hidden')}
+});
+mystery.addEventListener('playing',()=>{fails=0});
 original.addEventListener('ended',()=>{if(origOn){origOn=false;$('#origBtn').textContent='▶ Hear the original'}});
 function setIcon(playing){$('#playPause').setAttribute('aria-label',playing?'Pause':'Play');$('#ppIcon').innerHTML=playing?'<path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path fill="currentColor" d="M8 5v14l11-7z"/>'}
 
@@ -377,7 +385,7 @@ $('#playStory').onclick=playStory;$('#replayStory').onclick=playStory;
 $('#skipToGame').onclick=toGame;$('#storySkip').onclick=toGame;$('#storyStart').onclick=toGame;
 $('#playPause').onclick=()=>{if(origOn)toggleOriginal();else if(mystery.paused)mystery.play().catch(()=>setStatus('Couldn’t play that one',true));else mystery.pause()};
 $('#revealBtn').onclick=()=>reveal(true);
-$('#nextBtn').onclick=next;$('#origBtn').onclick=toggleOriginal;
+$('#nextBtn').onclick=next;$('#skipBtn').onclick=next;$('#origBtn').onclick=toggleOriginal;
 $('#shuffleBtn').onclick=()=>{queue=buildQueue();idx=0;round=1;$('.reveal-row').classList.remove('hidden');startRound(true)};
 document.addEventListener('keydown',e=>{
   if($('#game').classList.contains('hidden')||e.target.closest('input,textarea'))return;
