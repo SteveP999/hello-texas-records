@@ -142,7 +142,11 @@
         "apple": "",
         "youtubeMusic": ""
       },
-      "hasSrt": false
+      "hasSrt": false,
+      "sunoPrompt": "1970s Laurel Canyon soft rock, warm singer-songwriter, 78 BPM, Fingerpicked guitar leads with gentle piano, melodic bass, brushed drums, restrained pedal steel, occasional fiddle, and subtle woodwinds, Rich three-part harmony vocals support an intimate, weathered male lead with quiet restraint and natural phrasing, Warm analog tape recording, open dynamics, natural room ambience, understated production, nostalgic, timeless, deeply human, ‑arena rock, ‑orchestral, ‑cinematic score, ‑EDM, ‑trap hats, ‑synth-pop, ‑heavy electric guitars, ‑autotune, ‑gospel choir, ‑spoken word, ‑modern country pop, ‑bluegrass, ‑aggressive drums",
+      "sunoDate": "06/21/2026",
+      "sunoLink": "https://suno.com/s/ouYABZDIBgLaAUI8",
+      "lyrics": "**Title: She Loved Horses**\n\n[start]\n[length: 195]\n[control: no-repeat, dynamic]\n\n[Verse 1 | intimate male vocal]\nThe first time that I saw her\nShe was laughing in the mornin' rain\nBoots still muddy from the creek\nCalling every horse by name\nShe'd disappear until sunset\nThen come riding home again\n\n[Chorus | warm harmonies]\nShe loved horses\nYou could see it in her eyes\nEvery gate was left unlatched\nEvery trail a new surprise\nI kept dreaming of forever\nShe was chasing open skies\n\n[Verse 2 | gentle storytelling]\nI was saving every paycheck\nShe bought leather for a rein\nI'd talk about the years ahead\nShe'd smile and pray for rain\nShe could never pass a pasture\nWithout slowing down again\n\n[Bridge | vulnerable vocals]\nLooking back\nShe never lied\nI just mistook\nA season...\nFor a life\n\n[Final Chorus | layered harmonies | bigger drums]\nShe loved horses\nNow I know what I couldn't then\nSome were born for front porch lights\nSome for miles that never end\nLast I heard she's somewhere west\nGreeting every morning's sky\nI still smile\nWhenever horses run by...\n\nShe loved horses.\n[end]\n\n\n"
     },
     {
       "id": "silent-oblivion-bubblegum",
@@ -320,11 +324,7 @@
       "albumOrder": 12,
       "audio": "https://www.dropbox.com/scl/fi/h5svn3mi4a63930w9l7ui/We-Don-t-Come-Down-Mastered-MP3.mp3?rlkey=zt4xmckggd78pupouh05pibge&raw=1",
       "needsWav": false,
-      "streaming": {
-        "spotify": "",
-        "apple": "",
-        "youtubeMusic": ""
-      },
+      "streaming": {},
       "hasSrt": false,
       "sunoPrompt": "[Is_MAX_MODE: MAX](MAX)\n[QUALITY: MAX](MAX)\n[REALISM: MAX](MAX)\n[REAL_INSTRUMENTS: MAX](MAX)\nProgressive House, 128 BPM, Euphoric, Uplifting, Supersaw Leads, Pluck Synth, Sidechained Bass, Punchy Kick, Wide Stereo Synths, Build-Up Risers, Festival Drop, Vocal Chops, Female Vocals, Airy, Anthemic",
       "sunoDate": "04/17/2026",
@@ -1638,6 +1638,35 @@
       "imageCandidates": [
         "Roster Photos/faint-fever/faint-fever-roster-photo.png",
         "Roster Photos/faint-fever-roster-photo.png",
+        "htr-logo.png"
+      ]
+    },
+    {
+      "id": "steve-scott",
+      "name": "Steve Scott",
+      "githubRepo": "SteveP999/steve-scott",
+      "siteUrl": "https://steve-scott.hellotexasrecords.com",
+      "genre": "All Genres",
+      "tagline": "The Songwriter",
+      "status": "active",
+      "active": true,
+      "includeOnLabelHome": true,
+      "includeOnRadio": true,
+      "latestTitle": "",
+      "logo": "images/logos/steve-scott-logo.png",
+      "heroImage": "Roster Photos/steve-scott/steve-scott-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/steve-scott/steve-scott-roster-photo.png",
+        "Roster Photos/steve-scott-roster-photo.png",
         "htr-logo.png"
       ]
     }
