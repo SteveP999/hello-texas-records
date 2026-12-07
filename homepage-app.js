@@ -1,4 +1,4 @@
-﻿async function loadHomepage() {
+async function loadHomepage() {
 
   try {
 
@@ -106,7 +106,10 @@ function buildArtistImage(artist) {
   //   Roster Photos/<artist-id>/<artist-id>-roster-photo.png
   // Then the image tag falls back to the older flat file:
   //   Roster Photos/<artist-id>-roster-photo.png
-  return `Roster Photos/${artistId}/${artistId}-roster-photo.png`;
+  // assetVersion (bumped by HTR Studio whenever art is replaced) busts
+  // browser/CDN image caching so new art shows up immediately.
+  const v = artist.assetVersion ? ('?v=' + artist.assetVersion) : '';
+  return `Roster Photos/${artistId}/${artistId}-roster-photo.png${v}`;
 }
 
 
