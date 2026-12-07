@@ -1022,7 +1022,7 @@
         "Roster Photos/brightons-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "I Let You Leave",
+      "latestTitle": "Sweet and Easy",
       "tagline": "Four lads who learned from the greats"
     },
     {
@@ -1639,7 +1639,9 @@
         "Roster Photos/faint-fever/faint-fever-roster-photo.png",
         "Roster Photos/faint-fever-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "steve-scott",
