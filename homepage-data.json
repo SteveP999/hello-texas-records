@@ -366,14 +366,22 @@
       "isrc": "",
       "regTitle": "HEARTS RACING",
       "regArtists": [
-        "PETERS STEVEN SCOTT MR"
+        "NIGHT SHIFT"
       ],
       "trackNumber": 1,
       "albumOrder": 1,
       "audio": "https://www.dropbox.com/scl/fi/rvksbrmd25kl66ot6m7rz/night-shift-hearts-racing-mp3.mp3?rlkey=f1ub15nhbdclmcvag0lzev4v3&raw=1",
       "needsWav": false,
-      "streaming": {},
-      "hasSrt": false
+      "streaming": {
+        "spotify": "",
+        "apple": "",
+        "youtubeMusic": ""
+      },
+      "hasSrt": false,
+      "sunoPrompt": "Funk Disco, Nu-Disco, EDM fusion at 128 BPM with slapping bass guitar, tight four-on-the-floor drums, syncopated rhythm guitar chops, live-feeling percussion grooves, brass stabs, filtered synth pulses, layered analog pads, energetic risers, punchy club compression, wide stereo chorus impact, Male five-member vocals with energetic gang harmonies, chant-driven hooks, rotating lead singers, confident party atmosphere, Blend of late-70s dancefloor funk and modern EDM drop structure with heavy groove emphasis and crisp festival-ready production, ‑euphoric trance, ‑cinematic ambience, ‑country, ‑acoustic ballad, ‑tropical house, ‑trap hi-hats, ‑dubstep wobble bass, ‑shoegaze, ‑slow tempo, ‑whisper vocals, ‑orchestral strings",
+      "sunoDate": "05/22/2026",
+      "sunoLink": "https://suno.com/s/JDLW61gtiKKYVHsa",
+      "lyrics": "[start]\n[control: dynamic, no-repeat]\n[sequence: verse, pre-chorus, chorus, build, drop, verse, pre-chorus, final chorus, outro]\n\n[Verse 1 | funky disco groove | alternating vocals | syncopation]\n[Buck]\nBrake lights lighting up the boulevard\nHearts are racing just as hard\n\n[Steel]\nEngines humming by the parking lot\nBodiesmoving while the room gets hot\n\n[Flex]\nMirrorball spinning above the crowd\nBassline hitting hard and loud\n\n[Ace]\nLights are cutting  through the haze\nEverybody sweating with the bass\n\n[Blaze]\nAnother spark about to ignite\n\n[Pre-Chorus | rising tension | layered harmonies | tension-release]\nWindows glowing overhead\nVelvet ropes and flashing red\nFive shadows in sync tonight\nWaiting for the drop to ignite\n\n[Chorus | disco-EDM hook | stacked harmonies | call-and-response]\nHeartbeats racing into overdrive\nRunning wild beneath the lights\nRhythm climbing higher, higher\nHands up burning like electric fire\n\nMove fast, don’t lose control\nBassline shaking every soul\nEverybody synchronize\nDancing under silver lights\n\n[Build | synth riser | fragmentation]\n[Buck]\nHigher—\n\n[Steel]\nPush the tension to the edge\n\n[Flex]\nFeel the pressure building up\n\n[Ace]\nHold the moment—\n\n[Blaze]\nTime to jump!\n\n[Drop | punchy kick | chant-loop | shout]\nHey! Hey!\nMove into the spotlight\nHey! Hey!\nRunning with the city lights\n\n[Verse 2 | disco bass groove | rotating vocals]\n[Buck]\nTraffic echoes in the dark\n\n[Steel]\nBlue reflections in the park\n\n[Flex]\nCar radios and traffic haze\n\n[Ace]\nBodies drifting thought the waves\n\n[Blaze]\nEvery heartbeat locks in time\nFive voices moving with the line\n\n[Pre-Chorus | bigger percussion | synth layering]\nLights are flashing overhead\nBlue and violet turning red\nFeel the rhythm pull us tight\nFaster into morning light\n\n[Final Chorus | bigger drums | gang harmonies | chant]\nCity pulse in overdrive\nRunning hard beneath the lights\nRhythm climbing higher, higher\nHands up burning like electric wire\n\nMove fast, don’t lose control\nBassline shaking every soul\nEverybody synchronize\nDancing under silver lights\n\n[Outro | atmospheric pads | fading chants | fade: slow]\nBuck! Steel! Flex! Ace! Blaze!\nBuck! Steel! Flex! Ace! Blaze!\n[end]"
     },
     {
       "id": "silent-oblivion-world-cup-victory",
@@ -1399,7 +1407,7 @@
         "Roster Photos/pulse7-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "Final Take",
+      "latestTitle": "Half a Step",
       "tagline": "Coming soon",
       "subLabelId": "",
       "subLabelName": ""
