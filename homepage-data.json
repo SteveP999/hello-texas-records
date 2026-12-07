@@ -1652,7 +1652,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "",
+      "latestTitle": "Black-Eyed Angel",
       "logo": "images/logos/steve-scott-logo.png",
       "heroImage": "Roster Photos/steve-scott/steve-scott-roster-photo.png",
       "dataFiles": {
@@ -1668,7 +1668,9 @@
         "Roster Photos/steve-scott/steve-scott-roster-photo.png",
         "Roster Photos/steve-scott-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     }
   ]
 }
