@@ -730,7 +730,7 @@
         "Roster Photos/avery-ivey-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "I Freeze",
+      "latestTitle": "Less Afraid",
       "tagline": "The voice that grew up in public"
     },
     {
@@ -1103,7 +1103,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Dead Man Walking",
+      "latestTitle": "Bruises on my Memory",
       "logo": "images/logos/elliott-kessler-logo.png",
       "heroImage": "Roster Photos/elliott-kessler/elliott-kessler-roster-photo.png",
       "dataFiles": {
@@ -1633,7 +1633,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Don't Give Up",
+      "latestTitle": "Bruises on my Memory",
       "logo": "images/logos/faint-fever-logo.png",
       "heroImage": "Roster Photos/faint-fever/faint-fever-roster-photo.png",
       "dataFiles": {
@@ -1684,6 +1684,35 @@
       "subLabelId": "",
       "subLabelName": "",
       "assetVersion": 1796683043417
+    },
+    {
+      "id": "west-wind-drifters",
+      "name": "West Wind Drifters",
+      "githubRepo": "SteveP999/west-wind-drifters",
+      "siteUrl": "https://west-wind-drifters.hellotexasrecords.com",
+      "genre": "Doo Wop",
+      "tagline": "Nostalgia like a warm breeze",
+      "status": "active",
+      "active": true,
+      "includeOnLabelHome": true,
+      "includeOnRadio": true,
+      "latestTitle": "",
+      "logo": "images/logos/west-wind-drifters-logo.png",
+      "heroImage": "Roster Photos/west-wind-drifters/west-wind-drifters-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/west-wind-drifters/west-wind-drifters-roster-photo.png",
+        "Roster Photos/west-wind-drifters-roster-photo.png",
+        "htr-logo.png"
+      ]
     }
   ]
 }
