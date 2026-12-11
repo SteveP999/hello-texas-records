@@ -1633,7 +1633,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Bruises on my Memory",
+      "latestTitle": "What it Cost",
       "logo": "images/logos/faint-fever-logo.png",
       "heroImage": "Roster Photos/faint-fever/faint-fever-roster-photo.png",
       "dataFiles": {
@@ -1664,7 +1664,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Black-Eyed Angel",
+      "latestTitle": "You Don't Have To Know",
       "logo": "images/logos/steve-scott-logo.png",
       "heroImage": "Roster Photos/steve-scott/steve-scott-roster-photo.png",
       "dataFiles": {
@@ -1696,7 +1696,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "",
+      "latestTitle": "That Kind of Magic",
       "logo": "images/logos/west-wind-drifters-logo.png",
       "heroImage": "Roster Photos/west-wind-drifters/west-wind-drifters-roster-photo.png",
       "dataFiles": {
@@ -1712,7 +1712,9 @@
         "Roster Photos/west-wind-drifters/west-wind-drifters-roster-photo.png",
         "Roster Photos/west-wind-drifters-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     }
   ]
 }
