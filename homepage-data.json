@@ -731,7 +731,9 @@
         "htr-logo.png"
       ],
       "latestTitle": "Less Afraid",
-      "tagline": "The voice that grew up in public"
+      "tagline": "The voice that grew up in public",
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "skyline-theory",
