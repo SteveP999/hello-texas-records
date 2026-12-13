@@ -1046,7 +1046,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "I Freeze",
+      "latestTitle": "While I Still Want to Go",
       "logo": "images/logos/the-long-weekend-logo.png",
       "heroImage": "Roster Photos/the-long-weekend/the-long-weekend-roster-photo.png",
       "dataFiles": {
@@ -1368,7 +1368,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Don't Need Permission",
+      "latestTitle": "Closer",
       "logo": "images/logos/lori-hayes-logo.png",
       "heroImage": "Roster Photos/lori-hayes/lori-hayes-roster-photo.png",
       "dataFiles": {
@@ -1384,7 +1384,9 @@
         "Roster Photos/lori-hayes/lori-hayes-roster-photo.png",
         "Roster Photos/lori-hayes-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "pulse7",
