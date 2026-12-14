@@ -1046,7 +1046,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "While I Still Want to Go",
+      "latestTitle": "All The Time in the World",
       "logo": "images/logos/the-long-weekend-logo.png",
       "heroImage": "Roster Photos/the-long-weekend/the-long-weekend-roster-photo.png",
       "dataFiles": {
@@ -1352,7 +1352,7 @@
         "Roster Photos/night-shift-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "Saddle Up",
+      "latestTitle": "All Aboard!",
       "tagline": "Disco never died — it just moved to Texas",
       "subLabelId": "",
       "subLabelName": ""
@@ -1568,7 +1568,9 @@
         "Roster Photos/brent-alan/brent-alan-roster-photo.png",
         "Roster Photos/brent-alan-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "riven-ashton",
