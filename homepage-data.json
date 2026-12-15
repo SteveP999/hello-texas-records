@@ -853,7 +853,9 @@
         "htr-logo.png"
       ],
       "latestTitle": "I Freeze (Acoustic)",
-      "tagline": "The reluctant voice that became our soundtrack"
+      "tagline": "The reluctant voice that became our soundtrack",
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "stephen-parsons",
