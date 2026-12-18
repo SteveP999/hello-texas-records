@@ -730,7 +730,7 @@
         "Roster Photos/avery-ivey-roster-photo.png",
         "htr-logo.png"
       ],
-      "latestTitle": "Sweet Lies",
+      "latestTitle": "Me and the Moon",
       "tagline": "The voice that grew up in public",
       "subLabelId": "",
       "subLabelName": ""
@@ -855,7 +855,41 @@
       "latestTitle": "Give or Take",
       "tagline": "The reluctant voice that became our soundtrack",
       "subLabelId": "",
-      "subLabelName": ""
+      "subLabelName": "",
+      "easterEgg": {
+        "enabled": true,
+        "badge": "🎵",
+        "question": "Daniel name-checks two other artists in one of his songs. Who are they?",
+        "clue1": "Daniel was that song.",
+        "clue2": "\"I was right there waiting...\" / \"I’d be there for you...\"",
+        "clueSongTitle": "I Was a Song",
+        "answers": [
+          [
+            "richard marx",
+            "marx"
+          ],
+          [
+            "bon jovi",
+            "the rembrandts",
+            "rembrandts",
+            "the remBrandts"
+          ]
+        ],
+        "wrongHints": {
+          "Every Little Maybe": "Maybe. Maybe Not. It’s not.",
+          "Two Tickets to Anywhere": "This is the wrong ticket.",
+          "Never Say Forever": "This isn’t the track you’re looking for - Forever",
+          "Still Falling For You": "Keep falling. You aren’t there yet",
+          "I Freeze": "You’re frozen with a wrong answer. Try again",
+          "Already Gone": "You already no. The song isn’t here.",
+          "Just This Once": "You tried once. Try again",
+          "Running Out of Reasons": "You’re running out of songs to try",
+          "If I Could Love You Again": "If I could ask you to try again.",
+          "Good Night, Good Luck, Goodbye": "Good try.",
+          "Give Or Take": "I’d Give you the answer. But you should Take another Try"
+        },
+        "defaultWrongHint": "Not it. Keep listening."
+      }
     },
     {
       "id": "stephen-parsons",
@@ -1287,7 +1321,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Bad Luck & Bright Lights",
+      "latestTitle": "Good Intentions",
       "logo": "images/logos/cheap-silver-logo.png",
       "heroImage": "Roster Photos/cheap-silver/cheap-silver-roster-photo.png",
       "dataFiles": {
