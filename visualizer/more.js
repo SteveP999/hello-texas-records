@@ -59,7 +59,7 @@ window.HTRMore = function (A) {
     try { await loadYT(); } catch (e) { note('Can\u2019t reach YouTube right now'); setTimeout(() => vid === v && endVideo(false), 2500); return; }
     if (vid !== v) return;
     const p = new YT.Player(host, { videoId: v.yt, width: '100%', height: '100%', playerVars: { autoplay: 1, controls: TV ? 0 : 1, disablekb: TV ? 1 : 0, rel: 0, playsinline: 1, iv_load_policy: 3, origin: location.origin },
-      events: { onReady: (e) => { if (vid === v) e.target.playVideo(); }, onStateChange: (e) => { if (e.data === 0 && vid === v) endVideo(true); }, onError: () => { if (vid === v) { note('YouTube won\u2019t play that one here'); setTimeout(() => vid === v && endVideo(false), 2500); } } } });
+      events: { onReady: (e) => { if (vid === v) e.target.playVideo(); }, onStateChange: (e) => { if (e.data === 0 && vid === v) endVideo(true); }, onError: (e) => { console.log('HTR video error ' + e.data + ' ' + v.yt); if (vid === v) { note('YouTube won\u2019t play that one here'); setTimeout(() => vid === v && endVideo(false), 2500); } } } });
     ytp = { p: p, toggle: () => (p.getPlayerState && p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo()), seek: (d) => p.seekTo(Math.max(0, p.getCurrentTime() + d), true), stop: () => p.destroy && p.destroy() };
   }
   const note = (m) => { $('vidNote').textContent = m; $('vidNote').style.display = m ? 'block' : 'none'; };
