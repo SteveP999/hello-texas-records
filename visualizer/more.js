@@ -1,0 +1,181 @@
+/* HTR Visualizer extras: videos, full screen art, listener settings, member sign-in and playlists.
+   The page (index.html) owns the music and hands this file a small API: HTRMore(api). */
+window.HTRMore = function (A) {
+  'use strict';
+  const $ = (id) => document.getElementById(id), TV = A.TV, au = A.au;
+  const el = (tag, props, kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); (kids || []).forEach((k) => k && e.append(k)); return e; };
+  const btn = (text, fn, cls) => el('button', { textContent: text, onclick: fn, className: cls || '' });
+
+  // ---------- what this listener likes (this device, plus their account when signed in) ----------
+  let me = {}; try { me = JSON.parse(localStorage.getItem('htr-viz-me') || '{}') || {}; } catch (e) { /* private window */ }
+  try { if (me.lyrics === undefined && localStorage.getItem('htr-radio-lyrics') === 'off') me.lyrics = false; } catch (e) { /* same */ }
+  let start = {}; // the label's own starting point, set in HTR Studio
+  let syncT = 0;
+  function keep() { try { localStorage.setItem('htr-viz-me', JSON.stringify(me)); } catch (e) { /* fine */ } clearTimeout(syncT); syncT = setTimeout(async () => { if (FB && FB.user) try { await FB.f.updateDoc(FB.f.doc(FB.db, 'users', FB.user.uid), { viz: me }); } catch (e) { /* this device still remembers */ } }, 1500); }
+  const view = () => (/^(viz|square|full)$/.test(me.view || '') ? me.view : /^(square|full)$/.test(start.view || '') ? start.view : 'viz');
+  const lyricsOn = () => (typeof me.lyrics === 'boolean' ? me.lyrics : start.lyrics !== false);
+  const COLORS = { 'Neon pink': ['#ff2d8a', '#7a1bff', ['#ff2d8a', '#ff8a3d', '#ffd23f', '#7a1bff']], 'Texas sunset': ['#ff8a3d', '#8a1f3d', ['#ffd23f', '#ff8a3d', '#ff4b2b', '#c2185b']], 'Bluebonnet': ['#6ea8ff', '#2a3bd1', ['#9fd0ff', '#6ea8ff', '#7a5cff', '#ffffff']],
+    'Whiskey': ['#e8ad4a', '#6b3a12', ['#ffe2a1', '#e8ad4a', '#c06a1e', '#8a3d12']], 'Red white and blue': ['#ff4b4b', '#1f4bd8', ['#ff3b3b', '#ffffff', '#3b6bff']], 'Cactus': ['#4fd18b', '#0f6b4a', ['#c8ff9e', '#4fd18b', '#1fa2a2', '#ffd86b']], 'Black and white': ['#f2f2f2', '#555555', ['#ffffff', '#bdbdbd', '#7d7d7d']] };
+  function applyMe(cfg) {
+    if (me.look && HTRViz.PRESETS[me.look]) Object.assign(cfg, HTRViz.PRESETS[me.look], { vzArt: cfg.vzArt });
+    if (me.color && COLORS[me.color]) { const q = COLORS[me.color]; cfg.vzAccent = q[0]; cfg.vzAccent2 = q[1]; cfg.vzBarPal = q[2]; cfg.vzPartPal = ['#ffffff'].concat(q[2].slice(0, 2)); }
+    if (me.spec) cfg.vzSpec = me.spec; if (me.back) cfg.vzBack = me.back;
+    if (me.part === 'none') cfg.vzDots = 0; else if (me.part) { cfg.vzPart = me.part; cfg.vzDots = Math.max(35, cfg.vzDots || 0); }
+    if (me.sung) cfg.vzSung = me.sung; return cfg;
+  }
+
+  // ---------- panels: one stack, so Back / Esc always closes the top one ----------
+  const stack = []; let lastFocus = null;
+  function open(id) { if (!stack.length) lastFocus = document.activeElement; if (!stack.includes(id)) stack.push(id); $(id).classList.add('open'); const f = id === 'login' ? $('liEmail').value ? $('liPw') : $('liEmail') : $(id).querySelector('.on:not([disabled])') || $(id).querySelector('#pkBody button,#trayRow button') || $(id).querySelector('button:not([disabled])'); if (f && (TV || id === 'login')) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } }
+  function close(id) { const i = stack.indexOf(id); if (i < 0) return false; stack.splice(i, 1); $(id).classList.remove('open'); if (document.activeElement) document.activeElement.blur(); const t = stack[stack.length - 1]; if (t && TV) { const f = $(t).querySelector('button'); if (f) f.focus(); } return true; }
+  const top = () => stack[stack.length - 1] || '';
+  // arrow keys: jump to the nearest thing in that direction
+  function roam(k) {
+    const root = $(top()); if (!root) return false; const all = [...root.querySelectorAll('button,input')].filter((b) => b.offsetParent && !b.disabled), a = document.activeElement; if (!all.includes(a)) { if (all[0]) all[0].focus(); return true; }
+    const c = (b) => { const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, p0 = c(a), hz = /Left|Right/.test(k), dir = /Right|Down/.test(k) ? 1 : -1; let best = null, bs = 1e9;
+    all.forEach((b) => { if (b === a) return; const p = c(b), f = (hz ? p[0] - p0[0] : p[1] - p0[1]) * dir, o = Math.abs(hz ? p[1] - p0[1] : p[0] - p0[0]); if (f < 4 || (hz && o > 30)) return; const v = f + o * (hz ? 3 : 0.6); if (v < bs) { bs = v; best = b; } });
+    if (best) { best.focus({ preventScroll: true }); best.scrollIntoView({ block: 'center' }); } return !!best;
+  }
+
+  // ---------- videos ----------
+  const ytId = (u) => { const m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/.exec(u || ''); return m && m[1]; };
+  const tall = () => innerHeight > innerWidth;
+  function videos(t) { // [{label, yt|mp4}] best shape for this screen first
+    return ((t && t.videos) || []).map((v) => {
+      if (!v) return null; if (v.exclusive) { const m = tall() ? v.mp4_9 || v.mp4_16 : v.mp4_16 || v.mp4_9; return m && { label: 'Exclusive video', mp4: m }; }
+      const w = ytId(v.youtube || v.url || v.href), n = ytId(v.youtube_9), y = tall() ? n || w : w || n; return y && { label: v.title && v.title !== 'Official Video' ? v.title : 'Watch video', yt: y };
+    }).filter(Boolean).slice(0, 4);
+  }
+  let vid = null, ytp = null, ytReady = null, wasPlaying = false;
+  const loadYT = () => (ytReady = ytReady || new Promise((ok, no) => { window.onYouTubeIframeAPIReady = ok; const s = el('script', { src: 'https://www.youtube.com/iframe_api' }); s.onerror = () => { ytReady = null; no(new Error('offline')); }; document.head.append(s); }));
+  async function playVideo(v) {
+    while (stack.length) close(top()); wasPlaying = !au.paused; A.pause(); vid = v; const box = $('vid'), spot = $('vidSpot'); spot.textContent = ''; box.classList.add('open'); note('');
+    try { gtag('event', 'play_video', { song_title: A.track().title, artist: A.track().artist, source: 'visualizer' }); } catch (e) { /* no analytics */ }
+    if (TV) { $('vidHint').style.display = 'block'; setTimeout(() => { $('vidHint').style.display = 'none'; }, 6000); }
+    if (v.mp4) {
+      const m = el('video', { src: A.dbx(v.mp4), autoplay: true, playsInline: true, controls: !TV }); m.onended = () => endVideo(true); m.onerror = () => { if (vid === v) { note('That video won\u2019t load right now'); setTimeout(() => vid === v && endVideo(false), 2500); } }; spot.append(m); m.play().catch(() => { m.controls = true; }); ytp = { toggle: () => (m.paused ? m.play() : m.pause()), seek: (d) => { m.currentTime = Math.max(0, m.currentTime + d); }, stop: () => { m.pause(); m.removeAttribute('src'); m.load(); } }; return;
+    }
+    const host = el('div'); spot.append(host);
+    try { await loadYT(); } catch (e) { note('Can\u2019t reach YouTube right now'); setTimeout(() => vid === v && endVideo(false), 2500); return; }
+    if (vid !== v) return;
+    const p = new YT.Player(host, { videoId: v.yt, width: '100%', height: '100%', playerVars: { autoplay: 1, controls: TV ? 0 : 1, disablekb: TV ? 1 : 0, rel: 0, playsinline: 1, iv_load_policy: 3, origin: location.origin },
+      events: { onReady: (e) => { if (vid === v) e.target.playVideo(); }, onStateChange: (e) => { if (e.data === 0 && vid === v) endVideo(true); }, onError: () => { if (vid === v) { note('YouTube won\u2019t play that one here'); setTimeout(() => vid === v && endVideo(false), 2500); } } } });
+    ytp = { p: p, toggle: () => (p.getPlayerState && p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo()), seek: (d) => p.seekTo(Math.max(0, p.getCurrentTime() + d), true), stop: () => p.destroy && p.destroy() };
+  }
+  const note = (m) => { $('vidNote').textContent = m; $('vidNote').style.display = m ? 'block' : 'none'; };
+  function endVideo(done) { if (!vid) return false; vid = null; try { if (ytp) ytp.stop(); } catch (e) { /* already gone */ } ytp = null; $('vidSpot').textContent = ''; $('vid').classList.remove('open'); if (done) A.next(true); else if (wasPlaying) A.play(); return true; }
+
+  // ---------- full screen art ----------
+  let arts = {}; const albumKey = (t) => HTRViz.albumKey(t.artistId, t.album);
+  function bigArt(t, needTall) { const k = needTall ? 't' : 'w', a = [(arts.songs || {})[t.id], t.album && (arts.albums || {})[albumKey(t)], (arts.artists || {})[t.artistId]].find((x) => x && x[k]); return a ? a[k] : ''; }
+  const VIEWS = { viz: 'Visualizer', square: 'Cover art', full: 'Full screen art' };
+  function setView(v) { me.view = v; keep(); A.look(); poke(); draw(); }
+  function nextView() { const o = ['viz', 'square'].concat(bigArt(A.track(), tall()) ? ['full'] : []), i = o.indexOf(view()); setView(o[(i + 1) % o.length]); }
+  // controls laid over the art; they step out of the way after a few seconds
+  let ovT = 0; function poke() { document.body.classList.add('awake'); clearTimeout(ovT); ovT = setTimeout(() => { if (!stack.length && !au.paused) document.body.classList.remove('awake'); }, 4500); }
+  ['pointermove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, poke, { passive: true }));
+  const fmt = (s) => { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function overlay() { if (view() === 'viz') return; $('ovPlay').textContent = au.paused ? '\u25B6' : '\u275A\u275A'; $('ovPlay').setAttribute('aria-label', au.paused ? 'Play' : 'Pause'); const d = au.duration || 0; $('ovNow').textContent = fmt(au.currentTime); $('ovLen').textContent = fmt(d); $('ovFill').style.width = (d ? au.currentTime / d * 100 : 0) + '%'; }
+  ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach((e) => au.addEventListener(e, overlay)); au.addEventListener('pause', poke);
+  $('ovPrev').onclick = () => A.prev(); $('ovPlay').onclick = () => A.toggle(); $('ovNext').onclick = () => A.next(); $('ovBar').onclick = (e) => { const r = $('ovBar').getBoundingClientRect(); A.seek((e.clientX - r.left) / r.width); };
+
+  // ---------- the row of buttons (Down on the remote, "More" everywhere else) ----------
+  function draw() { // everything that depends on the song or the settings
+    const t = A.track(); if (!t) return; const v = videos(t), row = $('trayRow'), had = row.contains(document.activeElement) ? [...row.children].indexOf(document.activeElement) : -1;
+    row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
+    row.append(btn('\u2665  Save song', () => save()), btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
+    if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
+    if (had >= 0 && row.children[had]) row.children[had].focus();
+    $('vdBtn').style.display = v.length ? '' : 'none'; if (TV) $('vdBtn').textContent = '\u25BC Video'; $('vdBtn').onclick = () => playVideo(v[0]); $('lyBtn').classList.toggle('on', lyricsOn());
+    const n = HTRViz.credit(t.title, t.artist, t.artistId); $('ovTitle').textContent = n.title; $('ovArtist').textContent = n.artist + (t.album ? '  \u00b7  ' + t.album : ''); overlay();
+    document.body.classList.toggle('artview', view() !== 'viz');
+  }
+  document.addEventListener('fullscreenchange', () => draw());
+  $('moBtn').onclick = () => (top() === 'tray' ? close('tray') : (draw(), open('tray'))); $('svBtn').onclick = () => save(); $('lyBtn').onclick = () => { me.lyrics = !lyricsOn(); keep(); draw(); };
+  document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => close(b.dataset.close); });
+  $('vidX').onclick = () => endVideo(false);
+
+  // ---------- settings ----------
+  function settings() {
+    const box = $('setBody'), at = box.contains(document.activeElement) ? document.activeElement.dataset.k : ''; box.textContent = '';
+    const group = (name, key, opts, cur) => { box.append(el('h4', { textContent: name })); const w = el('div', { className: 'chips' }); opts.forEach((o) => { const b = btn(o[1], () => { if (key === 'lyrics') me.lyrics = o[0]; else if (o[0] === '') delete me[key]; else me[key] = o[0]; keep(); A.look(); draw(); settings(); }, String(cur) === String(o[0]) ? 'on' : ''); b.dataset.k = key + ':' + o[0]; w.append(b); }); box.append(w); };
+    const own = ['', 'HTR\u2019s pick'], g = (k) => me[k] || '';
+    group('Screen', 'view', Object.entries(VIEWS), view());
+    group('Lyrics', 'lyrics', [[true, 'On'], [false, 'Off']], lyricsOn());
+    group('Size of the line being sung', 'sung', [own, [75, 'Smaller'], [100, 'Regular'], [130, 'Bigger']], g('sung'));
+    group('Style', 'look', [own].concat(Object.keys(HTRViz.PRESETS).map((k) => [k, k])), g('look'));
+    group('Colors', 'color', [own].concat(Object.keys(COLORS).map((k) => [k, k])), g('color'));
+    group('Music meter', 'spec', [own].concat(HTRViz.SPECTRA), g('spec'));
+    group('Floating things', 'part', [own, ['none', 'None']].concat(HTRViz.PARTICLES), g('part'));
+    group('Background', 'back', [own].concat(HTRViz.BACKS), g('back'));
+    const r = btn('Put everything back to HTR\u2019s pick', () => { me = {}; keep(); A.look(); draw(); settings(); }); r.dataset.k = 'reset'; box.append(el('h4'), r);
+    if (at) { const f = [...box.querySelectorAll('button')].find((b) => b.dataset.k === at); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  // ---------- members: same accounts and playlists as the Fan Portal ----------
+  const SDK = 'https://www.gstatic.com/firebasejs/10.12.0/firebase-'; let FB = null, fbWait = null, lists = null;
+  const flag = (v) => { try { if (v === undefined) return localStorage.getItem('htr-viz-in') === '1'; localStorage[v ? 'setItem' : 'removeItem']('htr-viz-in', '1'); } catch (e) { /* fine */ } return false; };
+  function member() { // resolves to the signed-in member or null
+    fbWait = fbWait || (async () => {
+      const [a, u, f] = await Promise.all([import(SDK + 'app.js'), import(SDK + 'auth.js'), import(SDK + 'firestore-lite.js')]);
+      const app = a.initializeApp({ apiKey: 'AIzaSyDCEQYAA3uSJhEbBpxDT1c6xw3OfPvV4yA', authDomain: 'htr-fans.firebaseapp.com', projectId: 'htr-fans', appId: '1:475143848447:web:288a666aa5a4556d6627ca' });
+      FB = { u: u, f: f, auth: u.getAuth(app), db: f.getFirestore(app), user: null };
+      await new Promise((ok) => { let first = true; u.onAuthStateChanged(FB.auth, async (x) => { const changed = (FB.user && FB.user.uid) !== (x && x.uid); FB.user = x; lists = null; flag(!!x); if (x && changed) await pull(); if (first) { first = false; ok(); } mine(); }); });
+    })().catch((e) => { fbWait = null; throw e; });
+    return fbWait.then(() => FB.user);
+  }
+  async function pull() { try { const d = await FB.f.getDoc(FB.f.doc(FB.db, 'users', FB.user.uid)), v = d.exists() && d.data(); FB.name = (v && v.firstName) || ''; if (v && v.viz && !Object.keys(me).length) { me = v.viz; localStorage.setItem('htr-viz-me', JSON.stringify(me)); A.look(); draw(); } } catch (e) { FB.name = ''; } }
+  async function getLists(fresh) {
+    if (lists && !fresh) return lists; const s = await FB.f.getDocs(FB.f.query(FB.f.collection(FB.db, 'playlists'), FB.f.where('userId', '==', FB.user.uid)));
+    return (lists = s.docs.map((d) => Object.assign({ pid: d.id }, d.data())).sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0)));
+  }
+  function signIn() {
+    if (!TV) { try { sessionStorage.setItem('htr-viz-back', location.search); } catch (e) { /* they land on the radio */ } flag(true); location.href = '/htr-fan-portal.html?mode=login&return=/visualizer/'; return; }
+    $('liMsg').textContent = ''; open('login');
+  }
+  const oops = (e) => ({ 'auth/invalid-credential': 'That email and password don\u2019t match.', 'auth/wrong-password': 'That email and password don\u2019t match.', 'auth/user-not-found': 'No member with that email.', 'auth/invalid-email': 'That email doesn\u2019t look right.', 'auth/too-many-requests': 'Too many tries. Give it a few minutes.', 'auth/missing-email': 'Type your email first.' }[e && e.code] || 'Can\u2019t reach the member list right now.');
+  $('liForm').onsubmit = async (e) => { e.preventDefault(); $('liMsg').textContent = 'Signing in\u2026'; try { await member(); await FB.u.signInWithEmailAndPassword(FB.auth, $('liEmail').value.trim(), $('liPw').value); $('liPw').value = ''; $('liMsg').textContent = ''; close('login'); A.say('You\u2019re in', 2500); if (afterIn) { const f = afterIn; afterIn = null; f(); } } catch (x) { $('liMsg').textContent = oops(x); } };
+  $('liReset').onclick = async () => { $('liMsg').textContent = 'Sending\u2026'; try { await member(); await FB.u.sendPasswordResetEmail(FB.auth, $('liEmail').value.trim()); $('liMsg').textContent = 'Check your email on your phone, set a password, then sign in here.'; } catch (x) { $('liMsg').textContent = oops(x); } };
+  let afterIn = null;
+  const rec = (t) => { const n = HTRViz.credit(t.title, t.artist, t.artistId); return { id: t.id, songId: t.id, artistId: t.artistId || '', name: n.title || '', artist: n.artist || '', album: t.album || '', cover: t.cover || '', audio: t.audio || '', audioSrc: t.audio || '' }; };
+  const has = (p, t) => { const r = rec(t); return (p.tracks || []).findIndex((x) => (x.songId ? x.songId === r.songId : x.name === r.name && x.artist === r.artist)); };
+  async function save() {
+    const t = A.track(); if (!t) return; close('tray'); let u; try { u = await member(); } catch (e) { return A.say('Can\u2019t reach the member list right now', 3000); }
+    if (!u) { afterIn = save; if (TV) return signIn(); $('pkBody').textContent = ''; $('pkT').textContent = 'Save songs to your own playlists'; $('pkBody').append(el('p', { textContent: 'It\u2019s free. Sign in or join and you\u2019ll come right back here.' }), btn('Sign in or join HTR', signIn, 'gold')); return open('pick'); }
+    await picker(t); open('pick');
+  }
+  async function picker(t) {
+    const b = $('pkBody'); $('pkT').textContent = 'Save \u201c' + rec(t).name + '\u201d'; let ls; try { ls = await getLists(); } catch (e) { b.textContent = 'Can\u2019t get your playlists right now.'; return; } b.textContent = '';
+    ls.forEach((p) => { const inn = has(p, t) >= 0, q = btn((inn ? '\u2713  ' : '+  ') + (p.title || 'Untitled'), async () => { q.disabled = true; try { const d = await FB.f.getDoc(FB.f.doc(FB.db, 'playlists', p.pid)); if (!d.exists()) throw 0; const cur = { tracks: (d.data().tracks || []).slice() }, i = has(cur, t); if (i >= 0) cur.tracks.splice(i, 1); else cur.tracks.push(rec(t)); await FB.f.updateDoc(FB.f.doc(FB.db, 'playlists', p.pid), { tracks: cur.tracks }); p.tracks = cur.tracks; A.say(i >= 0 ? 'Taken off ' + p.title : 'Saved to ' + p.title, 2500); close('pick'); mine(); } catch (e) { q.disabled = false; A.say('That didn\u2019t save. Try again.', 3000); } }, inn ? 'on' : ''); b.append(q); });
+    const nm = el('input', { value: ls.length ? 'My HTR playlist ' + (ls.length + 1) : 'My HTR playlist', maxLength: 60 }); nm.setAttribute('aria-label', 'Playlist name');
+    const mk = btn('Make it and save the song', async () => { mk.disabled = true; try { await FB.f.addDoc(FB.f.collection(FB.db, 'playlists'), { userId: FB.user.uid, userName: FB.name || 'Fan', title: nm.value.trim() || 'My HTR playlist', tracks: [rec(t)], createdAt: FB.f.serverTimestamp() }); lists = null; A.say('Saved to ' + (nm.value.trim() || 'My HTR playlist'), 2500); close('pick'); mine(); } catch (e) { mk.disabled = false; A.say('That didn\u2019t save. Try again.', 3000); } }, 'gold');
+    b.append(el('h4', { textContent: 'New playlist' }), nm, mk);
+  }
+  // "My playlists" at the top of the menu
+  async function mine() {
+    const w = $('mine'); if (!w) return; const put = (k) => { const f = w.contains(document.activeElement); w.textContent = ''; k.forEach((x) => w.append(x)); if (f && w.querySelector('button')) w.querySelector('button').focus(); };
+    if (!FB || !FB.user) return put([btn(TV ? 'Sign in to play and save your playlists' : 'Sign in or join to save playlists', () => { afterIn = null; signIn(); })]);
+    let ls; try { ls = await getLists(); } catch (e) { return put([btn('Can\u2019t get your playlists. Try again', mine)]); }
+    put(ls.filter((p) => (p.tracks || []).length).map((p) => btn((p.title || 'Untitled') + '  \u00b7  ' + p.tracks.length, () => A.go('playlist=' + encodeURIComponent(p.pid)), A.PL === p.pid ? 'on' : '')).concat([btn('Sign out' + (FB.name ? ' (' + FB.name + ')' : ''), async () => { await FB.u.signOut(FB.auth); lists = null; if (A.PL) A.go('station='); })]));
+  }
+  // a saved playlist, matched back to today's catalog so a new master or cover shows up here too
+  async function playlist(pid) {
+    const u = await member(); if (!u) return null; const d = await FB.f.getDoc(FB.f.doc(FB.db, 'playlists', pid)); if (!d.exists()) return null; const p = d.data(), out = [];
+    for (const x of p.tracks || []) { const a = x.artistId || (A.byName(x.artist) || {}).id; const l = a ? await A.catalog(a) : [], m = l.find((s) => (x.songId ? s.id === x.songId : s.title === x.name || s.id === x.id)); const src = x.audio || x.audioSrc; if (m) out.push(m); else if (src) out.push({ id: x.songId || String(x.id || ''), title: x.name, artist: x.artist, artistId: a || '', album: x.album || '', cover: x.cover || '', audio: src }); }
+    return { name: p.title || 'My playlist', tracks: out };
+  }
+
+  // ---------- keys ----------
+  function key(e) { // true = handled
+    const k = e.key;
+    if (vid) { if (k === 'Escape') endVideo(false); else if (TV && k === 'Enter') ytp && ytp.toggle(); else if (TV && /Arrow(Left|Right)/.test(k)) ytp && ytp.seek(k === 'ArrowRight' ? 10 : -10); else if (!TV) return true; if (TV) e.preventDefault(); return true; }
+    if (!stack.length) return false; const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
+    if (k === 'Escape') { close(top()); return true; } if (typing && !/Arrow(Up|Down)/.test(k)) return true;
+    if (/^Arrow/.test(k)) { e.preventDefault(); if (top() === 'tray' && /Up|Down/.test(k)) { if (!roam(k)) close('tray'); } else roam(k); } return true;
+  }
+  const back = () => endVideo(false) || (stack.length ? close(top()) : view() !== 'viz' && TV ? (setView('viz'), true) : false);
+  if (flag()) member().catch(() => {});
+  return { applyMe: applyMe, view: view, lyricsOn: lyricsOn, open: open, close: close, top: top, key: key, back: back, draw: draw, mine: mine, member: member, playlist: playlist, poke: poke, bigArt: bigArt, tall: tall, videos: videos, playVideo: playVideo,
+    busy: () => !!vid, tray: () => { draw(); open('tray'); }, media: (k) => { if (!vid) return false; if (k === 'pause') { if (ytp && ytp.p) ytp.p.pauseVideo(); else endVideo(false); } else if (ytp) { if (/next|prev/.test(k)) ytp.seek(k === 'next' ? 10 : -10); else ytp.toggle(); } return true; },
+    setup: (looks, a) => { start = (looks && looks.start) || {}; arts = a || {}; } };
+};
