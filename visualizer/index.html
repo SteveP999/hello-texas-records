@@ -64,9 +64,10 @@ const norm=s=>slug(s).replace(/^the-/,'');
 function who(id,name){return roster[id]||{id:id,name:name||id,siteUrl:'https://'+id+'.hellotexasrecords.com/'}}
 function byName(n){const k=norm(n);return Object.values(roster).find(a=>norm(a.name)===k)}
 function catalog(id){ // the artist's published songs (hidden ones are never in this file)
-  if(cats[id])return cats[id];const a=roster[id],repo=a&&/^stevep999\/[\w.-]+$/i.test(a.githubRepo||'')?a.githubRepo:null;if(!repo)return cats[id]=Promise.resolve([]);
-  const base='https://raw.githubusercontent.com/'+repo+'/main/',abs=u=>{try{return u?new URL(u,base).href:''}catch(e){return''}};
-  return cats[id]=get(base+'songs.json',1).then(l=>(l||[]).map(s=>({id:s.id,title:s.title,artist:s.artist||a.name,artistId:id,album:/^singles?$/i.test(s.album||'')?'':(s.album||'').trim(),cover:abs(s.cover),albumCover:abs(s.albumCover),audio:s.audio||s.audioSrc})).filter(s=>s.audio))}
+  if(cats[id])return cats[id];const a=roster[id],repo=a&&/^stevep999\/[\w.-]+$/i.test(a.githubRepo||'')?a.githubRepo:null;
+  // artists left off the label homepage (Hello Christmas) still have their own site to read from
+  const base=repo?'https://raw.githubusercontent.com/'+repo+'/main/':'https://'+id+'.hellotexasrecords.com/',nm=a?a.name:id.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' '),abs=u=>{try{return u?new URL(u,base).href:''}catch(e){return''}};
+  return cats[id]=get(base+'songs.json',1).then(l=>(l||[]).map(s=>({id:s.id,title:s.title,artist:s.artist||nm,artistId:id,album:/^singles?$/i.test(s.album||'')?'':(s.album||'').trim(),cover:abs(s.cover),albumCover:abs(s.albumCover),audio:s.audio||s.audioSrc})).filter(s=>s.audio))}
 function firstOk(urls,done){urls=[...new Set(urls.filter(Boolean))];let k=0;(function nx(){if(k>=urls.length)return;const i=img(urls[k++]);i.onload=()=>done(i);i.onerror=nx})()}
 function albumPage(id,al){const u='https://hellotexasrecords.com/album/'+id+'/'+slug(al)+'/';return pages[u]=pages[u]||fetch(u,{method:'HEAD'}).then(r=>r.ok?u:null).catch(()=>null)}
 const get=(u,j)=>fetch(u).then(r=>r.ok?(j?r.json():r.text()):null).catch(()=>null);
@@ -131,7 +132,7 @@ const CB='?cb='+Date.now();
 Promise.all([ART?null:get(RADIO+'radio-data.json'+CB,1),get(RADIO+'lyrics/index.json'+CB,1),get('https://raw.githubusercontent.com/SteveP999/htr-radio/main/visualizer-looks.json'+CB,1),get('https://hellotexasrecords.com/homepage-data.json'+CB,1)]).then(async([d,i,l,h])=>{
   ids=new Set((i&&i.ids)||[]);looks=l||{};((h&&h.featuredArtists)||[]).forEach(a=>{roster[a.id]=a});
   if(ART){ // one artist, album by album, starting on the song they came from
-    const a=roster[ART],list=a?await catalog(ART):[];if(!list.length){$('stBtn').textContent='Hello Texas Records';say('Can\u2019t find that artist\u2019s songs');return}
+    const list=await catalog(ART),a=who(ART,list[0]&&list[0].artist);if(!list.length){$('stBtn').textContent='Hello Texas Records';say('Can\u2019t find that artist\u2019s songs');return}
     st=[{id:ART,name:a.name,color:'#e8ad4a',tracks:list}];document.title=a.name+' | HTR Visualizer';$('shT').textContent=a.name;$('grid').style.display='none';$('list').style.display='block';let al=null,n=0;
     list.forEach((s,k)=>{if(s.album!==al){al=s.album;n=0;const e=document.createElement('h2');e.textContent=al||'Singles';$('list').append(e)}const b=document.createElement('button');b.dataset.i=k;const q=document.createElement('b');q.textContent=++n;b.append(q,HTRViz.credit(s.title).title);b.onclick=()=>{want=true;oi=order.indexOf(k);load(true);$('sheet').classList.remove('open')};$('list').append(b)});
     order=list.map((_,k)=>k);const want0=list.findIndex(s=>s.id===Q.get('song')),wa=Q.get('album'),first=want0>=0?want0:wa?list.findIndex(s=>slug(s.album)===slug(wa)):0;oi=Math.max(0,first);load(true);requestAnimationFrame(frame);return}
