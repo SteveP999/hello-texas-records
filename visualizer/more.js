@@ -16,11 +16,14 @@ window.HTRMore = function (A) {
   const lyricsOn = () => (typeof me.lyrics === 'boolean' ? me.lyrics : start.lyrics !== false);
   const COLORS = { 'Neon pink': ['#ff2d8a', '#7a1bff', ['#ff2d8a', '#ff8a3d', '#ffd23f', '#7a1bff']], 'Texas sunset': ['#ff8a3d', '#8a1f3d', ['#ffd23f', '#ff8a3d', '#ff4b2b', '#c2185b']], 'Bluebonnet': ['#6ea8ff', '#2a3bd1', ['#9fd0ff', '#6ea8ff', '#7a5cff', '#ffffff']],
     'Whiskey': ['#e8ad4a', '#6b3a12', ['#ffe2a1', '#e8ad4a', '#c06a1e', '#8a3d12']], 'Red white and blue': ['#ff4b4b', '#1f4bd8', ['#ff3b3b', '#ffffff', '#3b6bff']], 'Cactus': ['#4fd18b', '#0f6b4a', ['#c8ff9e', '#4fd18b', '#1fa2a2', '#ffd86b']], 'Black and white': ['#f2f2f2', '#555555', ['#ffffff', '#bdbdbd', '#7d7d7d']] };
+  const FONTS = ['Bebas Neue', 'Oswald', 'Anton', 'Alfa Slab One', 'Rye', 'Sancreek', 'Playfair Display', 'Abril Fatface', 'Lobster', 'Pacifico', 'Permanent Marker', 'Special Elite', 'Righteous', 'Bungee', 'Montserrat', 'Barlow Condensed'];
   function applyMe(cfg) {
     if (me.look && HTRViz.PRESETS[me.look]) Object.assign(cfg, HTRViz.PRESETS[me.look], { vzArt: cfg.vzArt });
     if (me.color && COLORS[me.color]) { const q = COLORS[me.color]; cfg.vzAccent = q[0]; cfg.vzAccent2 = q[1]; cfg.vzBarPal = q[2]; cfg.vzPartPal = ['#ffffff'].concat(q[2].slice(0, 2)); }
     if (me.spec) cfg.vzSpec = me.spec; if (me.back) cfg.vzBack = me.back;
     if (me.part === 'none') cfg.vzDots = 0; else if (me.part) { cfg.vzPart = me.part; cfg.vzDots = Math.max(35, cfg.vzDots || 0); }
+    if (me.part2) cfg.vzPart2 = me.part2; if (me.part === 'none') cfg.vzPart2 = 'none';
+    if (me.font) { cfg.font = me.font; cfg.vzTitleFont = ''; } if (me.energy) cfg.vzEnergy = +me.energy;
     if (me.sung) cfg.vzSung = me.sung; return cfg;
   }
 
@@ -107,11 +110,15 @@ window.HTRMore = function (A) {
     const own = ['', 'HTR\u2019s pick'], g = (k) => me[k] || '';
     group('Screen', 'view', Object.entries(VIEWS), view());
     group('Lyrics', 'lyrics', [[true, 'On'], [false, 'Off']], lyricsOn());
+    group('Energy', 'energy', [own, [35, 'Calm'], [70, 'Easy'], [100, 'Normal'], [145, 'Lively'], [200, 'Wild']], g('energy'));
+    if (!TV) { const r = el('input', { type: 'range', min: 5, max: 200, step: 5, value: me.energy || A.cfg().vzEnergy || 100 }); r.setAttribute('aria-label', 'Energy'); r.oninput = () => { me.energy = +r.value; A.look(); }; r.onchange = () => { keep(); settings(); }; box.append(r); }
+    group('Font', 'font', [own].concat(FONTS.map((f) => [f, f])), g('font')); if (!TV) box.querySelectorAll('[data-k^="font:"]').forEach((b) => { const f = b.dataset.k.slice(5); if (f) { A.font(f); b.style.fontFamily = '"' + f + '", "Barlow Condensed", sans-serif'; } });
     group('Size of the line being sung', 'sung', [own, [75, 'Smaller'], [100, 'Regular'], [130, 'Bigger']], g('sung'));
     group('Style', 'look', [own].concat(Object.keys(HTRViz.PRESETS).map((k) => [k, k])), g('look'));
     group('Colors', 'color', [own].concat(Object.keys(COLORS).map((k) => [k, k])), g('color'));
     group('Music meter', 'spec', [own].concat(HTRViz.SPECTRA), g('spec'));
     group('Floating things', 'part', [own, ['none', 'None']].concat(HTRViz.PARTICLES), g('part'));
+    group('Mix in something else', 'part2', [own, ['none', 'Nothing']].concat(HTRViz.PARTICLES), g('part2'));
     group('Background', 'back', [own].concat(HTRViz.BACKS), g('back'));
     const r = btn('Put everything back to HTR\u2019s pick', () => { me = {}; keep(); A.look(); draw(); settings(); }); r.dataset.k = 'reset'; box.append(el('h4'), r);
     if (at) { const f = [...box.querySelectorAll('button')].find((b) => b.dataset.k === at); if (f) f.focus({ preventScroll: true }); }

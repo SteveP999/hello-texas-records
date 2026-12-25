@@ -84,8 +84,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #shX{display
 <div id="vid" role="dialog" aria-label="Video"><div id="vidSpot"></div><button id="vidX">Back to the music</button><div id="vidHint"><b>OK</b> pause &nbsp;&nbsp; <b>&#9664; &#9654;</b> skip 10 seconds &nbsp;&nbsp; <b>Back</b> to the music</div><div id="vidNote" role="status"></div></div>
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
-<script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261227a"></script>
-<script src="more.js?v=20261228a"></script>
+<script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
+<script src="more.js?v=20261229a"></script>
 <script>
 (function(){
 'use strict';
@@ -122,10 +122,10 @@ function font(n){if(!n||fontsAsked[n])return;fontsAsked[n]=1;const l=document.cr
 // house look when an artist has none saved: each station gets its own feel, tinted with its color
 const HOUSE={'hello-christmas':'Christmas','lone-star':'Red Dirt','back-porch':'Texas Night','voltage':'Big Stage','velvet-lounge':'Vinyl','neon-nights':'Arcade','horizon':'Dream','spirit-radio':'Dream','retro-gold':'Honky Tonk','sunset-boulevard':'Red Dirt','htr-top-20':'Neon','the-hits':'Neon','open-road':'Texas Night'};
 function setLook(){
-  const s=st[si],own=HTRViz.lookFor(looks,tr.artistId,tr.album,SEQ?'':s.id);
+  const s=st[si],own=HTRViz.lookFor(looks,tr.artistId,tr.album,SEQ?'':s.id,tr.listed||tr.id);
   const base=Object.assign({},HTRViz.DEF,HTRViz.PRESETS[HOUSE[ART||s.id]||(SEQ?'Texas Night':'Glass')],{vzArt:'square'}); // the cover is the star: never cropped to a circle unless a saved look says so
   if(!SEQ&&!HOUSE[s.id]&&s.color){base.vzAccent=s.color}
-  cfg=Object.assign(base,own,{vzSlot:'brand',vzProg:true}); M.applyMe(cfg); if(lite){cfg.vzGlow=0;cfg.vzDots=Math.min(cfg.vzDots,25)} font(cfg.font);
+  cfg=Object.assign(base,own,{vzSlot:'brand',vzProg:true}); M.applyMe(cfg); if(lite){cfg.vzGlow=0;cfg.vzDots=Math.min(cfg.vzDots,25)} font(cfg.font); if(cfg.vzTitleFont)font(cfg.vzTitleFont);
 }
 function load(play){
   const s=st[si],t=s.tracks[order[oi]]; if(!t)return; tr=t; pcm=null; lines=[]; intro=false; say('');
@@ -158,7 +158,7 @@ function station(i){si=i;order=SEQ?st[i].tracks.map((_,k)=>k):shuffle(st[i].trac
 au.addEventListener('loadedmetadata',()=>{if(seekTo&&!intro&&seekTo<au.duration-5)au.currentTime=seekTo;if(!intro)seekTo=0});
 au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)};
 au.onerror=()=>{if(!want||!tr)return;if(++errs>4){want=false;say('Can\u2019t reach the music right now');return}setTimeout(()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)},900)};
-const M=HTRMore({TV:TV,au:au,PL:PL,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,go:q=>go2(q),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
+const M=HTRMore({TV:TV,au:au,PL:PL,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
 $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-next').onclick=()=>{want=want||!au.paused;step(1)};$('h-prev').onclick=()=>step(-1);
 $('h-bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration&&!intro)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
 const go2=q=>{location.href='?'+q+(TV?'&tv=1':'')};
