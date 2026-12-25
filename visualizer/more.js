@@ -83,7 +83,7 @@ window.HTRMore = function (A) {
   function draw() { // everything that depends on the song or the settings
     const t = A.track(); if (!t) return; const v = videos(t), row = $('trayRow'), had = row.contains(document.activeElement) ? [...row.children].indexOf(document.activeElement) : -1;
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
-    row.append(btn('\u2665  Save song', () => save()), btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
+    row.append(btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();
     $('vdBtn').style.display = v.length ? '' : 'none'; if (TV) $('vdBtn').textContent = '\u25BC Video'; $('vdBtn').onclick = () => playVideo(v[0]); $('lyBtn').classList.toggle('on', lyricsOn());
@@ -94,6 +94,11 @@ window.HTRMore = function (A) {
   $('moBtn').onclick = () => (top() === 'tray' ? close('tray') : (draw(), open('tray'))); $('svBtn').onclick = () => save(); $('lyBtn').onclick = () => { me.lyrics = !lyricsOn(); keep(); draw(); };
   document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => close(b.dataset.close); });
   $('vidX').onclick = () => endVideo(false);
+
+  async function shareSong(t) {
+    const n = HTRViz.credit(t.title, t.artist, t.artistId), url = 'https://hellotexasrecords.com/song/' + t.artistId + '/' + encodeURIComponent(t.listed) + '/', title = n.title + ' by ' + n.artist;
+    try { if (navigator.share) await navigator.share({ title: title, url: url }); else { await navigator.clipboard.writeText(url); A.say('Link copied', 2500); } } catch (e) { if (e.name !== 'AbortError') window.prompt('Copy this link:', url); }
+  }
 
   // ---------- settings ----------
   function settings() {

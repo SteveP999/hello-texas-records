@@ -48,8 +48,10 @@ function init(){
       "<span id=\"htr-duration\">0:00</span>" +
     "</div>" +
     trackRows +
+    (cfg.albumUrl ? "<div class=\"htr-footer\"><a href=\"" + esc(cfg.albumUrl) + "\">Hear the whole album: " + esc(cfg.album) + "</a></div>" : "") +
     "<div class=\"htr-footer\">More from <a href=\"https://hellotexasrecords.com/\">Hello Texas Records</a></div>";
 
+  if (cfg.type !== "album") { document.getElementById("htr-prev").style.display = document.getElementById("htr-next").style.display = "none"; }
   var idx = 0;
   var playBtn = document.getElementById("htr-playpause");
   var ppIcon = document.getElementById("htr-pp-icon");
