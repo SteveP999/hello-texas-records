@@ -1,0 +1,86 @@
+{
+  "id": "stephen-parsons",
+  "name": "Stephen Parsons Records",
+  "radio": "Stephen Parsons Radio",
+  "url": "https://hellotexasrecords.com/stephen-parsons-records/",
+  "logo": "/radio/labels/stephen-parsons/logo.webp",
+  "icon": "/radio/labels/stephen-parsons/icon-180.png",
+  "manifest": "/radio/labels/stephen-parsons/manifest.json",
+  "artists": [
+    "stephen-parsons",
+    "september-skies",
+    "parsons-cross",
+    "silent-oblivion",
+    "velvet-static",
+    "bender"
+  ],
+  "stations": [
+    {
+      "id": "all",
+      "name": "Stephen Parsons Radio",
+      "shortName": "All songs",
+      "color": "#e8ad4a",
+      "art": "/radio/labels/stephen-parsons/logo.webp"
+    },
+    {
+      "id": "sp",
+      "name": "Stephen Parsons",
+      "shortName": "Stephen Parsons",
+      "color": "#b5622b",
+      "artists": [
+        "stephen-parsons"
+      ],
+      "art": "/radio/artists/stephen-parsons.webp"
+    },
+    {
+      "id": "ss",
+      "name": "September Skies",
+      "shortName": "September Skies",
+      "color": "#3f6fb5",
+      "artists": [
+        "september-skies"
+      ],
+      "art": "/radio/artists/september-skies.webp"
+    },
+    {
+      "id": "pc",
+      "name": "Parsons Cross",
+      "shortName": "Parsons Cross",
+      "color": "#6b4fa0",
+      "artists": [
+        "parsons-cross"
+      ],
+      "art": "/radio/artists/parsons-cross.webp"
+    },
+    {
+      "id": "so",
+      "name": "Silent Oblivion",
+      "shortName": "Silent Oblivion",
+      "color": "#1f8f8a",
+      "artists": [
+        "silent-oblivion"
+      ],
+      "art": "/radio/artists/silent-oblivion.webp"
+    }
+  ],
+  "look": {
+    "vzAccent": "#f0b04a",
+    "vzAccent2": "#1d3f7a",
+    "vzBg": "#050b1c",
+    "vzBarPal": [
+      "#ffe2a1",
+      "#f0b04a",
+      "#c9742a",
+      "#f7ecd2"
+    ],
+    "vzBack": "night",
+    "vzPart": "sparkles",
+    "vzPartPal": [
+      "#ffffff",
+      "#ffe2a1"
+    ],
+    "vzDots": 70,
+    "vzSpec": "mirror"
+  },
+  "songs": []
+}

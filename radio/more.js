@@ -38,7 +38,7 @@ window.HTRMore = function (A) {
     const t = A.track(); if (!t) return; close('tray'); const n = HTRViz.credit(t.title, t.artist, t.artistId), a = (n.artist !== t.artist && A.byName(n.artist)) || A.who(t.artistId, t.artist), site = 'https://' + a.id + '.hellotexasrecords.com/', b = $('mtBody'); // tidy address for people to read
     const url = a.siteUrl || site; $('mtT').textContent = n.artist; b.textContent = '';
     const im = el('img', { alt: '' }), big = ['Roster Photos/' + a.id + '/' + a.id + '-roster-photo.png', 'Roster Photos/' + a.id + '-roster-photo.png'].map((p) => '/' + encodeURI(p)).concat([t.cover]); im.onerror = () => { const x = big.shift(); if (x) im.src = x; else im.remove(); }; im.src = 'artists/' + a.id + '.webp';
-    b.append(el('div', { id: 'mtTop' }, [im, el('div', {}, [el('p', { textContent: a.tagline || 'On Hello Texas Records' }), a.genre ? el('p', { textContent: a.genre }) : '', el('p', { textContent: 'Now playing: ' + n.title })])]));
+    b.append(el('div', { id: 'mtTop' }, [im, el('div', {}, [el('p', { textContent: a.tagline || 'On ' + (A.label ? A.label.name : 'Hello Texas Records') }), a.genre ? el('p', { textContent: a.genre }) : '', el('p', { textContent: 'Now playing: ' + n.title })])]));
     if (t.album) b.append(btn('\u25B6  Hear the album: ' + t.album, () => { close('meet'); A.album(t.artistId, t.album); }, 'gold'));
     b.append(btn('\u25B6  Hear more from ' + a.name, () => { close('meet'); A.album(a.id); }, t.album ? '' : 'gold'));
     if (A.trip) b.append(btn('\u2190  Back to ' + ((A.station() || {}).name || 'the radio'), () => { close('meet'); A.radio(); }));
@@ -128,7 +128,7 @@ window.HTRMore = function (A) {
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
     const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); row.append(btn('Who is ' + who + '?', meet));
     if (A.trip) row.append(btn('Shuffle: ' + (A.mix ? 'on' : 'off'), () => A.setMix(!A.mix)));
-    row.append(btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), view() === 'mini' ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), view() === 'mini' ? '' : btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
+    row.append(A.label ? '' : btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), view() === 'mini' ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), view() === 'mini' ? '' : btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();
     $('vdBtn').style.display = v.length ? '' : 'none'; if (TV) $('vdBtn').textContent = '\u25BC Video'; $('vdBtn').onclick = () => playVideo(v[0]); $('lyBtn').classList.toggle('on', lyricsOn());
@@ -149,7 +149,7 @@ window.HTRMore = function (A) {
   function settings() {
     $('setTip').textContent = TV ? '\u00a0Press Back to finish' : ''; const box = $('setBody'), at = box.contains(document.activeElement) ? document.activeElement.dataset.k : ''; box.textContent = '';
     const group = (name, key, opts, cur) => { box.append(el('h4', { textContent: name })); const w = el('div', { className: 'chips' }); opts.forEach((o) => { const b = btn(o[1], () => { if (key === 'lyrics') me.lyrics = o[0]; else if (o[0] === '') delete me[key]; else me[key] = o[0]; keep(); A.look(); draw(); settings(); }, String(cur) === String(o[0]) ? 'on' : ''); b.dataset.k = key + ':' + o[0]; w.append(b); }); box.append(w); };
-    const own = ['', 'HTR\u2019s pick'], g = (k) => me[k] || '';
+    const own = ['', A.label ? 'Our pick' : 'HTR\u2019s pick'], g = (k) => me[k] || '';
     group('Screen', 'view', Object.entries(VIEWS), view());
     if (view() === 'mini') group('Where the bar sits', 'bar', [['top', 'Top'], ['bottom', 'Bottom']], me.bar || 'top');
     group('Lyrics', 'lyrics', [[true, 'On'], [false, 'Off']], lyricsOn());
@@ -163,7 +163,7 @@ window.HTRMore = function (A) {
     group('Floating things', 'part', [own, ['none', 'None']].concat(HTRViz.PARTICLES), g('part'));
     group('Mix in something else', 'part2', [own, ['none', 'Nothing']].concat(HTRViz.PARTICLES), g('part2'));
     group('Background', 'back', [own].concat(HTRViz.BACKS), g('back'));
-    const r = btn('Put everything back to HTR\u2019s pick', () => { me = {}; keep(); A.look(); draw(); settings(); }); r.dataset.k = 'reset'; box.append(el('h4'), r);
+    const r = btn('Put everything back to ' + (A.label ? 'our pick' : 'HTR\u2019s pick'), () => { me = {}; keep(); A.look(); draw(); settings(); }); r.dataset.k = 'reset'; box.append(el('h4'), r);
     if (at) { const f = [...box.querySelectorAll('button')].find((b) => b.dataset.k === at); if (f) f.focus({ preventScroll: true }); }
   }
 

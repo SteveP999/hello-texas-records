@@ -87,6 +87,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 #mnRow #mnBar{flex:1;width:auto;height:30px;border-radius:8px;background:none;position:relative}#mnBar i{position:absolute;left:0;top:12px;height:6px;width:100%;border-radius:3px;background:rgba(255,255,255,.22)}#mnBar #mnFill{width:0;background:#e8ad4a}
 #mini button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}.tv #mnBtns{display:none}.tv #mini{padding:9px 20px}.tv .mnB img{width:56px;height:56px}.tv #mnAlb img{width:46px;height:46px}.tv #mnSong b{font-size:27px}.tv #mnSong i{font-size:17px}.tv #mnAlb b{font-size:19px}.tv #mnLogo{height:44px}.tv #mnRow{margin-top:6px}.tv #mnRow button{width:28px;height:28px;font-size:10px}.tv #mnRow #mnPlay{width:34px;height:34px;font-size:13px}.tv #mnRow #mnBar{height:22px}.tv #mnBar i{top:9px;height:4px}
 @media(max-width:760px){#mini{padding-left:14px;padding-right:14px}#mnTop{flex-wrap:wrap;gap:10px 14px}#mnSong{flex:1 1 60%;max-width:calc(100% - 90px)}.mnB img{width:60px;height:60px}#mnSong b{font-size:26px}#mnSong i{font-size:18px}#mnLogo{height:42px;order:1}#mnAlb{flex:1 1 40%;order:2}#mnBtns{order:3}#mnAlb img{width:38px;height:38px}#mnAlb i{display:none}#mnAlb b{font-size:17px}#mnStn{display:none}}
+/* running as another label (?label=): no HTR member playlists */
+.label #svBtn,.label #mine,.label #mineH{display:none!important}
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <button class="hot" id="h-bar" aria-label="Seek"></button>
 <a class="hot" id="h-album" target="_blank" rel="noopener" aria-label="Open this album"></a><a class="hot" id="h-logo" target="_blank" rel="noopener" href="https://hellotexasrecords.com/" aria-label="Hello Texas Records"></a><a class="hot" id="h-albumName" target="_blank" rel="noopener" aria-label="Open this album"></a><a class="hot" id="h-artistName" target="_blank" rel="noopener" aria-label="Artist site"></a><a class="hot" id="h-title" target="_blank" rel="noopener" aria-label="Artist site"></a>
 <div id="msg" role="status"></div>
-<div id="sheet"><header><span id="shT">HTR Radio</span><button id="shX">Close</button></header><h3 style="margin-top:0">My playlists</h3><div id="mine"></div><h3 id="lsH" style="display:none"></h3><div id="mixRow"><button id="shBtn2">Shuffle: off</button></div><div id="list"></div><h3 id="stH">Stations</h3><div id="grid"></div><h3 id="pplH">Artists</h3><div id="people"></div></div>
+<div id="sheet"><header><span id="shT">HTR Radio</span><button id="shX">Close</button></header><h3 id="mineH" style="margin-top:0">My playlists</h3><div id="mine"></div><h3 id="lsH" style="display:none"></h3><div id="mixRow"><button id="shBtn2">Shuffle: off</button></div><div id="list"></div><h3 id="stH">Stations</h3><div id="grid"></div><h3 id="pplH">Artists</h3><div id="people"></div></div>
 <div id="hint"><b>OK</b> play or pause &nbsp;&nbsp; <b>&#9664; &#9654;</b> change songs &nbsp;&nbsp; <b>&#9650;</b> stations &nbsp;&nbsp; <b>&#9660;</b> who is this, video, save, settings</div>
 <div id="mini"><div id="mnTop"><button class="mnB" id="mnSong" title="Who is this?"><img alt=""><span><b></b><i></i></span></button><button class="mnB" id="mnAlb" title="About this album"><img alt=""><span><i>From the album</i><b></b></span></button><div id="mnBtns"><button id="mnStn" title="Pick something else"></button><button id="mnMore">More</button><button id="mnBig">Expand</button></div><img id="mnLogo" src="logo.png" alt="Hello Texas Records"></div>
 <div id="mnRow"><button id="mnPrev" aria-label="Previous song">&#9664;&#9664;</button><button id="mnPlay" aria-label="Play">&#9654;</button><button id="mnNext" aria-label="Next song">&#9654;&#9654;</button><span id="mnNow">0:00</span><button id="mnBar" aria-label="Seek"><i></i><i id="mnFill"></i></button><span id="mnLen">0:00</span></div></div>
@@ -110,7 +112,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
 <script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
-<script src="more.js?v=20261231a"></script>
+<script src="more.js?v=20261232-label"></script>
 <script>
 (function(){
 'use strict';
@@ -123,7 +125,10 @@ if(!TOUCH)au.crossOrigin='anonymous'; // without this the browser feeds the bars
 let lite=false; // slow TV sticks: fewer effects
 let st=[],si=0,order=[],oi=0,tr=null,intro=false,lines=[],cfg=HTRViz.DEF,looks={},ids=null,art=null,alb=null,want=false,AC=null,ana=null,F=null,T=null,pcm=null,errs=0,fontsAsked={},roster={},cats={},pages={};
 const Q=new URLSearchParams(location.search);let box=null,ART='',ALB='',PL='',SEQ=false;const now=()=>box||st[si];let seekTo=Math.max(0,parseFloat(Q.get('t'))||0);
-let logo=null;{const i=img('https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png');i.onload=()=>{logo=HTRViz.trim(i)}}
+// ?label=stephen-parsons runs this same player as another label. Everything about that label lives in labels/<id>.json; its songs still come from each artist's own list.
+const LB=(Q.get('label')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');let label=null;const RNAME=()=>label?label.radio:LB?'':'HTR Radio',STKEY='htr-live-station'+(LB?'-'+LB:'');
+if(LB){document.body.classList.add('label');document.title='';$('rdBtn').textContent=$('shT').textContent='';$('mnLogo').removeAttribute('src')}
+let logo=null;function brand(u,cut){const i=img(u);i.onload=()=>{logo=cut?HTRViz.trim(i):i}}if(!LB)brand('https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png',true);
 function img(u){if(!u)return null;const i=new Image();i.crossOrigin='anonymous';i.src=u;return i}
 function dbx(u){try{const x=new URL(u);if(/(^|\.)dropbox\.com$/i.test(x.hostname))x.hostname='dl.dropboxusercontent.com';return x.toString()}catch(e){return u}}
 // who an artist is: site + song list, straight from the label's own roster file
@@ -167,7 +172,7 @@ function load(play){
 }
 let vdT=0;function tellVideo(t){if(!TV||M.view()==='mini'||!M.videos(t).length)return;$('hint').innerHTML='This one has a video. Press <b>&#9660;</b> to watch it';$('hint').style.display='block';clearTimeout(vdT);vdT=setTimeout(()=>{$('hint').style.display='none'},9000)}
 function src(u){au.src=/dropbox/.test(u)?dbx(u):new URL(u,RADIO).href}
-function media(){if(!('mediaSession' in navigator))return;const t=Object.assign({},tr,HTRViz.credit(tr.title,tr.artist,tr.artistId)),t0=tr,ms=navigator.mediaSession,set=z=>{if(tr!==t0)return;const m={title:t.title,artist:t.artist,album:t.album||'HTR Radio'};if(z)m.artwork=[{src:t.cover,sizes:z,type:/\.jpe?g/i.test(t.cover)?'image/jpeg':'image/png'}];try{ms.metadata=new MediaMetadata(m)}catch(e){}};
+function media(){if(!('mediaSession' in navigator))return;const t=Object.assign({},tr,HTRViz.credit(tr.title,tr.artist,tr.artistId)),t0=tr,ms=navigator.mediaSession,set=z=>{if(tr!==t0)return;const m={title:t.title,artist:t.artist,album:t.album||RNAME()};if(z)m.artwork=[{src:t.cover,sizes:z,type:/\.jpe?g/i.test(t.cover)?'image/jpeg':'image/png'}];try{ms.metadata=new MediaMetadata(m)}catch(e){}};
   set();const i=art;if(i)i.addEventListener('load',()=>set(i.naturalWidth+'x'+i.naturalHeight));
   [['play',go],['pause',()=>{want=false;au.pause()}],['nexttrack',()=>step(1)],['previoustrack',()=>step(-1)]].forEach(h=>{try{ms.setActionHandler(h[0],h[1])}catch(e){}})}
 function graph(){if(TOUCH||AC){if(AC&&AC.state==='suspended')AC.resume();return}try{AC=new AudioContext();const s=AC.createMediaElementSource(au);ana=AC.createAnalyser();ana.fftSize=2048;ana.smoothingTimeConstant=.6;s.connect(ana);ana.connect(AC.destination);F=new Uint8Array(ana.frequencyBinCount);T=new Uint8Array(ana.fftSize)}catch(e){AC=null}}
@@ -182,12 +187,12 @@ function step(d){if(d<0&&au.currentTime>3&&!intro){au.currentTime=0;return}oi+=d
 au.addEventListener('loadedmetadata',()=>{if(seekTo&&!intro&&seekTo<au.duration-5)au.currentTime=seekTo;if(!intro)seekTo=0});
 au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)};
 au.onerror=()=>{if(!want||!tr)return;if(++errs>4){want=false;say('Can\u2019t reach the music right now');return}setTimeout(()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)},900)};
-const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get alb(){return alb&&alb.src},name:()=>now().name,menu:()=>$('stBtn').click(),get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
+const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get alb(){return alb&&alb.src},name:()=>now().name,get label(){return label},menu:()=>$('stBtn').click(),get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
 $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-next').onclick=()=>{want=want||!au.paused;step(1)};$('h-prev').onclick=()=>step(-1);
 $('h-bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration&&!intro)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
 const go2=q=>{want=true;while(M.top())M.close(M.top());return route(new URLSearchParams(q),{play:true,push:true,fresh:true})};
 $('stBtn').onclick=()=>{$('grid').querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',!box&&i===si);if(b._art){const big=b._art,i=new Image(),put=u=>{b.style.backgroundImage='url("'+u+'")'};b._art=null;i.onload=()=>put(i.src);i.onerror=()=>put(big);i.src='stations/'+big.split('/').pop().replace(/\.\w+$/,'.webp')}});M.mine();M.member().catch(()=>{});M.open('sheet');const c=$('list').querySelector('.on')||$('grid').querySelector('.on')||$('grid').querySelector('.st');if(c&&TV){c.focus();c.scrollIntoView({block:'center'})}};
-function people(){const names=Object.values(roster).slice();if(!roster['hello-christmas'])names.push({id:'hello-christmas',name:'Hello Christmas'});names.sort((a,b)=>a.name.localeCompare(b.name));const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('people').append(b)};names.forEach(a=>add(a.name,()=>go2('artist='+a.id)))}
+function people(){const names=Object.values(roster).slice();if(!LB&&!roster['hello-christmas'])names.push({id:'hello-christmas',name:'Hello Christmas'});names.sort((a,b)=>a.name.localeCompare(b.name));const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('people').append(b)};names.forEach(a=>add(a.name,()=>go2('artist='+a.id)))}
 let hintT=0;function hint(){$('hint').style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{$('hint').style.display='none'},9000)}$('shX').onclick=()=>M.close('sheet');
 if(!document.documentElement.requestFullscreen)$('fsBtn').remove();else $('fsBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{
@@ -226,13 +231,13 @@ const CB='?cb='+Date.now();
 const LISTED=new Map();
 const here=()=>box?(PL?'playlist='+encodeURIComponent(PL):'artist='+encodeURIComponent(ART)+(ALB?'&album='+encodeURIComponent(ALB):'')):'';
 function settle(push){ // address bar, menu, tab title
-  const q=[here(),TV?'tv=1':''].filter(Boolean).join('&'),u=location.pathname+(q?'?'+q:'');if(push&&location.pathname+location.search!==u)history.pushState({},'',u);else if(!push)history.replaceState({},'',u);
-  document.title=(box?box.name+' | ':'')+'HTR Radio';document.body.classList.toggle('trip',!!box);$('rdBtn').textContent='\u2190 '+(st[si]?st[si].shortName||st[si].name:'HTR Radio');
+  const q=[LB&&label?'label='+LB:'',here(),TV?'tv=1':''].filter(Boolean).join('&'),u=location.pathname+(q?'?'+q:'');if(push&&location.pathname+location.search!==u)history.pushState({},'',u);else if(!push)history.replaceState({},'',u);
+  document.title=(box?box.name+' | ':'')+RNAME();document.body.classList.toggle('trip',!!box);$('rdBtn').textContent='\u2190 '+(st[si]?st[si].shortName||st[si].name:RNAME());
   $('lsH').style.display=box?'':'none';$('lsH').textContent=box?box.name:'';const L=$('list');L.textContent='';L.style.display=box?'block':'none';if(!box)return;let al=null,n=0;
   box.tracks.forEach((s,k)=>{if(ART&&!ALB&&s.album!==al){al=s.album;n=0;const e=document.createElement('h2');e.textContent=al||'Singles';L.append(e)}const c=HTRViz.credit(s.title,s.artist,s.artistId),b=document.createElement('button'),q=document.createElement('b');b.dataset.i=k;q.textContent=++n;b.append(q,PL?c.title+'  \u00b7  '+c.artist:c.title);b.onclick=()=>{want=true;line(k);load(true);M.close('sheet')};b.classList.toggle('on',k===order[oi]);L.append(b)});
 }
 function radio(i,play,push){ // back to (or onto) a station
-  if(!st.length)return;box=null;ART=PL=ALB='';SEQ=false;si=i;order=shuffle(st[i].tracks.length);oi=0;settle(push);load(play);try{localStorage.setItem('htr-live-station',st[i].id)}catch(e){}}
+  if(!st.length)return;box=null;ART=PL=ALB='';SEQ=false;si=i;order=shuffle(st[i].tracks.length);oi=0;settle(push);load(play);try{localStorage.setItem(STKEY,st[i].id)}catch(e){}}
 // albums, artists and playlists play in order unless Shuffle is on (stations are always shuffled)
 let mix=false;try{mix=localStorage.getItem('htr-shuffle')==='1'}catch(e){}
 function line(k){const n=box.tracks.length;if(mix){order=[k].concat(shuffle(n).filter(x=>x!==k));oi=0}else{order=box.tracks.map((_,x)=>x);oi=k}}
@@ -245,16 +250,25 @@ function trip(name,tracks,o){ // o: {play, push, song, fresh}. fresh = they aske
   if(same){tr=t;tr.listed=t.id;setLook();M.draw();poster();$('stBtn').innerHTML='<i style="background:'+box.color+'"></i>';$('stBtn').append(name);if(o.play&&au.paused)go()}else load(o.play)}
 async function artist(id,album,o){const all=await catalog(id);if(!all.length)return false;const a=who(id,all[0].artist),only=album?all.filter(s=>slug(s.album)===slug(album)):[];ART=id;PL='';ALB=only.length?slug(album):'';trip(only.length?only[0].album:a.name,only.length?only:all,o);return true}
 async function playlist(pid,o){let p=null;try{p=await M.playlist(pid)}catch(e){}if(!p||!p.tracks.length)return false;ART=ALB='';PL=pid;trip(p.name,p.tracks,o);return true}
-const savedStation=()=>{let v='';try{v=localStorage.getItem('htr-live-station')}catch(e){}return Math.max(0,st.findIndex(s=>s.id===v))};
+// another label's stations: whole artists, straight from the same song lists their sites use, so new releases show up here on their own
+async function asLabel(h){
+  label=await get('labels/'+LB+'.json'+CB,1);if(!label)return null;
+  $('shT').textContent=$('rdBtn').textContent=label.radio;$('mnLogo').src=label.logo;$('mnLogo').alt=label.name;brand(label.logo,false);$('h-logo').href=label.url;$('h-logo').setAttribute('aria-label',label.name);
+  document.querySelector('link[rel=manifest]').href=label.manifest;document.querySelector('link[rel=apple-touch-icon]').href=label.icon;
+  const all=Object.fromEntries(h.map(a=>[a.id,a])),ex=label.songs||[];label.artists.forEach(id=>{if(all[id])roster[id]=all[id]});
+  const lists=Object.fromEntries(await Promise.all(label.artists.map(async id=>[id,(await catalog(id)).concat(ex.filter(s=>s.artistId===id&&s.audio))])));
+  Object.keys(lists).forEach(id=>{cats[id]=Promise.resolve(lists[id])});
+  return label.stations.map(s=>Object.assign({},s,{tracks:(s.artists||label.artists).flatMap(id=>lists[id]||[])}))}
+const savedStation=()=>{let v='';try{v=localStorage.getItem(STKEY)}catch(e){}return Math.max(0,st.findIndex(s=>s.id===v))};
 async function route(q,o){ // q: URLSearchParams. No artist, album or playlist asked for = the radio.
   const id=(q.get('artist')||'').toLowerCase().replace(/[^a-z0-9-]/g,''),pid=(q.get('playlist')||'').replace(/[^\w-]/g,'');
   if(id&&await artist(id,q.get('album'),Object.assign({song:q.get('song')},o)))return;if(pid&&await playlist(pid,o))return;
-  const k=st.findIndex(s=>s.id===q.get('station'));if(st.length)radio(k<0?savedStation():k,o.play,o.push);else{$('stBtn').textContent='HTR Radio';say('Can\u2019t load the stations. Refresh to try again.')}}
+  const k=st.findIndex(s=>s.id===q.get('station'));if(st.length)radio(k<0?savedStation():k,o.play,o.push);else{$('stBtn').textContent=RNAME();say('Can\u2019t load the stations. Refresh to try again.')}}
 addEventListener('popstate',()=>{while(M.top())M.close(M.top());route(new URLSearchParams(location.search),{play:want||!au.paused})});
 $('rdBtn').onclick=()=>radio(si,want||!au.paused,true);
 Promise.all([get(RADIO+'radio-data.json'+CB,1),get(RADIO+'lyrics/index.json'+CB,1),get('https://raw.githubusercontent.com/SteveP999/htr-radio/main/visualizer-looks.json'+CB,1),get('https://hellotexasrecords.com/homepage-data.json'+CB,1),get('https://raw.githubusercontent.com/SteveP999/htr-radio/main/visualizer-art.json'+CB,1)]).then(async([d,i,l,h,ar])=>{
-  ids=new Set((i&&i.ids)||[]);looks=l||{};M.setup(looks,ar);((h&&h.featuredArtists)||[]).forEach(a=>{roster[a.id]=a});people();if(TV)hint();
-  st=((d&&d.stations)||[]).filter(s=>(s.tracks||[]).length);si=savedStation();
+  ids=new Set((i&&i.ids)||[]);looks=l||{};const mine=LB?await asLabel((h&&h.featuredArtists)||[]):null;if(LB)looks=Object.assign({},looks,{house:label&&label.look,start:{}});else((h&&h.featuredArtists)||[]).forEach(a=>{roster[a.id]=a});M.setup(looks,ar);people();if(LB)$('hint').innerHTML=$('hint').innerHTML.replace(', save,',',');if(TV)hint();
+  st=(LB?mine||[]:(d&&d.stations)||[]).filter(s=>(s.tracks||[]).length);si=savedStation();
   st.forEach((s,n)=>{const b=document.createElement('button');b.className='st';b.style.backgroundColor=s.color||'#333';if(s.art)b._art=new URL(s.art,RADIO).href;const q=document.createElement('span');q.textContent=s.name;b.append(q);b.onclick=()=>{want=true;radio(n,true,true);M.close('sheet')};$('grid').append(b)});
   setMix(mix);const side=Q.get('artist')||Q.get('playlist');if(TV||side)want=true;await route(Q,{play:want});requestAnimationFrame(frame)});
 // stuck song: nothing has moved for a while, so move along (same as the old radio did)
