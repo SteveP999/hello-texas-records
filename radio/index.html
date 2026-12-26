@@ -112,7 +112,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
 <script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
-<script src="more.js?v=20261232-label"></script>
+<script src="more.js?v=20261233-next"></script>
 <script>
 (function(){
 'use strict';
@@ -192,7 +192,7 @@ $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-nex
 $('h-bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration&&!intro)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
 const go2=q=>{want=true;while(M.top())M.close(M.top());return route(new URLSearchParams(q),{play:true,push:true,fresh:true})};
 $('stBtn').onclick=()=>{$('grid').querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',!box&&i===si);if(b._art){const big=b._art,i=new Image(),put=u=>{b.style.backgroundImage='url("'+u+'")'};b._art=null;i.onload=()=>put(i.src);i.onerror=()=>put(big);i.src=LB?big:'stations/'+big.split('/').pop().replace(/\.\w+$/,'.webp')}});M.mine();M.member().catch(()=>{});M.open('sheet');const c=$('list').querySelector('.on')||$('grid').querySelector('.on')||$('grid').querySelector('.st');if(c&&TV){c.focus();c.scrollIntoView({block:'center'})}};
-function people(){const names=Object.values(roster).slice();if(!LB&&!roster['hello-christmas'])names.push({id:'hello-christmas',name:'Hello Christmas'});names.sort((a,b)=>a.name.localeCompare(b.name));const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('people').append(b)};names.forEach(a=>add(a.name,()=>go2('artist='+a.id)))}
+function people(){const names=Object.values(roster).slice();if(!LB&&!roster['hello-christmas'])names.push({id:'hello-christmas',name:'Hello Christmas'});names.sort((a,b)=>a.name.localeCompare(b.name));const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('people').append(b)},nx=a=>!LB&&a.next;names.sort((a,b)=>(nx(a)?1:0)-(nx(b)?1:0));names.forEach(a=>add((nx(a)?'Who\u2019s Next: ':'')+a.name,()=>go2('artist='+a.id)))}
 let hintT=0;function hint(){$('hint').style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{$('hint').style.display='none'},9000)}$('shX').onclick=()=>M.close('sheet');
 if(!document.documentElement.requestFullscreen)$('fsBtn').remove();else $('fsBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{
@@ -239,6 +239,7 @@ function settle(push){ // address bar, menu, tab title
 function radio(i,play,push){ // back to (or onto) a station
   if(!st.length)return;box=null;ART=PL=ALB='';SEQ=false;si=i;order=shuffle(st[i].tracks.length);oi=0;settle(push);load(play);try{localStorage.setItem(STKEY,st[i].id)}catch(e){}}
 // albums, artists and playlists play in order unless Shuffle is on (stations are always shuffled)
+let gone=new Set(); // retired in HTR Studio: never plays here, even from an old link or playlist
 let mix=false;try{mix=localStorage.getItem('htr-shuffle')==='1'}catch(e){}
 function line(k){const n=box.tracks.length;if(mix){order=[k].concat(shuffle(n).filter(x=>x!==k));oi=0}else{order=box.tracks.map((_,x)=>x);oi=k}}
 function setMix(v){mix=v;try{localStorage.setItem('htr-shuffle',v?'1':'0')}catch(e){}if(box)line(order[oi]);$('shBtn').classList.toggle('on',mix);$('shBtn2').classList.toggle('on',mix);$('shBtn2').textContent='Shuffle: '+(mix?'on':'off');M.draw()}
@@ -248,8 +249,8 @@ function trip(name,tracks,o){ // o: {play, push, song, fresh}. fresh = they aske
   line(o.song?Math.max(0,tracks.findIndex(s=>s.id===o.song)):!rest.length?0:mix?rest[Math.floor(Math.random()*rest.length)]:rest[0]);
   const t=tracks[order[oi]],same=o.fresh&&cur>=0&&order[oi]===cur;settle(o.push);
   if(same){tr=t;tr.listed=t.id;setLook();M.draw();poster();$('stBtn').innerHTML='<i style="background:'+box.color+'"></i>';$('stBtn').append(name);if(o.play&&au.paused)go()}else load(o.play)}
-async function artist(id,album,o){const all=await catalog(id);if(!all.length)return false;const a=who(id,all[0].artist),only=album?all.filter(s=>slug(s.album)===slug(album)):[];ART=id;PL='';ALB=only.length?slug(album):'';trip(only.length?only[0].album:a.name,only.length?only:all,o);return true}
-async function playlist(pid,o){let p=null;try{p=await M.playlist(pid)}catch(e){}if(!p||!p.tracks.length)return false;ART=ALB='';PL=pid;trip(p.name,p.tracks,o);return true}
+async function artist(id,album,o){if(gone.has(id))return false;const all=await catalog(id);if(!all.length)return false;const a=who(id,all[0].artist),only=album?all.filter(s=>slug(s.album)===slug(album)):[];ART=id;PL='';ALB=only.length?slug(album):'';trip(only.length?only[0].album:a.name,only.length?only:all,o);return true}
+async function playlist(pid,o){let p=null;try{p=await M.playlist(pid)}catch(e){}if(p)p.tracks=p.tracks.filter(t=>!gone.has(t.artistId));if(!p||!p.tracks.length)return false;ART=ALB='';PL=pid;trip(p.name,p.tracks,o);return true}
 // another label's stations: whole artists, straight from the same song lists their sites use, so new releases show up here on their own
 async function asLabel(h){
   label=await get('labels/'+LB+'.json'+CB,1);if(!label)return null;
@@ -267,7 +268,7 @@ async function route(q,o){ // q: URLSearchParams. No artist, album or playlist a
 addEventListener('popstate',()=>{while(M.top())M.close(M.top());route(new URLSearchParams(location.search),{play:want||!au.paused})});
 $('rdBtn').onclick=()=>radio(si,want||!au.paused,true);
 Promise.all([get(RADIO+'radio-data.json'+CB,1),get(RADIO+'lyrics/index.json'+CB,1),get('https://raw.githubusercontent.com/SteveP999/htr-radio/main/visualizer-looks.json'+CB,1),get('https://hellotexasrecords.com/homepage-data.json'+CB,1),get('https://raw.githubusercontent.com/SteveP999/htr-radio/main/visualizer-art.json'+CB,1)]).then(async([d,i,l,h,ar])=>{
-  ids=new Set((i&&i.ids)||[]);looks=l||{};const mine=LB?await asLabel((h&&h.featuredArtists)||[]):null;if(LB)looks=Object.assign({},looks,{house:label&&label.look,start:{}});else((h&&h.featuredArtists)||[]).forEach(a=>{roster[a.id]=a});M.setup(looks,ar);people();if(LB)$('hint').innerHTML=$('hint').innerHTML.replace(', save,',',');if(TV)hint();
+  ids=new Set((i&&i.ids)||[]);looks=l||{};const feat=(h&&h.featuredArtists)||[],upNext=(h&&h.nextArtists)||[];gone=new Set(((h&&h.retiredArtists)||[]).map(a=>a.id));const mine=LB?await asLabel(feat.concat(upNext)):null;if(LB)looks=Object.assign({},looks,{house:label&&label.look,start:{}});else feat.concat(upNext).forEach(a=>{roster[a.id]=a});M.setup(looks,ar);people();if(LB)$('hint').innerHTML=$('hint').innerHTML.replace(', save,',',');if(TV)hint();
   st=(LB?mine||[]:(d&&d.stations)||[]).filter(s=>(s.tracks||[]).length);si=savedStation();
   st.forEach((s,n)=>{const b=document.createElement('button');b.className='st';b.style.backgroundColor=s.color||'#333';if(s.art)b._art=new URL(s.art,LB?location.href:RADIO).href;const q=document.createElement('span');q.textContent=s.name;b.append(q);b.onclick=()=>{want=true;radio(n,true,true);M.close('sheet')};$('grid').append(b)});
   setMix(mix);const side=Q.get('artist')||Q.get('playlist');if(TV||side)want=true;await route(Q,{play:want});requestAnimationFrame(frame)});

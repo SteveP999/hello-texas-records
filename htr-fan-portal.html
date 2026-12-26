@@ -1066,6 +1066,8 @@ const HTR_CATALOG = [
   {id:"sawyer-price-wish-that-i-was-here",title:"Wish That I Was Here",artist:"Sawyer Price",album:"Unrushed",genre:"Texas country / Red Dirt",audioUrl:"https://www.dropbox.com/scl/fi/omwmauhlbbfrzqzagju9c/sawyer-price-wish-that-i-was-here-mp3.mp3?rlkey=sfyryj05qt7a4k2fa7s87ix4x&raw=1",cover:"https://raw.githubusercontent.com/SteveP999/Sawyer-Price/main/images/covers/sawyer-price-wish-that-i-was-here-cover.png",albumCover:"https://raw.githubusercontent.com/SteveP999/Sawyer-Price/main/images/covers/sawyer-price-unrushed-ALBUM-cover.png"},
   {id:"harlan-rhodes-pain",title:"PAIN",artist:"Harlan Rhodes",album:"Ashes and Rain",genre:"Blues Rock / Blues Country",audioUrl:"https://www.dropbox.com/scl/fi/splb0tlcd7e2puzid5vdc/harlan-rhodes-pain-mp3.mp3?rlkey=v69cvbfw4xpqvr1nzkzm3nisl&raw=1",cover:"https://raw.githubusercontent.com/stevep999/harlan-rhodes/main/images/covers/harlan-rhodes-pain-cover.png",albumCover:"https://raw.githubusercontent.com/stevep999/harlan-rhodes/main/images/covers/harlan-rhodes-ashes-and-rain-ALBUM-cover.png"}
 ];
+// artists retired in HTR Studio drop out of the song list
+fetch('homepage-data.json?cb='+Date.now()).then(r=>r.json()).then(d=>{const gone=new Set((d.retiredArtists||[]).map(a=>a.name.toLowerCase()));for(let i=HTR_CATALOG.length-1;i>=0;i--)if(gone.has(HTR_CATALOG[i].artist.toLowerCase()))HTR_CATALOG.splice(i,1)}).catch(()=>{});
 
 const ADMIN_EMAILS = ['speters999@gmail.com'];
 

@@ -36,14 +36,14 @@ window.HTRMore = function (A) {
   // ---------- who is this? The road from a song on the radio to the person singing it ----------
   function meet() {
     const t = A.track(); if (!t) return; close('tray'); const n = HTRViz.credit(t.title, t.artist, t.artistId), a = (n.artist !== t.artist && A.byName(n.artist)) || A.who(t.artistId, t.artist), site = 'https://' + a.id + '.hellotexasrecords.com/', b = $('mtBody'); // tidy address for people to read
-    const url = a.siteUrl || site; $('mtT').textContent = n.artist; b.textContent = '';
+    const up = a.next && !A.label, url = up ? 'https://hellotexasrecords.com/htr-whats-next.html' : a.siteUrl || site; $('mtT').textContent = n.artist; b.textContent = '';
     const im = el('img', { alt: '' }), big = ['Roster Photos/' + a.id + '/' + a.id + '-roster-photo.png', 'Roster Photos/' + a.id + '-roster-photo.png'].map((p) => '/' + encodeURI(p)).concat([t.cover]); im.onerror = () => { const x = big.shift(); if (x) im.src = x; else im.remove(); }; im.src = 'artists/' + a.id + '.webp';
     b.append(el('div', { id: 'mtTop' }, [im, el('div', {}, [el('p', { textContent: a.tagline || 'On ' + (A.label ? A.label.name : 'Hello Texas Records') }), a.genre ? el('p', { textContent: a.genre }) : '', el('p', { textContent: 'Now playing: ' + n.title })])]));
     if (t.album) b.append(btn('\u25B6  Hear the album: ' + t.album, () => { close('meet'); A.album(t.artistId, t.album); }, 'gold'));
     b.append(btn('\u25B6  Hear more from ' + a.name, () => { close('meet'); A.album(a.id); }, t.album ? '' : 'gold'));
     if (A.trip) b.append(btn('\u2190  Back to ' + ((A.station() || {}).name || 'the radio'), () => { close('meet'); A.radio(); }));
-    if (TV) { const c = el('canvas'); qr(c, url); b.append(el('div', { id: 'mtQr' }, [c, el('p', { textContent: 'Point your phone here to visit ' + a.name + ' on hellotexasrecords.com' })])); }
-    else { const l = el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Visit ' + a.name + '\u2019s site  \u2197' }); l.addEventListener('click', () => { try { gtag('event', 'visit_artist', { artist: a.name, source: 'htr_radio' }); } catch (e) { /* no analytics */ } }); b.append(l); }
+    if (TV) { const c = el('canvas'); qr(c, url); b.append(el('div', { id: 'mtQr' }, [c, el('p', { textContent: up ? a.name + ' might be next on the roster. Point your phone here to vote' : 'Point your phone here to visit ' + a.name + ' on hellotexasrecords.com' })])); }
+    else { const l = el('a', { href: url, target: '_blank', rel: 'noopener', textContent: up ? 'Vote for ' + a.name + ' in Who\u2019s Next  \u2197' : 'Visit ' + a.name + '\u2019s site  \u2197' }); l.addEventListener('click', () => { try { gtag('event', 'visit_artist', { artist: a.name, source: 'htr_radio' }); } catch (e) { /* no analytics */ } }); b.append(l); }
     try { gtag('event', 'meet_artist', { artist: a.name }); } catch (e) { /* no analytics */ }
     open('meet');
   }
