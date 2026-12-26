@@ -29,9 +29,37 @@ window.HTRMore = function (A) {
 
   // ---------- panels: one stack, so Back / Esc always closes the top one ----------
   const stack = []; let lastFocus = null;
-  function open(id) { if (!stack.length) lastFocus = document.activeElement; if (!stack.includes(id)) stack.push(id); $(id).classList.add('open'); const f = id === 'login' ? $('liEmail').value ? $('liPw') : $('liEmail') : $(id).querySelector('.on:not([disabled])') || $(id).querySelector('#pkBody button,#trayRow button') || $(id).querySelector('button:not([disabled])'); if (f && (TV || id === 'login')) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } }
+  function open(id) { if (!stack.length) lastFocus = document.activeElement; if (!stack.includes(id)) stack.push(id); $(id).classList.add('open'); const f = id === 'login' ? $('liEmail').value ? $('liPw') : $('liEmail') : $(id).querySelector('.on:not([disabled])') || $(id).querySelector('#pkBody button,#trayRow button,#mtBody button') || $(id).querySelector('button:not([disabled])'); if (f && (TV || id === 'login')) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } }
   function close(id) { const i = stack.indexOf(id); if (i < 0) return false; stack.splice(i, 1); $(id).classList.remove('open'); if (document.activeElement) document.activeElement.blur(); const t = stack[stack.length - 1]; if (t && TV) { const f = $(t).querySelector('button'); if (f) f.focus(); } return true; }
   const top = () => stack[stack.length - 1] || '';
+
+  // ---------- who is this? The road from a song on the radio to the person singing it ----------
+  function meet() {
+    const t = A.track(); if (!t) return; close('tray'); const n = HTRViz.credit(t.title, t.artist, t.artistId), a = (n.artist !== t.artist && A.byName(n.artist)) || A.who(t.artistId, t.artist), site = 'https://' + a.id + '.hellotexasrecords.com/', b = $('mtBody'); // tidy address for people to read
+    const url = a.siteUrl || site; $('mtT').textContent = n.artist; b.textContent = '';
+    const im = el('img', { alt: '' }), big = ['Roster Photos/' + a.id + '/' + a.id + '-roster-photo.png', 'Roster Photos/' + a.id + '-roster-photo.png'].map((p) => '/' + encodeURI(p)).concat([t.cover]); im.onerror = () => { const x = big.shift(); if (x) im.src = x; else im.remove(); }; im.src = 'artists/' + a.id + '.webp';
+    b.append(el('div', { id: 'mtTop' }, [im, el('div', {}, [el('p', { textContent: a.tagline || 'On Hello Texas Records' }), a.genre ? el('p', { textContent: a.genre }) : '', el('p', { textContent: 'Now playing: ' + n.title })])]));
+    if (t.album) b.append(btn('\u25B6  Hear the album: ' + t.album, () => { close('meet'); A.album(t.artistId, t.album); }, 'gold'));
+    b.append(btn('\u25B6  Hear more from ' + a.name, () => { close('meet'); A.album(a.id); }, t.album ? '' : 'gold'));
+    if (A.trip) b.append(btn('\u2190  Back to ' + ((A.station() || {}).name || 'the radio'), () => { close('meet'); A.radio(); }));
+    if (TV) { const c = el('canvas'); qr(c, url); b.append(el('div', { id: 'mtQr' }, [c, el('p', { textContent: 'Point your phone here to visit ' + a.name + ' on hellotexasrecords.com' })])); }
+    else { const l = el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Visit ' + a.name + '\u2019s site  \u2197' }); l.addEventListener('click', () => { try { gtag('event', 'visit_artist', { artist: a.name, source: 'htr_radio' }); } catch (e) { /* no analytics */ } }); b.append(l); }
+    try { gtag('event', 'meet_artist', { artist: a.name }); } catch (e) { /* no analytics */ }
+    open('meet');
+  }
+  // small QR maker: version 4, level L, plenty for one web address (78 characters)
+  function qr(cv, text) {
+    const N = 33, d = new TextEncoder().encode(text); if (d.length > 78) return cv.remove(); let bits = '0100' + d.length.toString(2).padStart(8, '0'); d.forEach((x) => { bits += x.toString(2).padStart(8, '0'); }); bits += '0000'.slice(0, 640 - bits.length); while (bits.length % 8) bits += '0';
+    const w = bits.match(/.{8}/g).map((x) => parseInt(x, 2)); for (let i = 0; w.length < 80; i++) w.push(i % 2 ? 17 : 236);
+    const E = [], L = []; let v = 1; for (let i = 0; i < 255; i++) { E[i] = v; L[v] = i; v <<= 1; if (v > 255) v ^= 285; } const mul = (a, b) => (a && b ? E[(L[a] + L[b]) % 255] : 0);
+    let g = [1]; for (let i = 0; i < 20; i++) { const q = g.concat(0); g.forEach((c, k) => { q[k + 1] ^= mul(c, E[i]); }); g = q; } const r = w.concat(new Array(20).fill(0)); for (let i = 0; i < 80; i++) { const c = r[i]; if (c) g.forEach((x, k) => { r[i + k] ^= mul(x, c); }); }
+    const all = w.concat(r.slice(80)).map((x) => x.toString(2).padStart(8, '0')).join(''), M = Array.from({ length: N }, () => new Array(N).fill(null)), put = (y, x, on) => { if (y >= 0 && x >= 0 && y < N && x < N) M[y][x] = on ? 1 : 0; };
+    [[0, 0], [0, N - 7], [N - 7, 0]].forEach((q) => { for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) { const m = Math.max(Math.abs(y - 3), Math.abs(x - 3)); put(q[0] + y, q[1] + x, m !== 2 && m < 4); } }); for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) put(26 + y, 26 + x, Math.max(Math.abs(y), Math.abs(x)) !== 1);
+    for (let i = 8; i < N - 8; i++) { M[6][i] = M[i][6] = i % 2 ? 0 : 1; } M[N - 8][8] = 1; const f = '111011111000100'; for (let i = 0; i < 15; i++) { const b = +f[i]; if (i < 6) M[8][i] = b; else if (i < 8) M[8][i + 1] = b; else if (i === 8) M[7][8] = b; else M[14 - i][8] = b; if (i < 7) M[N - 1 - i][8] = b; else M[8][N - 15 + i] = b; }
+    let k = 0, up = true; for (let x = N - 1; x > 0; x -= 2) { if (x === 6) x--; for (let j = 0; j < N; j++) { const y = up ? N - 1 - j : j; for (let c = 0; c < 2; c++) if (M[y][x - c] === null) { const b = +(all[k++] || 0); M[y][x - c] = b ^ ((y + x - c) % 2 ? 0 : 1); } } up = !up; }
+    const z = 6, q = 3; cv.width = cv.height = (N + q * 2) * z; const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.width); c.fillStyle = '#000'; M.forEach((row, y) => row.forEach((b, x) => { if (b) c.fillRect((x + q) * z, (y + q) * z, z, z); }));
+  }
+
   // arrow keys: jump to the nearest thing in that direction
   function roam(k) {
     const root = $(top()); if (!root) return false; const all = [...root.querySelectorAll('button,input')].filter((b) => b.offsetParent && !b.disabled), a = document.activeElement; if (!all.includes(a)) { if (all[0]) all[0].focus(); return true; }
@@ -86,6 +114,7 @@ window.HTRMore = function (A) {
   function draw() { // everything that depends on the song or the settings
     const t = A.track(); if (!t) return; const v = videos(t), row = $('trayRow'), had = row.contains(document.activeElement) ? [...row.children].indexOf(document.activeElement) : -1;
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
+    const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); row.append(btn('Who is ' + who + '?', meet));
     row.append(btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();
@@ -142,7 +171,7 @@ window.HTRMore = function (A) {
     return (lists = s.docs.map((d) => Object.assign({ pid: d.id }, d.data())).sort((a, b) => ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0)));
   }
   function signIn() {
-    if (!TV) { try { sessionStorage.setItem('htr-viz-back', location.search); } catch (e) { /* they land on the radio */ } flag(true); location.href = '/htr-fan-portal.html?mode=login&return=/visualizer/'; return; }
+    if (!TV) { try { sessionStorage.setItem('htr-viz-back', location.search); } catch (e) { /* they land on the radio */ } flag(true); location.href = '/htr-fan-portal.html?mode=login&return=/radio/'; return; }
     $('liMsg').textContent = ''; open('login');
   }
   const oops = (e) => ({ 'auth/invalid-credential': 'That email and password don\u2019t match.', 'auth/wrong-password': 'That email and password don\u2019t match.', 'auth/user-not-found': 'No member with that email.', 'auth/invalid-email': 'That email doesn\u2019t look right.', 'auth/too-many-requests': 'Too many tries. Give it a few minutes.', 'auth/missing-email': 'Type your email first.' }[e && e.code] || 'Can\u2019t reach the member list right now.');
@@ -168,7 +197,7 @@ window.HTRMore = function (A) {
     const w = $('mine'); if (!w) return; const put = (k) => { const f = w.contains(document.activeElement); w.textContent = ''; k.forEach((x) => w.append(x)); if (f && w.querySelector('button')) w.querySelector('button').focus(); };
     if (!FB || !FB.user) return put([btn(TV ? 'Sign in to play and save your playlists' : 'Sign in or join to save playlists', () => { afterIn = null; signIn(); })]);
     let ls; try { ls = await getLists(); } catch (e) { return put([btn('Can\u2019t get your playlists. Try again', mine)]); }
-    put(ls.filter((p) => (p.tracks || []).length).map((p) => btn((p.title || 'Untitled') + '  \u00b7  ' + p.tracks.length, () => A.go('playlist=' + encodeURIComponent(p.pid)), A.PL === p.pid ? 'on' : '')).concat([btn('Sign out' + (FB.name ? ' (' + FB.name + ')' : ''), async () => { await FB.u.signOut(FB.auth); lists = null; if (A.PL) A.go('station='); })]));
+    put(ls.filter((p) => (p.tracks || []).length).map((p) => btn((p.title || 'Untitled') + '  \u00b7  ' + p.tracks.length, () => A.go('playlist=' + encodeURIComponent(p.pid)), A.PL === p.pid ? 'on' : '')).concat([btn('Sign out' + (FB.name ? ' (' + FB.name + ')' : ''), async () => { await FB.u.signOut(FB.auth); lists = null; if (A.PL) A.radio(); })]));
   }
   // a saved playlist, matched back to today's catalog so a new master or cover shows up here too
   async function playlist(pid) {
@@ -183,11 +212,12 @@ window.HTRMore = function (A) {
     if (vid) { if (k === 'Escape') endVideo(false); else if (TV && k === 'Enter') ytp && ytp.toggle(); else if (TV && /Arrow(Left|Right)/.test(k)) ytp && ytp.seek(k === 'ArrowRight' ? 10 : -10); else if (!TV) return true; if (TV) e.preventDefault(); return true; }
     if (!stack.length) return false; const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
     if (k === 'Escape') { close(top()); return true; } if (typing && !/Arrow(Up|Down)/.test(k)) return true;
+    if (top() === 'tray' && /Left|Right/.test(k)) { e.preventDefault(); const r = [...$('trayRow').children], i = r.indexOf(document.activeElement) + (k === 'ArrowRight' ? 1 : -1); if (r[i]) r[i].focus(); return true; } // the row can wrap; keep going to the next line
     if (/^Arrow/.test(k)) { e.preventDefault(); if (top() === 'tray' && /Up|Down/.test(k)) { if (!roam(k)) close('tray'); } else roam(k); } return true;
   }
   const back = () => endVideo(false) || (stack.length ? close(top()) : view() !== 'viz' && TV ? (setView('viz'), true) : false);
   if (flag()) member().catch(() => {});
-  return { applyMe: applyMe, view: view, lyricsOn: lyricsOn, open: open, close: close, top: top, key: key, back: back, draw: draw, mine: mine, member: member, playlist: playlist, poke: poke, bigArt: bigArt, tall: tall, videos: videos, playVideo: playVideo,
+  return { applyMe: applyMe, view: view, lyricsOn: lyricsOn, open: open, close: close, top: top, key: key, back: back, draw: draw, mine: mine, member: member, playlist: playlist, poke: poke, bigArt: bigArt, tall: tall, videos: videos, playVideo: playVideo, meet: meet,
     busy: () => !!vid, tray: () => { draw(); open('tray'); }, media: (k) => { if (!vid) return false; if (k === 'pause') { if (ytp && ytp.p) ytp.p.pauseVideo(); else endVideo(false); } else if (ytp) { if (/next|prev/.test(k)) ytp.seek(k === 'next' ? 10 : -10); else ytp.toggle(); } return true; },
     setup: (looks, a) => { start = (looks && looks.start) || {}; arts = a || {}; } };
 };
