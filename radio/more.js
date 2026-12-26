@@ -115,6 +115,7 @@ window.HTRMore = function (A) {
     const t = A.track(); if (!t) return; const v = videos(t), row = $('trayRow'), had = row.contains(document.activeElement) ? [...row.children].indexOf(document.activeElement) : -1;
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
     const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); row.append(btn('Who is ' + who + '?', meet));
+    if (A.trip) row.append(btn('Shuffle: ' + (A.mix ? 'on' : 'off'), () => A.setMix(!A.mix)));
     row.append(btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();

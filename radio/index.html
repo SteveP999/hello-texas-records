@@ -66,21 +66,22 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #shX{display
 .tv #ovPrev,.tv #ovPlay,.tv #ovNext,.tv #vidX{display:none!important}
 #mine{display:flex;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto 20px}#mine button{padding:12px 16px;border-radius:12px;border:1px solid rgba(232,173,74,.6);background:rgba(232,173,74,.13);color:#f2ede3;font:600 19px "Barlow Condensed",sans-serif;cursor:pointer}#mine button.on{background:#e8ad4a;color:#111}
 @media(max-width:760px){#lyBtn,#fsBtn{display:none}#bar button{padding:0 12px}#stBtn{max-width:44vw}#ovTitle{font-size:31px}#ovRow{gap:9px}}
+#shBtn,#mixRow{display:none}.trip #shBtn{display:block}.tv.trip #shBtn{display:none}.trip #mixRow{display:block;max-width:760px;margin:0 auto 6px}#mixRow button{font:600 18px "Barlow Condensed",sans-serif;color:#f2ede3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 17px;cursor:pointer}#mixRow button.on{background:#f2ede3;color:#111}
 #rdBtn{display:none}.trip #rdBtn{display:block}.tv.trip #rdBtn{display:none}
 #mtTop{display:flex;gap:18px;align-items:center;margin-bottom:16px}#mtTop img{width:132px;height:132px;border-radius:14px;object-fit:cover;object-position:center top;flex:none;background:#222}#mtTop p{margin:0}#mtTop p+p{opacity:.75;font-size:18px;margin-top:6px}
 #mtBody>button,#mtBody>a{display:block;width:100%;margin-bottom:10px;text-align:left;font:600 20px "Barlow Condensed",sans-serif;color:#f2ede3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:11px 17px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mtBody>button.gold{background:#e8ad4a;color:#111;border-color:#e8ad4a}
 #mtQr{display:flex;gap:16px;align-items:center;margin-top:14px}#mtQr canvas{width:118px;height:118px;border-radius:8px;flex:none;image-rendering:pixelated}#mtQr p{margin:0}
-@media(max-width:760px){.trip #stBtn{max-width:30vw}#rdBtn{max-width:32vw;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:760px){.trip #shBtn{display:none}.trip #stBtn{max-width:30vw}#rdBtn{max-width:32vw;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
 <canvas id="cv" aria-hidden="true"></canvas><img id="big" alt="" crossorigin="anonymous">
-<div id="bar"><button id="rdBtn" title="Back to the radio">HTR Radio</button><button id="stBtn" title="Pick something else">Loading…</button><span id="sp"></span><button id="vdBtn" class="gold" style="display:none">&#9654; Video</button><button id="svBtn" title="Save to a playlist" aria-label="Save this song">&#9829;</button><button id="lyBtn" title="Show or hide lyrics">Lyrics</button><button id="fsBtn" title="Full screen">Full screen</button><button id="moBtn">More</button></div>
+<div id="bar"><button id="rdBtn" title="Back to the radio">HTR Radio</button><button id="stBtn" title="Pick something else">Loading…</button><span id="sp"></span><button id="vdBtn" class="gold" style="display:none">&#9654; Video</button><button id="shBtn" title="Play in a random order">Shuffle</button><button id="svBtn" title="Save to a playlist" aria-label="Save this song">&#9829;</button><button id="lyBtn" title="Show or hide lyrics">Lyrics</button><button id="fsBtn" title="Full screen">Full screen</button><button id="moBtn">More</button></div>
 <button class="hot" id="h-prev" aria-label="Previous song"></button><button class="hot" id="h-play" aria-label="Play or pause"></button><button class="hot" id="h-next" aria-label="Next song"></button>
 <button class="hot" id="h-bar" aria-label="Seek"></button>
 <a class="hot" id="h-album" target="_blank" rel="noopener" aria-label="Open this album"></a><a class="hot" id="h-logo" target="_blank" rel="noopener" href="https://hellotexasrecords.com/" aria-label="Hello Texas Records"></a><a class="hot" id="h-albumName" target="_blank" rel="noopener" aria-label="Open this album"></a><a class="hot" id="h-artistName" target="_blank" rel="noopener" aria-label="Artist site"></a><a class="hot" id="h-title" target="_blank" rel="noopener" aria-label="Artist site"></a>
 <div id="msg" role="status"></div>
-<div id="sheet"><header><span id="shT">HTR Radio</span><button id="shX">Close</button></header><h3 style="margin-top:0">My playlists</h3><div id="mine"></div><h3 id="lsH" style="display:none"></h3><div id="list"></div><h3 id="stH">Stations</h3><div id="grid"></div><h3 id="pplH">Artists</h3><div id="people"></div></div>
+<div id="sheet"><header><span id="shT">HTR Radio</span><button id="shX">Close</button></header><h3 style="margin-top:0">My playlists</h3><div id="mine"></div><h3 id="lsH" style="display:none"></h3><div id="mixRow"><button id="shBtn2">Shuffle: off</button></div><div id="list"></div><h3 id="stH">Stations</h3><div id="grid"></div><h3 id="pplH">Artists</h3><div id="people"></div></div>
 <div id="hint"><b>OK</b> play or pause &nbsp;&nbsp; <b>&#9664; &#9654;</b> change songs &nbsp;&nbsp; <b>&#9650;</b> stations &nbsp;&nbsp; <b>&#9660;</b> who is this, video, save, settings</div>
 <div id="ov"><div id="ovTitle"></div><div id="ovArtist"></div><div id="ovRow"><button id="ovPrev" aria-label="Previous song">&#9664;&#9664;</button><button id="ovPlay" aria-label="Play">&#9654;</button><button id="ovNext" aria-label="Next song">&#9654;&#9654;</button><span id="ovNow">0:00</span><button id="ovBar" aria-label="Seek"><i></i><i id="ovFill"></i></button><span id="ovLen">0:00</span></div></div>
 <div id="tray" class="pan" role="dialog" aria-label="More"><div id="trayRow"></div></div>
@@ -92,7 +93,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #shX{display
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
 <script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
-<script src="more.js?v=20261230a"></script>
+<script src="more.js?v=20261230b"></script>
 <script>
 (function(){
 'use strict';
@@ -164,10 +165,10 @@ function step(d){if(d<0&&au.currentTime>3&&!intro){au.currentTime=0;return}oi+=d
 au.addEventListener('loadedmetadata',()=>{if(seekTo&&!intro&&seekTo<au.duration-5)au.currentTime=seekTo;if(!intro)seekTo=0});
 au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)};
 au.onerror=()=>{if(!want||!tr)return;if(++errs>4){want=false;say('Can\u2019t reach the music right now');return}setTimeout(()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)},900)};
-const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
+const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
 $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-next').onclick=()=>{want=want||!au.paused;step(1)};$('h-prev').onclick=()=>step(-1);
 $('h-bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration&&!intro)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
-const go2=q=>{want=true;while(M.top())M.close(M.top());return route(new URLSearchParams(q),{play:true,push:true})};
+const go2=q=>{want=true;while(M.top())M.close(M.top());return route(new URLSearchParams(q),{play:true,push:true,fresh:true})};
 $('stBtn').onclick=()=>{$('grid').querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',!box&&i===si);if(b._art){const big=b._art,i=new Image(),put=u=>{b.style.backgroundImage='url("'+u+'")'};b._art=null;i.onload=()=>put(i.src);i.onerror=()=>put(big);i.src='stations/'+big.split('/').pop().replace(/\.\w+$/,'.webp')}});M.mine();M.member().catch(()=>{});M.open('sheet');const c=$('list').querySelector('.on')||$('grid').querySelector('.on')||$('grid').querySelector('.st');if(c&&TV){c.focus();c.scrollIntoView({block:'center'})}};
 function people(){const names=Object.values(roster).slice();if(!roster['hello-christmas'])names.push({id:'hello-christmas',name:'Hello Christmas'});names.sort((a,b)=>a.name.localeCompare(b.name));const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('people').append(b)};names.forEach(a=>add(a.name,()=>go2('artist='+a.id)))}
 let hintT=0;function hint(){$('hint').style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{$('hint').style.display='none'},9000)}$('shX').onclick=()=>M.close('sheet');
@@ -210,13 +211,19 @@ function settle(push){ // address bar, menu, tab title
   const q=[here(),TV?'tv=1':''].filter(Boolean).join('&'),u=location.pathname+(q?'?'+q:'');if(push&&location.pathname+location.search!==u)history.pushState({},'',u);else if(!push)history.replaceState({},'',u);
   document.title=(box?box.name+' | ':'')+'HTR Radio';document.body.classList.toggle('trip',!!box);$('rdBtn').textContent='\u2190 '+(st[si]?st[si].shortName||st[si].name:'HTR Radio');
   $('lsH').style.display=box?'':'none';$('lsH').textContent=box?box.name:'';const L=$('list');L.textContent='';L.style.display=box?'block':'none';if(!box)return;let al=null,n=0;
-  box.tracks.forEach((s,k)=>{if(ART&&!ALB&&s.album!==al){al=s.album;n=0;const e=document.createElement('h2');e.textContent=al||'Singles';L.append(e)}const c=HTRViz.credit(s.title,s.artist,s.artistId),b=document.createElement('button'),q=document.createElement('b');b.dataset.i=k;q.textContent=++n;b.append(q,PL?c.title+'  \u00b7  '+c.artist:c.title);b.onclick=()=>{want=true;oi=k;load(true);M.close('sheet')};b.classList.toggle('on',k===oi);L.append(b)});
+  box.tracks.forEach((s,k)=>{if(ART&&!ALB&&s.album!==al){al=s.album;n=0;const e=document.createElement('h2');e.textContent=al||'Singles';L.append(e)}const c=HTRViz.credit(s.title,s.artist,s.artistId),b=document.createElement('button'),q=document.createElement('b');b.dataset.i=k;q.textContent=++n;b.append(q,PL?c.title+'  \u00b7  '+c.artist:c.title);b.onclick=()=>{want=true;line(k);load(true);M.close('sheet')};b.classList.toggle('on',k===order[oi]);L.append(b)});
 }
 function radio(i,play,push){ // back to (or onto) a station
   if(!st.length)return;box=null;ART=PL=ALB='';SEQ=false;si=i;order=shuffle(st[i].tracks.length);oi=0;settle(push);load(play);try{localStorage.setItem('htr-live-station',st[i].id)}catch(e){}}
-function trip(name,tracks,o){ // o: {play, push, song}
-  box={id:ART||'playlist',name:name,color:'#e8ad4a',tracks:tracks};SEQ=true;order=tracks.map((_,k)=>k);oi=Math.max(0,o.song?tracks.findIndex(s=>s.id===o.song):0);
-  const t=tracks[oi],same=o.keep&&tr&&!intro&&(tr.listed||tr.id)===t.id;settle(o.push);
+// albums, artists and playlists play in order unless Shuffle is on (stations are always shuffled)
+let mix=false;try{mix=localStorage.getItem('htr-shuffle')==='1'}catch(e){}
+function line(k){const n=box.tracks.length;if(mix){order=[k].concat(shuffle(n).filter(x=>x!==k));oi=0}else{order=box.tracks.map((_,x)=>x);oi=k}}
+function setMix(v){mix=v;try{localStorage.setItem('htr-shuffle',v?'1':'0')}catch(e){}if(box)line(order[oi]);$('shBtn').classList.toggle('on',mix);$('shBtn2').classList.toggle('on',mix);$('shBtn2').textContent='Shuffle: '+(mix?'on':'off');M.draw()}
+$('shBtn').onclick=$('shBtn2').onclick=()=>setMix(!mix);
+function trip(name,tracks,o){ // o: {play, push, song, fresh}. fresh = they asked for more, so don't start on the song they are already hearing
+  box={id:ART||'playlist',name:name,color:'#e8ad4a',tracks:tracks};SEQ=true;const cur=tr&&!intro?tracks.findIndex(s=>s.id===(tr.listed||tr.id)):-1,rest=tracks.map((_,k)=>k).filter(k=>!o.fresh||k!==cur);
+  line(o.song?Math.max(0,tracks.findIndex(s=>s.id===o.song)):!rest.length?0:mix?rest[Math.floor(Math.random()*rest.length)]:rest[0]);
+  const t=tracks[order[oi]],same=o.fresh&&cur>=0&&order[oi]===cur;settle(o.push);
   if(same){tr=t;tr.listed=t.id;setLook();M.draw();poster();$('stBtn').innerHTML='<i style="background:'+box.color+'"></i>';$('stBtn').append(name);if(o.play&&au.paused)go()}else load(o.play)}
 async function artist(id,album,o){const all=await catalog(id);if(!all.length)return false;const a=who(id,all[0].artist),only=album?all.filter(s=>slug(s.album)===slug(album)):[];ART=id;PL='';ALB=only.length?slug(album):'';trip(only.length?only[0].album:a.name,only.length?only:all,o);return true}
 async function playlist(pid,o){let p=null;try{p=await M.playlist(pid)}catch(e){}if(!p||!p.tracks.length)return false;ART=ALB='';PL=pid;trip(p.name,p.tracks,o);return true}
@@ -231,7 +238,7 @@ Promise.all([get(RADIO+'radio-data.json'+CB,1),get(RADIO+'lyrics/index.json'+CB,
   ids=new Set((i&&i.ids)||[]);looks=l||{};M.setup(looks,ar);((h&&h.featuredArtists)||[]).forEach(a=>{roster[a.id]=a});people();if(TV)hint();
   st=((d&&d.stations)||[]).filter(s=>(s.tracks||[]).length);si=savedStation();
   st.forEach((s,n)=>{const b=document.createElement('button');b.className='st';b.style.backgroundColor=s.color||'#333';if(s.art)b._art=new URL(s.art,RADIO).href;const q=document.createElement('span');q.textContent=s.name;b.append(q);b.onclick=()=>{want=true;radio(n,true,true);M.close('sheet')};$('grid').append(b)});
-  const side=Q.get('artist')||Q.get('playlist');if(TV||side)want=true;await route(Q,{play:want});requestAnimationFrame(frame)});
+  setMix(mix);const side=Q.get('artist')||Q.get('playlist');if(TV||side)want=true;await route(Q,{play:want});requestAnimationFrame(frame)});
 // stuck song: nothing has moved for a while, so move along (same as the old radio did)
 let lastT=-1,stuck=0;setInterval(()=>{if(!want||au.paused||M.busy()){stuck=0;return}if(au.currentTime!==lastT){lastT=au.currentTime;stuck=0;return}if(++stuck>=12){stuck=0;if(++errs>4){want=false;au.pause();say('Can\u2019t reach the music right now');return}if(intro){intro=false;src(tr.audio);go()}else step(1)}},1000);
 // the TV app calls these for the Back button, media keys and leaving the app
