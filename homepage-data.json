@@ -1788,7 +1788,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Into The Night",
+      "latestTitle": "Somebody's Gonna MAke It",
       "logo": "images/logos/northstar-logo.png",
       "heroImage": "Roster Photos/northstar/northstar-roster-photo.png",
       "dataFiles": {
@@ -1804,7 +1804,9 @@
         "Roster Photos/northstar/northstar-roster-photo.png",
         "Roster Photos/northstar-roster-photo.png",
         "htr-logo.png"
-      ]
+      ],
+      "subLabelId": "",
+      "subLabelName": ""
     },
     {
       "id": "diamondback",
@@ -1817,7 +1819,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "",
+      "latestTitle": "Lie To Me",
       "logo": "images/logos/diamondback-logo.png",
       "heroImage": "Roster Photos/diamondback/diamondback-roster-photo.png",
       "dataFiles": {
