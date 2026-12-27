@@ -1805,6 +1805,35 @@
         "Roster Photos/northstar-roster-photo.png",
         "htr-logo.png"
       ]
+    },
+    {
+      "id": "diamondback",
+      "name": "Diamondback",
+      "githubRepo": "SteveP999/diamondback",
+      "siteUrl": "https://diamondback.hellotexasrecords.com",
+      "genre": "Blues-Based Hard Rock",
+      "tagline": "Desert Heat.  Southern Grit.  Rock that bites.",
+      "status": "active",
+      "active": true,
+      "includeOnLabelHome": true,
+      "includeOnRadio": true,
+      "latestTitle": "",
+      "logo": "images/logos/diamondback-logo.png",
+      "heroImage": "Roster Photos/diamondback/diamondback-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/diamondback/diamondback-roster-photo.png",
+        "Roster Photos/diamondback-roster-photo.png",
+        "htr-logo.png"
+      ]
     }
   ],
   "nextArtists": [],
