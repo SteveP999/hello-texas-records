@@ -79,6 +79,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 #mini{position:fixed;left:0;right:0;top:0;z-index:3;display:none;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;background:rgba(7,7,11,.8);border-bottom:1px solid rgba(255,255,255,.16);transition:transform 3s}
 .mini #mini{display:block}.mini.low #mini{top:auto;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid rgba(255,255,255,.16)}
 .mini #bar,.mini .hot,.mini #ov{display:none!important}
+/* the cover, big enough to know from across the room. It hangs off the bar, so it drifts along with it */
+#mnArt{position:absolute;left:50%;top:calc(100% + 3.5vh);transform:translateX(-50%);width:min(40vh,80vw);height:min(40vh,80vw);object-fit:cover;border-radius:16px;box-shadow:0 14px 60px rgba(0,0,0,.65);cursor:pointer;background:#191922}.mini.low #mnArt{top:auto;bottom:calc(100% + 20vh)}
 #mnTop{display:flex;align-items:center;gap:26px;max-width:1500px;margin:0 auto}#mini button{font-family:inherit;color:inherit;cursor:pointer}
 .mnB{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 0;background:none;border:0;padding:0;text-align:left;border-radius:10px}.mnB img{width:74px;height:74px;border-radius:9px;object-fit:cover;flex:none;background:#191922}#mnAlb img{width:58px;height:58px}.mnB span{min-width:0;display:block}
 .mnB b,.mnB i{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}#mnSong b{font:400 31px/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em}#mnSong i{font-size:20px;opacity:.85}#mnAlb i{font-size:15px;opacity:.65}#mnAlb b{font-size:21px;font-weight:600}
@@ -100,7 +102,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <div id="msg" role="status"></div>
 <div id="sheet"><header><span id="shT">HTR Radio</span><button id="shX">Close</button></header><h3 id="mineH" style="margin-top:0">My playlists</h3><div id="mine"></div><h3 id="lsH" style="display:none"></h3><div id="mixRow"><button id="shBtn2">Shuffle: off</button></div><div id="list"></div><h3 id="stH">Stations</h3><div id="grid"></div><h3 id="pplH">Artists</h3><div id="people"></div></div>
 <div id="hint"><b>OK</b> play or pause &nbsp;&nbsp; <b>&#9664; &#9654;</b> change songs &nbsp;&nbsp; <b>&#9650;</b> stations &nbsp;&nbsp; <b>&#9660;</b> who is this, video, save, settings</div>
-<div id="mini"><div id="mnTop"><button class="mnB" id="mnSong" title="Who is this?"><img alt=""><span><b></b><i></i></span></button><button class="mnB" id="mnAlb" title="About this album"><img alt=""><span><i>From the album</i><b></b></span></button><div id="mnBtns"><button id="mnStn" title="Pick something else"></button><button id="mnMore">More</button><button id="mnBig">Expand</button></div><img id="mnLogo" src="logo.png" alt="Hello Texas Records"></div>
+<div id="mini"><img id="mnArt" alt="" title="Who is this?"><div id="mnTop"><button class="mnB" id="mnSong" title="Who is this?"><img alt=""><span><b></b><i></i></span></button><button class="mnB" id="mnAlb" title="About this album"><img alt=""><span><i>From the album</i><b></b></span></button><div id="mnBtns"><button id="mnStn" title="Pick something else"></button><button id="mnMore">More</button><button id="mnBig">Expand</button></div><img id="mnLogo" src="logo.png" alt="Hello Texas Records"></div>
 <div id="mnRow"><button id="mnPrev" aria-label="Previous song">&#9664;&#9664;</button><button id="mnPlay" aria-label="Play">&#9654;</button><button id="mnNext" aria-label="Next song">&#9654;&#9654;</button><span id="mnNow">0:00</span><button id="mnBar" aria-label="Seek"><i></i><i id="mnFill"></i></button><span id="mnLen">0:00</span></div></div>
 <div id="ov"><div id="ovTitle"></div><div id="ovArtist"></div><div id="ovRow"><button id="ovPrev" aria-label="Previous song">&#9664;&#9664;</button><button id="ovPlay" aria-label="Play">&#9654;</button><button id="ovNext" aria-label="Next song">&#9654;&#9654;</button><span id="ovNow">0:00</span><button id="ovBar" aria-label="Seek"><i></i><i id="ovFill"></i></button><span id="ovLen">0:00</span></div></div>
 <div id="tray" class="pan" role="dialog" aria-label="More"><div id="trayRow"></div></div>
@@ -112,7 +114,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
 <script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
-<script src="more.js?v=20261233-next"></script>
+<script src="more.js?v=20261234-art"></script>
 <script>
 (function(){
 'use strict';
