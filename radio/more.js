@@ -12,8 +12,14 @@ window.HTRMore = function (A) {
   let start = {}; // the label's own starting point, set in HTR Studio
   let syncT = 0;
   function keep() { try { localStorage.setItem('htr-viz-me', JSON.stringify(me)); } catch (e) { /* fine */ } clearTimeout(syncT); syncT = setTimeout(async () => { if (FB && FB.user) try { await FB.f.updateDoc(FB.f.doc(FB.db, 'users', FB.user.uid), { viz: me }); } catch (e) { /* this device still remembers */ } }, 1500); }
-  const view = () => (/^(viz|square|full|mini)$/.test(me.view || '') ? me.view : /^(square|full|mini)$/.test(start.view || '') ? start.view : 'viz');
-  const lyricsOn = () => (typeof me.lyrics === 'boolean' ? me.lyrics : start.lyrics !== false);
+  // the screens, from least to most. The first three are minimized. "full" is only for songs with their own wide or tall picture.
+  const VIEWS = { bar: 'Minimized: just the bar', mini: 'Minimized: album art', minily: 'Minimized: album art and lyrics', art: 'Maximized: album art', lyr: 'Maximized: album art and lyrics', viz: 'Maximized: everything', full: 'Full screen picture' };
+  const known = (v) => (v === 'square' ? 'art' : VIEWS[v] ? v : ''); // "square" is what album art used to be called
+  const view = () => known(me.view) || known(start.view) || 'viz';
+  const small = () => /^(bar|mini|minily)$/.test(view());
+  const lyricsOn = () => { const v = view(); return v === 'viz' ? (typeof me.lyrics === 'boolean' ? me.lyrics : start.lyrics !== false) : v === 'lyr' || v === 'minily'; };
+  function flipLyrics() { const v = view(); if (v === 'viz') { me.lyrics = !lyricsOn(); keep(); draw(); noWords(); } else setView({ bar: 'minily', mini: 'minily', minily: 'mini', art: 'lyr', lyr: 'art', full: 'lyr' }[v]); }
+  const noWords = () => { if (lyricsOn() && !A.words()) A.say('No timed lyrics for this song yet', 2600); };
   const COLORS = { 'Neon pink': ['#ff2d8a', '#7a1bff', ['#ff2d8a', '#ff8a3d', '#ffd23f', '#7a1bff']], 'Texas sunset': ['#ff8a3d', '#8a1f3d', ['#ffd23f', '#ff8a3d', '#ff4b2b', '#c2185b']], 'Bluebonnet': ['#6ea8ff', '#2a3bd1', ['#9fd0ff', '#6ea8ff', '#7a5cff', '#ffffff']],
     'Whiskey': ['#e8ad4a', '#6b3a12', ['#ffe2a1', '#e8ad4a', '#c06a1e', '#8a3d12']], 'Red white and blue': ['#ff4b4b', '#1f4bd8', ['#ff3b3b', '#ffffff', '#3b6bff']], 'Cactus': ['#4fd18b', '#0f6b4a', ['#c8ff9e', '#4fd18b', '#1fa2a2', '#ffd86b']], 'Black and white': ['#f2f2f2', '#555555', ['#ffffff', '#bdbdbd', '#7d7d7d']] };
   const FONTS = ['Bebas Neue', 'Oswald', 'Anton', 'Alfa Slab One', 'Rye', 'Sancreek', 'Playfair Display', 'Abril Fatface', 'Lobster', 'Pacifico', 'Permanent Marker', 'Special Elite', 'Righteous', 'Bungee', 'Montserrat', 'Barlow Condensed'];
@@ -101,24 +107,23 @@ window.HTRMore = function (A) {
   // ---------- full screen art ----------
   let arts = {}; const albumKey = (t) => HTRViz.albumKey(t.artistId, t.album);
   function bigArt(t, needTall) { const k = needTall ? 't' : 'w', a = [(arts.songs || {})[t.id], t.album && (arts.albums || {})[albumKey(t)], (arts.artists || {})[t.artistId]].find((x) => x && x[k]); return a ? a[k] : ''; }
-  const VIEWS = { viz: 'Visualizer', square: 'Cover art', full: 'Full screen art', mini: 'Minimized' };
-  const shrink = () => setView('mini'), expand = () => setView(/^(square|full)$/.test(me.was || '') ? me.was : 'viz');
-  function setView(v) { if (v === 'mini' && view() !== 'mini') me.was = view(); me.view = v; keep(); A.look(); poke(); draw(); }
-  function nextView() { const o = ['viz', 'square'].concat(bigArt(A.track(), tall()) ? ['full'] : []), i = o.indexOf(view()); setView(o[(i + 1) % o.length]); }
+  const shrink = () => setView(/^(bar|mini|minily)$/.test(me.tiny || '') ? me.tiny : 'mini'), expand = () => setView(/^(art|lyr|full)$/.test(known(me.was)) ? known(me.was) : 'viz');
+  function setView(v) { if (!small()) me.was = view(); me.view = v; if (small()) me.tiny = v; else me.was = v; keep(); A.look(); poke(); draw(); noWords(); } // Minimize and Expand go back to the kind they used last
+  function nextView() { const o = Object.keys(VIEWS).filter((k) => k !== 'full' || bigArt(A.track(), tall())), i = o.indexOf(view()); setView(o[(i + 1) % o.length]); }
   // controls laid over the art; they step out of the way after a few seconds
   let ovT = 0; function poke() { document.body.classList.add('awake'); clearTimeout(ovT); ovT = setTimeout(() => { if (!stack.length && !au.paused) document.body.classList.remove('awake'); }, 4500); }
   ['pointermove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, poke, { passive: true }));
   const fmt = (s) => { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function mini() { // the one bar that is left when the player is minimized
-    const t = A.track(), on = view() === 'mini'; document.body.classList.toggle('mini', on); document.body.classList.toggle('low', me.bar === 'bottom'); if (!t || !on) return;
+    const t = A.track(), on = small(); document.body.classList.toggle('mini', on); document.body.classList.toggle('mnart', on && view() !== 'bar'); document.body.classList.toggle('mnly', view() === 'minily'); document.body.classList.toggle('low', me.bar === 'bottom'); if (!t || !on) return;
     const n = HTRViz.credit(t.title, t.artist, t.artistId), s = $('mnSong'), a = $('mnAlb'), pic = (im, u) => { if (im.getAttribute('src') !== (u || '')) { if (u) im.src = u; else im.removeAttribute('src'); } im.style.display = u ? '' : 'none'; };
     s.querySelector('b').textContent = n.title; s.querySelector('i').textContent = n.artist; pic(s.querySelector('img'), t.cover); pic($('mnArt'), t.cover); a.style.display = t.album ? '' : 'none'; a.querySelector('b').textContent = t.album || ''; pic(a.querySelector('img'), A.alb || t.albumCover); $('mnStn').textContent = A.name();
   }
   // a bar that sits in one spot for hours can mark some TVs, so it drifts a few pixels now and then
-  let drift = 0; setInterval(() => { if (view() === 'mini') { drift = (drift + 1) % 4; $('mini').style.transform = 'translate(' + [0, 5, 0, -5][drift] + 'px,' + [0, 2, 4, 2][drift] * (me.bar === 'bottom' ? -1 : 1) + 'px)'; } }, 90000);
+  let drift = 0; setInterval(() => { if (small()) { drift = (drift + 1) % 4; $('mini').style.transform = 'translate(' + [0, 5, 0, -5][drift] + 'px,' + [0, 2, 4, 2][drift] * (me.bar === 'bottom' ? -1 : 1) + 'px)'; } }, 90000);
   $('mnArt').onclick = $('mnSong').onclick = $('mnAlb').onclick = () => meet(); $('mnPrev').onclick = () => A.prev(); $('mnPlay').onclick = () => A.toggle(); $('mnNext').onclick = () => A.next(); $('mnBig').onclick = () => expand(); $('miBtn').onclick = () => shrink(); $('mnStn').onclick = () => A.menu(); $('mnMore').onclick = () => $('moBtn').click();
   $('mnBar').onclick = (e) => { const r = $('mnBar').getBoundingClientRect(); A.seek((e.clientX - r.left) / r.width); };
-  function overlay() { if (view() === 'viz') return; if (view() === 'mini') { const d = au.duration || 0; $('mnPlay').textContent = au.paused ? '\u25B6' : '\u275A\u275A'; $('mnPlay').setAttribute('aria-label', au.paused ? 'Play' : 'Pause'); $('mnNow').textContent = fmt(au.currentTime); $('mnLen').textContent = fmt(d); $('mnFill').style.width = (d ? au.currentTime / d * 100 : 0) + '%'; return; } $('ovPlay').textContent = au.paused ? '\u25B6' : '\u275A\u275A'; $('ovPlay').setAttribute('aria-label', au.paused ? 'Play' : 'Pause'); const d = au.duration || 0; $('ovNow').textContent = fmt(au.currentTime); $('ovLen').textContent = fmt(d); $('ovFill').style.width = (d ? au.currentTime / d * 100 : 0) + '%'; }
+  function overlay() { if (/^(viz|lyr)$/.test(view())) return; if (small()) { const d = au.duration || 0; $('mnPlay').textContent = au.paused ? '\u25B6' : '\u275A\u275A'; $('mnPlay').setAttribute('aria-label', au.paused ? 'Play' : 'Pause'); $('mnNow').textContent = fmt(au.currentTime); $('mnLen').textContent = fmt(d); $('mnFill').style.width = (d ? au.currentTime / d * 100 : 0) + '%'; return; } $('ovPlay').textContent = au.paused ? '\u25B6' : '\u275A\u275A'; $('ovPlay').setAttribute('aria-label', au.paused ? 'Play' : 'Pause'); const d = au.duration || 0; $('ovNow').textContent = fmt(au.currentTime); $('ovLen').textContent = fmt(d); $('ovFill').style.width = (d ? au.currentTime / d * 100 : 0) + '%'; }
   ['timeupdate', 'play', 'pause', 'loadedmetadata'].forEach((e) => au.addEventListener(e, overlay)); au.addEventListener('pause', poke);
   $('ovPrev').onclick = () => A.prev(); $('ovPlay').onclick = () => A.toggle(); $('ovNext').onclick = () => A.next(); $('ovBar').onclick = (e) => { const r = $('ovBar').getBoundingClientRect(); A.seek((e.clientX - r.left) / r.width); };
 
@@ -128,15 +133,15 @@ window.HTRMore = function (A) {
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
     const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); row.append(btn('Who is ' + who + '?', meet));
     if (A.trip) row.append(btn('Shuffle: ' + (A.mix ? 'on' : 'off'), () => A.setMix(!A.mix)));
-    row.append(A.label ? '' : btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), () => { me.lyrics = !lyricsOn(); keep(); draw(); }), view() === 'mini' ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), view() === 'mini' ? '' : btn('View: ' + VIEWS[view() === 'full' && !bigArt(t, tall()) ? 'square' : view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
+    row.append(A.label ? '' : btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), flipLyrics), small() ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), btn('View: ' + VIEWS[view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();
     $('vdBtn').style.display = v.length ? '' : 'none'; if (TV) $('vdBtn').textContent = '\u25BC Video'; $('vdBtn').onclick = () => playVideo(v[0]); $('lyBtn').classList.toggle('on', lyricsOn());
     const n = HTRViz.credit(t.title, t.artist, t.artistId); $('ovTitle').textContent = n.title; $('ovArtist').textContent = n.artist + (t.album ? '  \u00b7  ' + t.album : ''); overlay();
-    document.body.classList.toggle('artview', view() !== 'viz' && view() !== 'mini'); mini();
+    document.body.classList.toggle('artview', /^(art|full)$/.test(view())); document.body.classList.toggle('artcover', view() === 'art'); mini();
   }
   document.addEventListener('fullscreenchange', () => draw());
-  $('moBtn').onclick = () => (top() === 'tray' ? close('tray') : (draw(), open('tray'))); $('svBtn').onclick = () => save(); $('lyBtn').onclick = () => { me.lyrics = !lyricsOn(); keep(); draw(); };
+  $('moBtn').onclick = () => (top() === 'tray' ? close('tray') : (draw(), open('tray'))); $('svBtn').onclick = () => save(); $('lyBtn').onclick = flipLyrics;
   document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => close(b.dataset.close); });
   $('vidX').onclick = () => endVideo(false);
 
@@ -148,11 +153,11 @@ window.HTRMore = function (A) {
   // ---------- settings ----------
   function settings() {
     $('setTip').textContent = TV ? '\u00a0Press Back to finish' : ''; const box = $('setBody'), at = box.contains(document.activeElement) ? document.activeElement.dataset.k : ''; box.textContent = '';
-    const group = (name, key, opts, cur) => { box.append(el('h4', { textContent: name })); const w = el('div', { className: 'chips' }); opts.forEach((o) => { const b = btn(o[1], () => { if (key === 'lyrics') me.lyrics = o[0]; else if (o[0] === '') delete me[key]; else me[key] = o[0]; keep(); A.look(); draw(); settings(); }, String(cur) === String(o[0]) ? 'on' : ''); b.dataset.k = key + ':' + o[0]; w.append(b); }); box.append(w); };
+    const group = (name, key, opts, cur) => { box.append(el('h4', { textContent: name })); const w = el('div', { className: 'chips' }); opts.forEach((o) => { const b = btn(o[1], () => { if (key === 'lyrics') me.lyrics = o[0]; else if (o[0] === '') delete me[key]; else if (key === 'view') { setView(o[0]); return settings(); } else me[key] = o[0]; keep(); A.look(); draw(); settings(); }, String(cur) === String(o[0]) ? 'on' : ''); b.dataset.k = key + ':' + o[0]; w.append(b); }); box.append(w); };
     const own = ['', A.label ? 'Our pick' : 'HTR\u2019s pick'], g = (k) => me[k] || '';
-    group('Screen', 'view', Object.entries(VIEWS), view());
-    if (view() === 'mini') group('Where the bar sits', 'bar', [['top', 'Top'], ['bottom', 'Bottom']], me.bar || 'top');
-    group('Lyrics', 'lyrics', [[true, 'On'], [false, 'Off']], lyricsOn());
+    group('Screen', 'view', Object.entries(VIEWS).filter((x) => x[0] !== 'full' || view() === 'full' || bigArt(A.track(), tall())), view());
+    if (small()) group('Where the bar sits', 'bar', [['top', 'Top'], ['bottom', 'Bottom']], me.bar || 'top');
+    if (view() === 'viz') group('Lyrics', 'lyrics', [[true, 'On'], [false, 'Off']], lyricsOn());
     group('Energy', 'energy', [own, [35, 'Calm'], [70, 'Easy'], [100, 'Normal'], [145, 'Lively'], [200, 'Wild']], g('energy'));
     if (!TV) { const r = el('input', { type: 'range', min: 5, max: 200, step: 5, value: me.energy || A.cfg().vzEnergy || 100 }); r.setAttribute('aria-label', 'Energy'); r.oninput = () => { me.energy = +r.value; A.look(); }; r.onchange = () => { keep(); settings(); }; box.append(r); }
     group('Font', 'font', [own].concat(FONTS.map((f) => [f, f])), g('font')); if (!TV) box.querySelectorAll('[data-k^="font:"]').forEach((b) => { const f = b.dataset.k.slice(5); if (f) { A.font(f); b.style.fontFamily = '"' + f + '", "Barlow Condensed", sans-serif'; } });
@@ -229,9 +234,9 @@ window.HTRMore = function (A) {
     if (top() === 'tray' && /Left|Right/.test(k)) { e.preventDefault(); const r = [...$('trayRow').children], i = r.indexOf(document.activeElement) + (k === 'ArrowRight' ? 1 : -1); if (r[i]) r[i].focus(); return true; } // the row can wrap; keep going to the next line
     if (/^Arrow/.test(k)) { e.preventDefault(); if (top() === 'tray' && /Up|Down/.test(k)) { if (!roam(k)) close('tray'); } else if (!roam(k) && top() === 'set' && k === 'ArrowRight') $('set').querySelector('[data-close]').focus(); } return true;
   }
-  const back = () => endVideo(false) || (stack.length ? close(top()) : view() !== 'viz' && TV ? (view() === 'mini' ? expand() : setView('viz'), true) : false);
+  const back = () => endVideo(false) || (stack.length ? close(top()) : TV && small() ? (expand(), true) : TV && view() === 'full' ? (setView('viz'), true) : false);
   if (flag()) member().catch(() => {});
-  return { applyMe: applyMe, view: view, lyricsOn: lyricsOn, open: open, close: close, top: top, key: key, back: back, draw: draw, mine: mine, member: member, playlist: playlist, poke: poke, bigArt: bigArt, tall: tall, videos: videos, playVideo: playVideo, meet: meet, mini: mini, shrink: shrink, expand: expand,
+  return { applyMe: applyMe, view: view, small: small, setView: setView, lyricsOn: lyricsOn, open: open, close: close, top: top, key: key, back: back, draw: draw, mine: mine, member: member, playlist: playlist, poke: poke, bigArt: bigArt, tall: tall, videos: videos, playVideo: playVideo, meet: meet, mini: mini, shrink: shrink, expand: expand,
     busy: () => !!vid, tray: () => { draw(); open('tray'); }, media: (k) => { if (!vid) return false; if (k === 'pause') { if (ytp && ytp.p) ytp.p.pauseVideo(); else endVideo(false); } else if (ytp) { if (/next|prev/.test(k)) ytp.seek(k === 'next' ? 10 : -10); else ytp.toggle(); } return true; },
     setup: (looks, a) => { start = (looks && looks.start) || {}; arts = a || {}; } };
 };

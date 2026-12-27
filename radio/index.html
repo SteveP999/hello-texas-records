@@ -80,7 +80,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 .mini #mini{display:block}.mini.low #mini{top:auto;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid rgba(255,255,255,.16)}
 .mini #bar,.mini .hot,.mini #ov{display:none!important}
 /* the cover, big enough to know from across the room. It hangs off the bar, so it drifts along with it */
-#mnArt{position:absolute;left:50%;top:calc(100% + 3.5vh);transform:translateX(-50%);width:min(40vh,80vw);height:min(40vh,80vw);object-fit:cover;border-radius:16px;box-shadow:0 14px 60px rgba(0,0,0,.65);cursor:pointer;background:#191922}.mini.low #mnArt{top:auto;bottom:calc(100% + 20vh)}
+#mnArt{position:absolute;left:50%;top:calc(100% + 3.5vh);transform:translateX(-50%);width:min(40vh,80vw);height:min(40vh,80vw);object-fit:cover;border-radius:16px;box-shadow:0 14px 60px rgba(0,0,0,.65);cursor:pointer;background:#191922}body:not(.mnart) #mnArt{display:none!important}.mini.low #mnArt{top:auto;bottom:calc(100% + 20vh)}.mini.low.mnly #mnArt{bottom:calc(100% + 34vh)}
+.artcover #ovTitle,.artcover #ovArtist{display:none}
 #mnTop{display:flex;align-items:center;gap:26px;max-width:1500px;margin:0 auto}#mini button{font-family:inherit;color:inherit;cursor:pointer}
 .mnB{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 0;background:none;border:0;padding:0;text-align:left;border-radius:10px}.mnB img{width:74px;height:74px;border-radius:9px;object-fit:cover;flex:none;background:#191922}#mnAlb img{width:58px;height:58px}.mnB span{min-width:0;display:block}
 .mnB b,.mnB i{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}#mnSong b{font:400 31px/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em}#mnSong i{font-size:20px;opacity:.85}#mnAlb i{font-size:15px;opacity:.65}#mnAlb b{font-size:21px;font-weight:600}
@@ -113,8 +114,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <div id="vid" role="dialog" aria-label="Video"><div id="vidSpot"></div><button id="vidX">Back to the music</button><div id="vidHint"><b>OK</b> pause &nbsp;&nbsp; <b>&#9664; &#9654;</b> skip 10 seconds &nbsp;&nbsp; <b>Back</b> to the music</div><div id="vidNote" role="status"></div></div>
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
-<script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261229a"></script>
-<script src="more.js?v=20261234-art"></script>
+<script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261227-screens"></script>
+<script src="more.js?v=20261227-screens"></script>
 <script>
 (function(){
 'use strict';
@@ -172,7 +173,7 @@ function load(play){
   document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',+b.dataset.i===order[oi]));
   if(play)go(); $('stBtn').innerHTML='<i style="background:'+(s.color||'#fff')+'"></i>'; $('stBtn').append(s.name); media();
 }
-let vdT=0;function tellVideo(t){if(!TV||M.view()==='mini'||!M.videos(t).length)return;$('hint').innerHTML='This one has a video. Press <b>&#9660;</b> to watch it';$('hint').style.display='block';clearTimeout(vdT);vdT=setTimeout(()=>{$('hint').style.display='none'},9000)}
+let vdT=0;function tellVideo(t){if(!TV||M.small()||!M.videos(t).length)return;$('hint').innerHTML='This one has a video. Press <b>&#9660;</b> to watch it';$('hint').style.display='block';clearTimeout(vdT);vdT=setTimeout(()=>{$('hint').style.display='none'},9000)}
 function src(u){au.src=/dropbox/.test(u)?dbx(u):new URL(u,RADIO).href}
 function media(){if(!('mediaSession' in navigator))return;const t=Object.assign({},tr,HTRViz.credit(tr.title,tr.artist,tr.artistId)),t0=tr,ms=navigator.mediaSession,set=z=>{if(tr!==t0)return;const m={title:t.title,artist:t.artist,album:t.album||RNAME()};if(z)m.artwork=[{src:t.cover,sizes:z,type:/\.jpe?g/i.test(t.cover)?'image/jpeg':'image/png'}];try{ms.metadata=new MediaMetadata(m)}catch(e){}};
   set();const i=art;if(i)i.addEventListener('load',()=>set(i.naturalWidth+'x'+i.naturalHeight));
@@ -189,7 +190,7 @@ function step(d){if(d<0&&au.currentTime>3&&!intro){au.currentTime=0;return}oi+=d
 au.addEventListener('loadedmetadata',()=>{if(seekTo&&!intro&&seekTo<au.duration-5)au.currentTime=seekTo;if(!intro)seekTo=0});
 au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)};
 au.onerror=()=>{if(!want||!tr)return;if(++errs>4){want=false;say('Can\u2019t reach the music right now');return}setTimeout(()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)},900)};
-const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get alb(){return alb&&alb.src},name:()=>now().name,get label(){return label},menu:()=>$('stBtn').click(),get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
+const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get alb(){return alb&&alb.src},name:()=>now().name,words:()=>lines.length>0,get label(){return label},menu:()=>$('stBtn').click(),get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
 $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-next').onclick=()=>{want=want||!au.paused;step(1)};$('h-prev').onclick=()=>step(-1);
 $('h-bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration&&!intro)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
 const go2=q=>{want=true;while(M.top())M.close(M.top());return route(new URLSearchParams(q),{play:true,push:true,fresh:true})};
@@ -209,11 +210,11 @@ let full=false,seatV='';const big=$('big');
 const crisp=()=>TV&&cfg.vzArt!=='vinyl'&&big.complete&&big.naturalWidth>0&&!full&&big._t===tr;
 function seat(r,k){const v=r?[r.x+2,r.y+2,r.w-4,r.h-4,cfg.vzRadius].map(q=>(q*k).toFixed(1)+'px').join():'';if(v===seatV)return;seatV=v;if(!v){big.style.display='none';return}const p=v.split(',');Object.assign(big.style,{display:'block',left:p[0],top:p[1],width:p[2],height:p[3],borderRadius:p[4],transform:'none',boxShadow:'none'})}
 function poster(){ // full screen art: the wide or tall picture when there is one for this screen, otherwise the square cover in the middle
-  if(!tr)return;const v=M.view(),wide=v==='full'?M.bigArt(tr,M.tall()):'',u=wide||tr.cover;big._t=tr;full=false;const show=()=>{if(big._t!==tr||/viz|mini/.test(M.view()))return;full=!!wide&&big.src===wide;cv.style.visibility=full?'hidden':'';const t=M.tall();seatV='x';Object.assign(big.style,full?{display:'block',left:0,top:0,width:'100%',height:'100%',borderRadius:0,transform:'none',boxShadow:'none'}:{display:'block',left:'50%',top:'50%',width:t?'94vw':'94vh',height:t?'94vw':'94vh',borderRadius:'14px',transform:'translate(-50%,-50%)',boxShadow:'0 10px 60px rgba(0,0,0,.6)'})};
-  if(v==='mini'){cv.style.visibility='';seatV='x';big.style.display='none';return}
-  if(v==='viz'){cv.style.visibility='';seatV='x';if(!TV){big.style.display='none';return}}
+  if(!tr)return;const v=M.view(),wide=v==='full'?M.bigArt(tr,M.tall()):'',u=wide||tr.cover;big._t=tr;full=false;const show=()=>{if(big._t!==tr||M.view()!=='full')return;full=!!wide&&big.src===wide;cv.style.visibility=full?'hidden':'';const t=M.tall();seatV='x';Object.assign(big.style,full?{display:'block',left:0,top:0,width:'100%',height:'100%',borderRadius:0,transform:'none',boxShadow:'none'}:{display:'block',left:'50%',top:'50%',width:t?'94vw':'94vh',height:t?'94vw':'94vh',borderRadius:'14px',transform:'translate(-50%,-50%)',boxShadow:'0 10px 60px rgba(0,0,0,.6)'})};
+  if(M.small()){cv.style.visibility='';seatV='x';big.style.display='none';return}
+  if(v!=='full'){cv.style.visibility='';seatV='x';if(!TV){big.style.display='none';return}}
   big.onload=show;big.onerror=()=>{if(big._t===tr&&u!==tr.cover){big.src=tr.cover}else big.style.display='none'};
-  if(big.src!==u){if(v!=='viz')big.style.display='none';big.src=u}else if(big.complete&&big.naturalWidth)show()}
+  if(big.src!==u){if(v==='full')big.style.display='none';big.src=u}else if(big.complete&&big.naturalWidth)show()}
 addEventListener('resize',()=>{if(tr&&M.view()!=='viz')poster()});
 let clock=0,last=0,qs=1,slow=0,nf=0;
 function frame(now){requestAnimationFrame(frame);if(!tr||now-last<(TV?30:15)||M.busy()){if(M.busy())last=0;return}
@@ -221,10 +222,12 @@ function frame(now){requestAnimationFrame(frame);if(!tr||now-last<(TV?30:15)||M.
   clock+=Math.min(.1,(now-last)/1000);last=now;
   const cw=innerWidth,ch=innerHeight,dpr=Math.min(devicePixelRatio||1,TV?1080/ch:TOUCH?2:1.5)*qs,w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   const view=M.view(),k=1080/Math.min(cw,ch),W=cw*k,H=ch*k;
-  if(view!=='viz'){if(!full){const q=view==='mini'?Object.assign({},cfg,{vzFloor:0,vzDots:cfg.vzDots*.6,vzEnergy:Math.min(50,cfg.vzEnergy==null?50:cfg.vzEnergy)}):cfg;V.tick(q,levels());V.draw(cx,{W:W,H:H,scale:dpr/k,t:0,bgT:clock+60,cfg:q,artOnly:true})}return}
-  const top=document.getElementById('bar').offsetHeight*k*.9;V.tick(cfg,levels());
+  const small=M.small();
+  if(small||view==='full'){if(!full){let box=null;if(view==='minily'&&lines.length&&!intro){const r=$('mnArt').getBoundingClientRect(),low=document.body.classList.contains('low'),g=ch*.03,y=r.bottom+g,bw=Math.min(cw*.92,ch*1.15);box={x:(cw-bw)/2*k,y:y*k,w:bw*k,h:((low?$('mini').getBoundingClientRect().top:ch)-g-y)*k}} // the words sit between the cover and the edge
+    const q=small?Object.assign({},cfg,{vzFloor:0,vzDots:cfg.vzDots*.6,vzEnergy:Math.min(50,cfg.vzEnergy==null?50:cfg.vzEnergy)}):cfg;V.tick(q,levels());V.draw(cx,{W:W,H:H,scale:dpr/k,t:au.currentTime||0,bgT:clock+60,cfg:q,artOnly:true,lyrBox:box,lines:lines,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400})}return}
+  const top=view==='art'?0:document.getElementById('bar').offsetHeight*k*.9,show=view==='art'?['title']:view==='lyr'?['title','prog']:null;V.tick(cfg,levels());
   const ok=i=>i&&i.complete&&i.naturalWidth,t=intro?0:au.currentTime||0,nm=HTRViz.credit(tr.title,tr.artist,tr.artistId);
-  const L=V.draw(cx,{W:W,H:H,scale:dpr/k,t:t,bgT:clock+60,cfg:cfg,lines:lines,lyrics:M.lyricsOn()&&lines.length>0,total:intro?0:au.duration||0,title:intro?'Countdown Casey\u2026':nm.title,artist:nm.artist,album:tr.album,albumArt:ok(alb)?alb:null,logo:logo,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400,buttons:true,links:!TV,playing:!au.paused,top:top,drawArt:(c,aw,ah)=>{if(crisp())return true;if(!ok(art))return false;V.cover(c,art,0,0,aw,ah);return true}});
+  const L=V.draw(cx,{W:W,H:H,scale:dpr/k,t:t,bgT:clock+60,cfg:cfg,lines:lines,lyrics:M.lyricsOn()&&lines.length>0,total:intro?0:au.duration||0,title:intro?'Countdown Casey\u2026':nm.title,artist:nm.artist,album:tr.album,albumArt:ok(alb)?alb:null,logo:logo,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400,buttons:true,show:show,links:!TV,playing:!au.paused,top:top,drawArt:(c,aw,ah)=>{if(crisp())return true;if(!ok(art))return false;V.cover(c,art,0,0,aw,ah);return true}});
   if(TV)seat(crisp()?L.art:null,1/k);
   ['prev','play','next','bar','album','logo','title','albumName','artistName'].forEach(n=>place('h-'+n,L[n],1/k))}
 try{const b=sessionStorage.getItem('htr-viz-back');sessionStorage.removeItem('htr-viz-back');if(b&&!location.search&&/^\?[\w=&%.-]+$/.test(b)){location.replace(b);return}}catch(e){} // back from signing in: pick up where they were
