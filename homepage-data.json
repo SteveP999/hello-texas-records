@@ -1,50 +1,6 @@
 {
   "latestReleases": [
     {
-      "id": "quincy-cade-still-falling-for-you",
-      "artistId": "quincy-cade",
-      "artist": "Quincy Cade",
-      "title": "Still Falling For You",
-      "album": "After All This Time",
-      "genre": "Motown / R&B",
-      "releaseType": "single",
-      "releaseDate": "2026-06-28",
-      "coverImage": "https://raw.githubusercontent.com/SteveP999/quincy-cade/main/images/covers/quincy-cade-still-falling-for-you-cover.png",
-      "albumCover": "https://raw.githubusercontent.com/SteveP999/quincy-cade/main/images/covers/quincy-cade-after-all-this-time-ALBUM-cover.png",
-      "audioFile": "https://www.dropbox.com/scl/fi/yw9611c8814o5zqo1xrpo/quincy-cade-still-falling-for-you-mp3.mp3?rlkey=1zvurbrqok6sjycvjycg0930f&raw=1",
-      "youtubeUrl": "",
-      "videos": [],
-      "featured": true,
-      "explicit": false,
-      "includeOnRadio": true,
-      "includeOnHomepage": true,
-      "isLatest": true,
-      "tags": [],
-      "unique": "REG",
-      "radio": "RAD",
-      "writer": "P",
-      "trackTime": "3:54",
-      "workNo": "79432110",
-      "regDate": "05/17/2026",
-      "iswc": "T3408868457",
-      "songview": "Reconciled",
-      "liveDate": "",
-      "releaseId": "",
-      "upc": "",
-      "isrc": "",
-      "regTitle": "STILL FALLING FOR YOU",
-      "regArtists": [
-        "PETERS STEVEN SCOTT MR"
-      ],
-      "trackNumber": 4,
-      "albumOrder": 4,
-      "audio": "https://www.dropbox.com/scl/fi/yw9611c8814o5zqo1xrpo/quincy-cade-still-falling-for-you-mp3.mp3?rlkey=1zvurbrqok6sjycvjycg0930f&raw=1",
-      "audioSrc": "https://www.dropbox.com/scl/fi/yw9611c8814o5zqo1xrpo/quincy-cade-still-falling-for-you-mp3.mp3?rlkey=1zvurbrqok6sjycvjycg0930f&raw=1",
-      "needsWav": false,
-      "streaming": {},
-      "hasSrt": false
-    },
-    {
       "id": "rio-valencia-buenos-noches",
       "artistId": "rio-valencia",
       "artist": "Rio Valencia",
@@ -281,54 +237,6 @@
       ],
       "audio": "https://www.dropbox.com/scl/fi/3et3s93lnb67h3ev6npul/silent-oblivion-world-cup-victory.mp3?rlkey=gbqa1d2dez0cp3mvce4z9342o&raw=1",
       "audioSrc": "https://www.dropbox.com/scl/fi/3et3s93lnb67h3ev6npul/silent-oblivion-world-cup-victory.mp3?rlkey=gbqa1d2dez0cp3mvce4z9342o&raw=1",
-      "needsWav": false,
-      "hasSrt": false
-    },
-    {
-      "id": "quincy-cade-good-night-good-luck-goodbye",
-      "artistId": "quincy-cade",
-      "artist": "Quincy Cade",
-      "title": "Good Night, Good Luck, Goodbye",
-      "album": "After All This Time",
-      "genre": "Motown / R&B",
-      "releaseType": "single",
-      "releaseDate": "",
-      "coverImage": "https://raw.githubusercontent.com/SteveP999/quincy-cade/main/images/covers/quincy-cade-good-night-good-luck-goodbye-cover.png",
-      "albumCover": "https://raw.githubusercontent.com/SteveP999/quincy-cade/main/images/covers/quincy-cade-after-all-this-time-ALBUM-cover.png",
-      "audioFile": "https://www.dropbox.com/scl/fi/zj1808ys73uifebcmv0ov/quincy-cade-good-night-good-luck-goodbye-MP3.mp3?rlkey=jddkyqry27zzyaxky7gqnfgr6&raw=1",
-      "youtubeUrl": "",
-      "featured": true,
-      "explicit": false,
-      "includeOnRadio": true,
-      "includeOnHomepage": true,
-      "isLatest": true,
-      "tags": [],
-      "videos": [],
-      "trackNumber": 2,
-      "albumOrder": 2,
-      "streaming": {
-        "spotify": "",
-        "apple": "",
-        "youtubeMusic": ""
-      },
-      "unique": "VER",
-      "radio": "RAD",
-      "writer": "P",
-      "trackTime": "3:59",
-      "workNo": "82060166",
-      "regDate": "08/21/2026",
-      "iswc": "T3427329899",
-      "songview": "Reconciled",
-      "liveDate": "",
-      "releaseId": "",
-      "upc": "",
-      "isrc": "",
-      "regTitle": "GOOD NIGHT GOOD LUCK GOODBYE",
-      "regArtists": [
-        "PETERS STEVEN SCOTT MR"
-      ],
-      "audio": "https://www.dropbox.com/scl/fi/zj1808ys73uifebcmv0ov/quincy-cade-good-night-good-luck-goodbye-MP3.mp3?rlkey=jddkyqry27zzyaxky7gqnfgr6&raw=1",
-      "audioSrc": "https://www.dropbox.com/scl/fi/zj1808ys73uifebcmv0ov/quincy-cade-good-night-good-luck-goodbye-MP3.mp3?rlkey=jddkyqry27zzyaxky7gqnfgr6&raw=1",
       "needsWav": false,
       "hasSrt": false
     },
@@ -584,6 +492,113 @@
       "sunoDate": "09/28/26",
       "sunoLink": "https://suno.com/s/enfIsq9LPDIbaLeY",
       "lyrics": "[Intro | gritty electric guitar fires a short hook | live drums and bass lock into an upbeat contemporary-country drive | confident, slightly reckless energy]\n\n[Verse 1 | female lead close, smoky and conversational | acoustic rhythm guitar and tight drums maintain forward motion | electric guitar gives short answers between phrases]\nI was halfway to my pillow\nYou were halfway into town\nI oughta know so much better\nThan to let you come around\n\nI told you I thought you were crazy\nYou said, \"It ain't ever stopped me yet\"\nI was laughing as I answered\nThat's as close to no as I get\n\n[Pre-Chorus | bass pushes harder into the changes | electric guitar rises behind the vocal | tension builds without slowing]\nA quiet night is what I had planned\nBut self-control slipped right through my hands\n\n[Chorus | full country-rock pocket | drums hit harder | gritty electric guitars widen | female lead becomes bigger and more playful | tight backing harmony emphasizes hook phrases]\nI know better, that's the problem\nWe've both seen this show before\nEvery time I swear it's over\nYou go and pull me out the door\n\nI could stay right here at home\nBut for me that's really tough\nI oughta leave well enough alone\nBut where's the fun in well enough?\n\n[Turnaround | short electric-guitar hook | full groove continues without losing momentum]\n\n[Verse 2 | female lead amused and knowing | arrangement pulls slightly leaner but retains full rhythmic engine | electric fills answer vocal gaps]\nYou were waiting when I got there\nWith that look I know too well\nLike you knew I'd change my mind\nBut you weren't about to tell\n\nI climbed in without a question\nYou just grinned and pulled away\nIf this is me learning my lesson\nIt'll be another day\n\n[Pre-Chorus | rhythm section pushes forward | vocal confidence rises | guitar fills become more restless]\nI swear I'll make it home by midnight\nBut I wouldn't bet against the daylight\n\n[Chorus | full band | stronger backing harmony | electric hook answers lead vocal]\nI know better, that's the problem\nWe've both seen this show before\nEvery time I swear it's over\nYou go and pull me out the door\n\nI could stay right here at home\nBut for me that's really tough\nI oughta leave well enough alone\nBut where's the fun in well enough?\n\n[Bridge | relentless full-tempo country drive | runaway-night energy | each numbered line becomes more breathless and urgent | drums, bass and guitars increase rhythmic pressure through the count]\nOne o'clock —this place is rockin'\nTwo and we're not even stoppin'\nThree A.M. we find some fun\nFour rolls around — this night ain't done\nFive o'clock — we're feeling lit\n\n[band drives directly into first words, then SCREECHES TO A COMPLETE STOP after \"six A.M.\"]\nIt's six A.M. —\n\n[DEAD SILENCE]\n\n[spoken | dry | stunned | exhausted realization]\nWell... shit.\n\n[Verse 3 | ABRUPT HALF-TIME FEEL | drastically quieter | everything sounds painfully gentle, as if loud sounds hurt | drums nearly disappear | sparse bass | softly picked acoustic guitar | occasional subdued electric-guitar response | female vocal low, close, weary and careful]\nDaylight meets me at the doorstep\nMy head has started keeping score\nEvery choice I made last night\nFeels louder than the time before\n\nI'm getting too old to continue\nI swear I won't do that again\nUntil you ask if I want to\n\n[COMPLETE SILENCE | hold before spoken line]\n\n[spoken | dry | tiny spark of excited sudden interest]\nWell... When?\n\n[COMPLETE SILENCE | hold one full beat]\n\n[Final Chorus | INSTANT EXPLOSIVE RETURN TO FULL TEMPO | no gradual build | full drums, bass and gritty guitars slam in together | female lead instantly energized | strongest backing harmonies | electric guitar hook races around the vocal]\nI know better, that's the problem\nWe've both seen this show before\nEvery time I swear it's over\nYou go and pull me out the door\n\nI could stay right here at home\nBut for me that's really tough\nI oughta leave well enough alone\nBut where's the fun in well enough?\n\n[Outro | full-speed country-rock drive continues | electric guitar throws back the main hook | final \"well enough\" harmony response | tight hard band stop]",
+      "tags": [],
+      "videos": [],
+      "streaming": {
+        "spotify": "",
+        "apple": "",
+        "youtubeMusic": ""
+      },
+      "liveDate": "",
+      "releaseId": "",
+      "upc": "",
+      "isrc": "",
+      "hasSrt": false
+    },
+    {
+      "id": "quiet-damage-9-to-5",
+      "artistId": "quiet-damage",
+      "artist": "Quiet Damage",
+      "title": "9 to 5",
+      "album": "It Doesn't Break All At Once",
+      "trackNumber": 5,
+      "albumOrder": 5,
+      "genre": "Grunge",
+      "releaseType": "single",
+      "releaseDate": "",
+      "coverImage": "https://raw.githubusercontent.com/SteveP999/quiet-damage/main/images/covers/quiet-damage-9-to-5-cover.png",
+      "albumCover": "",
+      "audioFile": "https://www.dropbox.com/scl/fi/as48qeytj1a2yp0kmnup6/quiet-damage-9-to-5-MP3-mastered.mp3?rlkey=59pyz4vumxbhema5jb147zrpf&raw=1",
+      "audio": "https://www.dropbox.com/scl/fi/as48qeytj1a2yp0kmnup6/quiet-damage-9-to-5-MP3-mastered.mp3?rlkey=59pyz4vumxbhema5jb147zrpf&raw=1",
+      "audioSrc": "https://www.dropbox.com/scl/fi/as48qeytj1a2yp0kmnup6/quiet-damage-9-to-5-MP3-mastered.mp3?rlkey=59pyz4vumxbhema5jb147zrpf&raw=1",
+      "wavUrl": "https://www.dropbox.com/scl/fi/mnhesyd1jcg6jbsfryfc7/quiet-damage-9-to-5-WAV-mastered.wav?rlkey=dr7jpkdubk74qo0fjp5ws48ut&raw=1",
+      "youtubeUrl": "",
+      "featured": true,
+      "explicit": false,
+      "includeOnRadio": false,
+      "includeOnHomepage": true,
+      "isLatest": true,
+      "needsWav": false,
+      "unique": "REG",
+      "radio": "RAD",
+      "writer": "P",
+      "trackTime": "4:03",
+      "workNo": "82404001",
+      "regDate": "09/11/2026",
+      "iswc": "T3433935076",
+      "regTitle": "9 TO 5",
+      "regArtists": [
+        "Quiet Damage",
+        "HTR Collective"
+      ],
+      "songview": "Reconciled",
+      "sunoPrompt": "Rock rooted in Noise Rock and Grunge: bass-driven Alternative rock at a relentless midtempo, gritty saturated studio mix, pounding kick and dry cracking snare, scraping sparse distorted guitar, dissonant fragments, early rough baritone verses widening into strained blunt choruses, obsessive stripped bridge and worn-down final bass outro, ‑pop rock, ‑indie pop, ‑power pop, ‑pop punk, ‑emo pop, ‑polished alternative, ‑catchy pop, ‑sweet vocals, ‑glossy vocals, ‑vocal runs, ‑autotune, ‑synthpop, ‑funk, ‑dance rock, ‑anthemic rock, ‑metalcore",
+      "sunoDate": "9/9/26",
+      "sunoLink": "https://suno.com/s/PMgl4XrQJRArfexJ",
+      "lyrics": "[start]\n[Intro | relentless bass pulse | dry drums | no guitar]\n\n[Verse 1 | low weary vocal | bass and drums | sparse guitar noise]\nI saw them talking by the door\nI slowed down so I wouldn't pass\nPretended I forgot something\nAnd turned around and headed back\n\nI know exactly what that looks like\nI know nobody really cares\nBut knowing doesn't stop me thinking\nEverybody saw me there\n\n[Pre-Chorus | rigid bass pulse | clipped dissonant guitar]\nSay something\nNot that\nToo late\nForget it\n\n[Chorus | blunt distorted guitar | hard drums | rough restrained vocal]\nNine to five\nI practice being someone else\nNine to five\nI keep my hands beside myself\nDon't talk too much\nDon't disappear\nDon't let them know you'd rather not be here\nNine to five\nJust get me out of here\n\n[Verse 2 | bass-forward | abrasive guitar jabs | detached vocal]\nI rehearsed a joke inside my head\nThen someone else said something first\nI laughed a little louder than I should\nAnd somehow that just made it worse\n\nI caught somebody looking once\nSo now I notice every glance\nI don't know what to do with my face\nI don't know what to do with my hands\n\n[Pre-Chorus | drums tightening | guitar scraping between lines]\nLook normal\nSit straight\nSay something\nToo late\n\n[Chorus | thicker distortion | same relentless bass pulse]\nNine to five\nI practice being someone else\nNine to five\nI keep my hands beside myself\nDon't talk too much\nDon't disappear\nDon't let them know you'd rather not be here\nNine to five\nJust get me out of here\n\n[Bridge | bass and drums only | low exhausted vocal | no build]\nMonday turns to Friday\nFriday turns to June\nAnother birthday comes around\nAnd everybody leaves the room\n\n[Bridge continuation | repetitive bass | guitar noise slowly returning]\nI thought I'd get used to this\nI thought I'd figure something out\nI got really good at staying quiet\nI got really good at getting out\n\n[Break | stop-start drums | dissonant guitar fragments]\nNine to five\nNine to five\nNine to—\nFive.\n\n[Final Chorus | dirty full band | weary rough vocal | restrained intensity]\nNine to five\nI practice being someone else\nNine to five\nI'm not sure there's anybody else\nDon't talk too much\nDon't disappear\nI've been doing this for fucking years\nNine to five\nJust get me out of here\n\n[Outro | guitar drops out | bass pulse continues | exhausted vocal]\nNine to Five\nWhat a way to make a living\n\nAll taking\nno giving\n\n[Instrumental Outro | bass and drums | bass repeats alone for final bars]\n[end]",
+      "tags": [],
+      "videos": [],
+      "streaming": {
+        "spotify": "",
+        "apple": "",
+        "youtubeMusic": ""
+      },
+      "liveDate": "",
+      "releaseId": "",
+      "upc": "",
+      "isrc": "",
+      "hasSrt": false
+    },
+    {
+      "id": "parsons-cross-the-return",
+      "artistId": "parsons-cross",
+      "artist": "Parsons Cross",
+      "title": "The Return",
+      "album": "Out of the Darkness",
+      "trackNumber": 7,
+      "albumOrder": 7,
+      "genre": "Contemporary Christian / worship",
+      "releaseType": "single",
+      "releaseDate": "",
+      "coverImage": "https://raw.githubusercontent.com/SteveP999/Parsons-Cross/main/images/covers/parsons-cross-the-return-cover.png",
+      "albumCover": "",
+      "audioFile": "https://www.dropbox.com/scl/fi/ieg955l24u7ui75870x03/parsons-cross-the-return-MP3-mastered.mp3?rlkey=uufweu8kow1h45hhq6ffgubdz&raw=1",
+      "audio": "https://www.dropbox.com/scl/fi/ieg955l24u7ui75870x03/parsons-cross-the-return-MP3-mastered.mp3?rlkey=uufweu8kow1h45hhq6ffgubdz&raw=1",
+      "audioSrc": "https://www.dropbox.com/scl/fi/ieg955l24u7ui75870x03/parsons-cross-the-return-MP3-mastered.mp3?rlkey=uufweu8kow1h45hhq6ffgubdz&raw=1",
+      "wavUrl": "https://www.dropbox.com/scl/fi/agf9yzawnm68foolwiixx/parsons-cross-the-return-WAV-mastered.wav?rlkey=do4flgb2wekdzoj15g9fcwtxq&raw=1",
+      "youtubeUrl": "",
+      "featured": true,
+      "explicit": false,
+      "includeOnRadio": false,
+      "includeOnHomepage": true,
+      "isLatest": true,
+      "needsWav": false,
+      "unique": "REG",
+      "radio": "RAD",
+      "writer": "B",
+      "trackTime": "3:52",
+      "workNo": "83047121",
+      "regDate": "10/02/26",
+      "iswc": "T3440294264",
+      "regTitle": "RETURN",
+      "regArtists": [
+        "Parsons Cross"
+      ],
+      "songview": "Reconciled",
+      "sunoPrompt": "male voice, atmospheric, deep, country, heartfelt, melodic, sad, acoustic guitar, ethereal",
+      "sunoDate": "9/28/26",
+      "sunoLink": "https://suno.com/s/6vCBVjk3SCYstNu8",
+      "lyrics": "[Verse 1]\nBelieve reality\nBeyond AI phony stories\nSee the purpose\nOf what’s the power’s that be\nWant to achieve\nControl of your mentality\nDependency on government\nSo you have no hope left to grow\n\n[Pre-Chorus]\nSimple lies from a computer\nPretending to be alive\nNot God but the enemy\nMeant to destroy\nAwaken before it’s too late\nOpen up your eyes\n\n[Chorus]\nBelieve reality\nBelieve reality\nEnd times are not fake\nGod will return to retake\nHis power\nHis power\n\n[Verse 2]\nGiven temporarily\nTo the snake\nTime to face the end lake of fire\nAlone for all time\nWithout God by your side\nTime to end the ride\nNo more borrowed time\n\n[Pre-Chorus]\nSimple lies from a computer\nPretending to be alive\nNot God but the enemy\nMeant to destroy\nAwaken before it’s too late\nOpen up your eyes\n\n[Chorus]\nBelieve reality\nBelieve reality\nEnd times are not fake\nGod will return to retake\nHis power\nHis power\n\n[Bridge]\nThank you for the love to encompass\nThe negativity\nIt’s the meaning and reason\nTo never let go\nThrough the dark, through the doubt\nI hold on to what is true\n\n[Final Chorus]\nBelieve reality\nBelieve reality\nEnd times are not fake\nGod will return to retake\nHis power\nHis power\nTime to end the ride\nTime to end the ride\n\nGod’s glory is Alive!!",
       "tags": [],
       "videos": [],
       "streaming": {
@@ -1188,7 +1203,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Still Falling For You",
+      "latestTitle": "Ask Me To Stay",
       "logo": "images/logos/quincy-cade-logo-transparent.png",
       "heroImage": "Roster Photos/quincy-cade/quincy-cade-roster-photo.png",
       "dataFiles": {
@@ -1474,37 +1489,6 @@
       "subLabelName": ""
     },
     {
-      "id": "velvet-static",
-      "name": "Velvet Static",
-      "githubRepo": "SteveP999/velvet-static",
-      "siteUrl": "https://velvet-static.hellotexasrecords.com",
-      "genre": "Synth-pop / Cold-wave / Dream Pop",
-      "tagline": "The internet made her famous.   But it never made her happy.",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Hit The Peak",
-      "logo": "images/logos/velvet-static-logo.png",
-      "heroImage": "Roster Photos/velvet-static/velvet-static-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/velvet-static/velvet-static-roster-photo.png",
-        "Roster Photos/velvet-static-roster-photo.png",
-        "htr-logo.png"
-      ],
-      "subLabelId": "stephen-parsons",
-      "subLabelName": "Stephen Parsons"
-    },
-    {
       "id": "darrell-clayborn",
       "name": "Darrell Clayborn",
       "githubRepo": "SteveP999/darrell-clayborn",
@@ -1532,67 +1516,6 @@
         "Roster Photos/darrell-clayborn-roster-photo.png",
         "htr-logo.png"
       ]
-    },
-    {
-      "id": "taylor-martin",
-      "name": "Taylor Martin",
-      "repoFolder": "D:\\HTR\\repos\\artists\\taylor-martin",
-      "githubRepo": "SteveP999/Taylor-Martin",
-      "siteUrl": "https://stevep999.github.io/Taylor-Martin/",
-      "genre": "1970s soft pop / folk-rock",
-      "status": "active",
-      "logo": "taylor-martin-logo.png",
-      "heroImage": "Roster Photos/taylor-martin/taylor-martin-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "active": true,
-      "imageCandidates": [
-        "Roster Photos/taylor-martin/taylor-martin-roster-photo.png",
-        "Roster Photos/taylor-martin-roster-photo.png",
-        "htr-logo.png"
-      ],
-      "latestTitle": "She Loved Horses",
-      "tagline": "Coming soon"
-    },
-    {
-      "id": "bender",
-      "name": "BENDER",
-      "githubRepo": "SteveP999/bender",
-      "siteUrl": "https://bender.hellotexasrecords.com",
-      "genre": "Hard Rock / Alt-Rock",
-      "tagline": "From the Ashes",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Nothing Left In These Lungs",
-      "logo": "images/logos/bender-logo.png",
-      "heroImage": "Roster Photos/bender/bender-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/bender/bender-roster-photo.png",
-        "Roster Photos/bender-roster-photo.png",
-        "htr-logo.png"
-      ],
-      "subLabelId": "stephen-parsons",
-      "subLabelName": "Stephen Parsons"
     },
     {
       "id": "brent-alan",
@@ -1624,127 +1547,6 @@
       ],
       "subLabelId": "",
       "subLabelName": ""
-    },
-    {
-      "id": "riven-ashton",
-      "name": "Riven Ashton",
-      "githubRepo": "SteveP999/riven-ashton",
-      "siteUrl": "https://riven-ashton.hellotexasrecords.com",
-      "genre": "Southern Rap",
-      "tagline": "Texas Attitude",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Don't Test Me",
-      "logo": "images/logos/riven-ashton-logo.png",
-      "heroImage": "Roster Photos/riven-ashton/riven-ashton-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/riven-ashton/riven-ashton-roster-photo.png",
-        "Roster Photos/riven-ashton-roster-photo.png",
-        "htr-logo.png"
-      ]
-    },
-    {
-      "id": "honey-belles",
-      "name": "Honey Belles",
-      "githubRepo": "SteveP999/honey-belles",
-      "siteUrl": "https://honey-belles.hellotexasrecords.com",
-      "genre": "Doo Wop",
-      "tagline": "Nostagic 40s/50s Doo Wop",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Sugar in My Coffee",
-      "logo": "images/logos/honey-belles-logo.png",
-      "heroImage": "Roster Photos/honey-belles/honey-belles-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/honey-belles/honey-belles-roster-photo.png",
-        "Roster Photos/honey-belles-roster-photo.png",
-        "htr-logo.png"
-      ]
-    },
-    {
-      "id": "faint-fever",
-      "name": "Faint Fever",
-      "githubRepo": "SteveP999/faint-fever",
-      "siteUrl": "https://faint-fever.hellotexasrecords.com",
-      "genre": "Pop-Rock / Alt-Rock",
-      "tagline": "For the things we can barely say",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "What it Cost",
-      "logo": "images/logos/faint-fever-logo.png",
-      "heroImage": "Roster Photos/faint-fever/faint-fever-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/faint-fever/faint-fever-roster-photo.png",
-        "Roster Photos/faint-fever-roster-photo.png",
-        "htr-logo.png"
-      ],
-      "subLabelId": "",
-      "subLabelName": ""
-    },
-    {
-      "id": "steve-scott",
-      "name": "Steve Scott",
-      "githubRepo": "SteveP999/steve-scott",
-      "siteUrl": "https://steve-scott.hellotexasrecords.com",
-      "genre": "All Genres",
-      "tagline": "The Songwriter",
-      "status": "active",
-      "active": true,
-      "includeOnLabelHome": true,
-      "includeOnRadio": true,
-      "latestTitle": "Fade Out",
-      "logo": "images/logos/steve-scott-logo.png",
-      "heroImage": "Roster Photos/steve-scott/steve-scott-roster-photo.png",
-      "dataFiles": {
-        "songs": true,
-        "radio": true,
-        "latest": true
-      },
-      "heroLogoScale": 1,
-      "heroLogoMaxHeight": 420,
-      "heroLogoOffsetY": 0,
-      "heroLogoMobileScale": 1,
-      "imageCandidates": [
-        "Roster Photos/steve-scott/steve-scott-roster-photo.png",
-        "Roster Photos/steve-scott-roster-photo.png",
-        "htr-logo.png"
-      ],
-      "subLabelId": "",
-      "subLabelName": "",
-      "assetVersion": 1796683043417
     },
     {
       "id": "west-wind-drifters",
@@ -1788,7 +1590,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Somebody's Gonna MAke It",
+      "latestTitle": "Where I Belong",
       "logo": "images/logos/northstar-logo.png",
       "heroImage": "Roster Photos/northstar/northstar-roster-photo.png",
       "dataFiles": {
@@ -1819,7 +1621,7 @@
       "active": true,
       "includeOnLabelHome": true,
       "includeOnRadio": true,
-      "latestTitle": "Lie To Me",
+      "latestTitle": "More Than I Meant To",
       "logo": "images/logos/diamondback-logo.png",
       "heroImage": "Roster Photos/diamondback/diamondback-roster-photo.png",
       "dataFiles": {
@@ -1840,7 +1642,320 @@
       "subLabelName": ""
     }
   ],
-  "nextArtists": [],
+  "nextArtists": [
+    {
+      "id": "velvet-static",
+      "name": "Velvet Static",
+      "githubRepo": "SteveP999/velvet-static",
+      "siteUrl": "https://velvet-static.hellotexasrecords.com",
+      "genre": "Synth-pop / Cold-wave / Dream Pop",
+      "tagline": "The internet made her famous.   But it never made her happy.",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "Hit The Peak",
+      "logo": "images/logos/velvet-static-logo.png",
+      "heroImage": "Roster Photos/velvet-static/velvet-static-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/velvet-static/velvet-static-roster-photo.png",
+        "Roster Photos/velvet-static-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons",
+      "next": true,
+      "about": "The internet made her famous.   But it never made her happy.",
+      "songs": [
+        {
+          "id": "velvet-static-hit-the-peak",
+          "title": "Hit The Peak",
+          "audio": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "taylor-martin",
+      "name": "Taylor Martin",
+      "repoFolder": "D:\\HTR\\repos\\artists\\taylor-martin",
+      "githubRepo": "SteveP999/Taylor-Martin",
+      "siteUrl": "https://stevep999.github.io/Taylor-Martin/",
+      "genre": "1970s soft pop / folk-rock",
+      "status": "next",
+      "logo": "taylor-martin-logo.png",
+      "heroImage": "Roster Photos/taylor-martin/taylor-martin-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "active": true,
+      "imageCandidates": [
+        "Roster Photos/taylor-martin/taylor-martin-roster-photo.png",
+        "Roster Photos/taylor-martin-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "latestTitle": "She Loved Horses",
+      "tagline": "Coming soon",
+      "subLabelId": "",
+      "subLabelName": "",
+      "next": true,
+      "about": "Coming soon",
+      "songs": [
+        {
+          "id": "taylor-martin-she-loved-horses",
+          "title": "She Loved Horses",
+          "audio": "https://www.dropbox.com/scl/fi/3qx8dfahefmelw492p2yu/taylor-martin-she-loved-horses-mp3.mp3?rlkey=i41o1fmafvva2likbm9cmxhn0&raw=1"
+        },
+        {
+          "id": "montana_skies",
+          "title": "Montana Skies",
+          "audio": "https://www.dropbox.com/scl/fi/umy4fkkkabucsufshifry/Sky-v10.mp3?rlkey=oal277gilvw2mkava6sm7xy07&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "bender",
+      "name": "BENDER",
+      "githubRepo": "SteveP999/bender",
+      "siteUrl": "https://bender.hellotexasrecords.com",
+      "genre": "Hard Rock / Alt-Rock",
+      "tagline": "From the Ashes",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "Nothing Left In These Lungs",
+      "logo": "images/logos/bender-logo.png",
+      "heroImage": "Roster Photos/bender/bender-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/bender/bender-roster-photo.png",
+        "Roster Photos/bender-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "stephen-parsons",
+      "subLabelName": "Stephen Parsons",
+      "next": true,
+      "about": "From the Ashes",
+      "songs": [
+        {
+          "id": "bender-nothing-left-in-these-lungs",
+          "title": "Nothing Left In These Lungs",
+          "audio": "https://www.dropbox.com/scl/fi/x98siif56pgzw4e18kvf3/bender-nothing-left-in-these-lungs-MP3-mastered.mp3?rlkey=lqb3akm9c1eun5rqezr8p9zht&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "riven-ashton",
+      "name": "Riven Ashton",
+      "githubRepo": "SteveP999/riven-ashton",
+      "siteUrl": "https://riven-ashton.hellotexasrecords.com",
+      "genre": "Southern Rap",
+      "tagline": "Texas Attitude",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "Don't Test Me",
+      "logo": "images/logos/riven-ashton-logo.png",
+      "heroImage": "Roster Photos/riven-ashton/riven-ashton-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/riven-ashton/riven-ashton-roster-photo.png",
+        "Roster Photos/riven-ashton-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "",
+      "subLabelName": "",
+      "next": true,
+      "about": "Texas Attitude",
+      "songs": [
+        {
+          "id": "riven-ashton-don-t-test-me",
+          "title": "Don't Test Me",
+          "audio": "https://www.dropbox.com/scl/fi/nions150to1734sbjkh4r/ashton-riven-dont-test-me-MP3-mastered.mp3?rlkey=fw70zy4g1dfpwlds8lhqv6ug2&raw=1"
+        },
+        {
+          "id": "riven-ashton-not-my-problem",
+          "title": "Not My Problem",
+          "audio": "https://www.dropbox.com/scl/fi/y03actqcdhgfkwhnzflq6/riven-ashton-not-my-problem-MP3-mastered.mp3?rlkey=vmtoi22orghqg0nqy84ghtf5r&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "honey-belles",
+      "name": "Honey Belles",
+      "githubRepo": "SteveP999/honey-belles",
+      "siteUrl": "https://honey-belles.hellotexasrecords.com",
+      "genre": "Doo Wop",
+      "tagline": "Nostagic 40s/50s Doo Wop",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "Sugar in My Coffee",
+      "logo": "images/logos/honey-belles-logo.png",
+      "heroImage": "Roster Photos/honey-belles/honey-belles-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/honey-belles/honey-belles-roster-photo.png",
+        "Roster Photos/honey-belles-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "",
+      "subLabelName": "",
+      "next": true,
+      "about": "Nostagic 40s/50s Doo Wop",
+      "songs": [
+        {
+          "id": "honey-belles-sugar-in-my-coffee",
+          "title": "Sugar in My Coffee",
+          "audio": "https://www.dropbox.com/scl/fi/ebgywiapfr0qbik47g58x/honey-belles-sugar-in-my-coffee-MP3-mastered.mp3?rlkey=7yty3h5u2db7ln7jq2cgn8d67&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "faint-fever",
+      "name": "Faint Fever",
+      "githubRepo": "SteveP999/faint-fever",
+      "siteUrl": "https://faint-fever.hellotexasrecords.com",
+      "genre": "Pop-Rock / Alt-Rock",
+      "tagline": "For the things we can barely say",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "What it Cost",
+      "logo": "images/logos/faint-fever-logo.png",
+      "heroImage": "Roster Photos/faint-fever/faint-fever-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/faint-fever/faint-fever-roster-photo.png",
+        "Roster Photos/faint-fever-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "",
+      "subLabelName": "",
+      "next": true,
+      "about": "For the things we can barely say",
+      "songs": [
+        {
+          "id": "faint-fever-bruises-on-my-memory",
+          "title": "Bruises on my Memory",
+          "audio": "https://www.dropbox.com/scl/fi/f7jsbx5vshuv52h33blgf/Faint-Fever-Bruises-on-My-Memory-Humanized-Master.mp3?rlkey=eoravzla410qwohi49n7qiuwh&raw=1"
+        },
+        {
+          "id": "faint-fever-what-it-cost",
+          "title": "What it Cost",
+          "audio": "https://www.dropbox.com/scl/fi/8njbiwdn1ffipem4xw1a4/Faint-Fever-What-It-Cost-Humanized-Master.mp3?rlkey=b6gw4w3pm3r055qdcdo6e2odd&st=jxiq6bvb&raw=1"
+        },
+        {
+          "id": "faint-fever-don-t-give-up",
+          "title": "Don't Give Up",
+          "audio": "https://www.dropbox.com/scl/fi/wvw6a0n97rc36fi4ysn0x/faint-fever-dont-give-up-MP3-she-Chorus-mastered.mp3?rlkey=5ubllmxqvugy5wgzg2ll1dg0g&st=dy9ifaqx&raw=1"
+        }
+      ]
+    },
+    {
+      "id": "steve-scott",
+      "name": "Steve Scott",
+      "githubRepo": "SteveP999/steve-scott",
+      "siteUrl": "https://steve-scott.hellotexasrecords.com",
+      "genre": "All Genres",
+      "tagline": "The Songwriter",
+      "status": "next",
+      "active": true,
+      "includeOnLabelHome": false,
+      "includeOnRadio": true,
+      "latestTitle": "Fade Out",
+      "logo": "images/logos/steve-scott-logo.png",
+      "heroImage": "Roster Photos/steve-scott/steve-scott-roster-photo.png",
+      "dataFiles": {
+        "songs": true,
+        "radio": true,
+        "latest": true
+      },
+      "heroLogoScale": 1,
+      "heroLogoMaxHeight": 420,
+      "heroLogoOffsetY": 0,
+      "heroLogoMobileScale": 1,
+      "imageCandidates": [
+        "Roster Photos/steve-scott/steve-scott-roster-photo.png",
+        "Roster Photos/steve-scott-roster-photo.png",
+        "htr-logo.png"
+      ],
+      "subLabelId": "",
+      "subLabelName": "",
+      "assetVersion": 1796683043417,
+      "next": true,
+      "about": "The Songwriter",
+      "songs": [
+        {
+          "id": "steve-scott-fade-out",
+          "title": "Fade Out",
+          "audio": "https://www.dropbox.com/scl/fi/30fq4k7y93257zhnlx2rk/Steve-Scott-Fade-Out-Master.mp3?rlkey=h7as35wh2mcp2ctylujnzcz1c&raw=1"
+        },
+        {
+          "id": "steve-scott-you-don-t-have-to-know",
+          "title": "You Don't Have To Know",
+          "audio": "https://www.dropbox.com/scl/fi/3xmkcx7ykxsrq3o7ah1lx/Steve-Scott-You-Dont-Have-to-Know-Humanized-Master.mp3?rlkey=chmbl1rxn3iddgx4g1hiounng&raw=1"
+        },
+        {
+          "id": "steve-scott-black-eyed-angel",
+          "title": "Black-Eyed Angel",
+          "audio": "https://www.dropbox.com/scl/fi/kxyyfgq4c3lgbvh0z5xya/steve-scott-black-eyed-angel-V1-Acc-and-Man-MP3-mastered.mp3?rlkey=08qn82pkg0sfn0ra20p3v02ix&raw=1"
+        }
+      ]
+    }
+  ],
   "retiredArtists": [
     {
       "id": "borrowed-whispers",
