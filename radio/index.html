@@ -92,6 +92,8 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 @media(max-width:760px){#mini{padding-left:14px;padding-right:14px}#mnTop{flex-wrap:wrap;gap:10px 14px}#mnSong{flex:1 1 60%;max-width:calc(100% - 90px)}.mnB img{width:60px;height:60px}#mnSong b{font-size:26px}#mnSong i{font-size:18px}#mnLogo{height:42px;order:1}#mnAlb{flex:1 1 40%;order:2}#mnBtns{order:3}#mnAlb img{width:38px;height:38px}#mnAlb i{display:none}#mnAlb b{font-size:17px}#mnStn{display:none}}
 /* running as another label (?label=): no HTR member playlists */
 .label #svBtn,.label #mine,.label #mineH{display:none!important}
+/* one song on its own private page: nothing to browse */
+.solo #rdBtn,.solo #stBtn,.solo #shBtn,.solo #h-prev,.solo #h-next,.solo #mnStn,.solo #ovPrev,.solo #ovNext,.solo #mnPrev,.solo #mnNext{display:none!important}
 </style>
 </head>
 <body>
@@ -115,7 +117,7 @@ body.tv #fsBtn,body.tv #lyBtn,body.tv #svBtn,body.tv #moBtn,body.tv #miBtn,body.
 <audio id="au" preload="auto" playsinline></audio>
 <!-- the drawing engine is shared with HTR Studio, so there is only one copy to keep current -->
 <script src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261227-screens"></script>
-<script src="more.js?v=20261227-screens"></script>
+<script src="more.js?v=20261230-solo"></script>
 <script>
 (function(){
 'use strict';
@@ -129,7 +131,7 @@ let lite=false; // slow TV sticks: fewer effects
 let st=[],si=0,order=[],oi=0,tr=null,intro=false,lines=[],cfg=HTRViz.DEF,looks={},ids=null,art=null,alb=null,want=false,AC=null,ana=null,F=null,T=null,pcm=null,errs=0,fontsAsked={},roster={},cats={},pages={};
 const Q=new URLSearchParams(location.search);let box=null,ART='',ALB='',PL='',SEQ=false;const now=()=>box||st[si];let seekTo=Math.max(0,parseFloat(Q.get('t'))||0);
 // ?label=stephen-parsons runs this same player as another label. Everything about that label lives in labels/<id>.json; its songs still come from each artist's own list.
-const LB=(Q.get('label')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');let label=null;const RNAME=()=>label?label.radio:LB?'':'HTR Radio',STKEY='htr-live-station'+(LB?'-'+LB:'');
+const LB=(Q.get('label')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');let label=null;const SOLO=()=>!!(label&&label.solo),RNAME=()=>label?label.radio:LB?'':'HTR Radio',STKEY='htr-live-station'+(LB?'-'+LB:'');
 if(LB){document.body.classList.add('label');document.title='';$('rdBtn').textContent=$('shT').textContent='';$('mnLogo').removeAttribute('src')}
 let logo=null;function brand(u,cut){const i=img(u);i.onload=()=>{logo=cut?HTRViz.trim(i):i}}if(!LB)brand('https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png',true);
 function img(u){if(!u)return null;const i=new Image();i.crossOrigin='anonymous';i.src=u;return i}
@@ -163,13 +165,13 @@ function setLook(){
 function load(play){
   const s=now(),t=s.tracks[order[oi]]; if(!t)return; tr=t; pcm=null; lines=[]; intro=false; say('');
   art=img(t.cover); alb=null; setLook(); const nm=HTRViz.credit(t.title,t.artist,t.artistId),me=(nm.artist!==t.artist&&byName(nm.artist))||who(t.artistId,t.artist);
-  ['h-title','h-artistName','h-album','h-albumName'].forEach(k=>{$(k).href=me.siteUrl;$(k).onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();M.meet()}});
+  ['h-title','h-artistName','h-album','h-albumName'].forEach(k=>{$(k).href=me.siteUrl;$(k).onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!SOLO())M.meet()}});
   catalog(t.artistId).then(l=>{if(tr!==t)return;const k=HTRViz.credit(t.title,'',t.artistId).title.toLowerCase(),m=l.find(x=>x.id===t.id)||l.find(x=>x.title.toLowerCase()===k);t.listed=m?m.id:'';if(!t.videos)t.videos=(m&&m.videos)||[];M.draw();tellVideo(t)}).catch(()=>{});M.draw();if(t.videos)tellVideo(t);poster();
   if(t.album){catalog(t.artistId).then(l=>{if(tr!==t)return;firstOk([t.albumCover].concat(l.filter(x=>x.album===t.album).map(x=>x.albumCover)),i=>{if(tr===t){alb=i;M.mini()}})})}
-  if(ids&&ids.has(t.id))get(RADIO+'lyrics/'+encodeURIComponent(t.id)+'.txt').then(x=>{if(tr===t&&x)lines=HTRViz.parseLyrics(x)});
+  if(t.lyrics||ids&&ids.has(t.id))get(t.lyrics||RADIO+'lyrics/'+encodeURIComponent(t.id)+'.txt').then(x=>{if(tr===t&&x)lines=HTRViz.parseLyrics(x)});
   const clip=s.djIntros&&t.introClips&&t.introClips.length?t.introClips[Math.floor(Math.random()*t.introClips.length)]:null;
   if(clip){intro=true;src(clip)}else src(t.audio);
-  try{gtag('event','play_song',{song_title:t.title,artist:t.artist,source:box?'visualizer':'htr_radio'})}catch(e){}
+  if(!SOLO())try{gtag('event','play_song',{song_title:t.title,artist:t.artist,source:box?'visualizer':'htr_radio'})}catch(e){}
   document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',+b.dataset.i===order[oi]));
   if(play)go(); $('stBtn').innerHTML='<i style="background:'+(s.color||'#fff')+'"></i>'; $('stBtn').append(s.name); media();
 }
@@ -188,7 +190,7 @@ function levels(){if(au.paused)return null;if(ana){ana.getByteFrequencyData(F);a
   if(!pcm||!pcm.d||intro)return null;const s=Math.floor(au.currentTime*pcm.r)-N/2;for(let i=0;i<N;i++){const v=pcm.d[s+i]||0;re[i]=v*win[i];im[i]=0;pt[i]=Math.max(0,Math.min(255,128+v*128))}fft();for(let i=0;i<N/2;i++){const db=20*Math.log10(Math.hypot(re[i],im[i])*2/N+1e-7),v=Math.max(0,Math.min(255,(db+90)/70*255));pf[i]=Math.max(v,pf[i]*.8)}return{freq:pf,time:pt,hz:pcm.r/N}}
 function step(d){if(d<0&&au.currentTime>3&&!intro){au.currentTime=0;return}oi+=d;const n=order.length;if(oi>=n){if(box&&!PL&&st.length){radio(si,want,true);say('Back to '+st[si].name);setTimeout(()=>say(''),3500);return}if(!SEQ)order=shuffle(n);oi=0}if(oi<0)oi=n-1;load(want)}
 au.addEventListener('loadedmetadata',()=>{if(seekTo&&!intro&&seekTo<au.duration-5)au.currentTime=seekTo;if(!intro)seekTo=0});
-au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)};
+au.onended=()=>{if(intro){intro=false;src(tr.audio);go()}else if(SOLO()){want=false;au.currentTime=0}else step(1)};
 au.onerror=()=>{if(!want||!tr)return;if(++errs>4){want=false;say('Can\u2019t reach the music right now');return}setTimeout(()=>{if(intro){intro=false;src(tr.audio);go()}else step(1)},900)};
 const M=HTRMore({TV:TV,au:au,dbx:dbx,byName:byName,catalog:catalog,track:()=>tr,cfg:()=>cfg,go:q=>go2(q),get PL(){return PL},get trip(){return !!box},get alb(){return alb&&alb.src},name:()=>now().name,words:()=>lines.length>0,get label(){return label},menu:()=>$('stBtn').click(),get mix(){return mix},setMix:setMix,who:who,station:()=>st[si],album:(id,al)=>go2('artist='+id+(al?'&album='+encodeURIComponent(slug(al)):'')),radio:()=>radio(si,want||!au.paused,true),play:()=>go(),pause:()=>{want=false;au.pause()},toggle:()=>$('h-play').click(),next:f=>{want=f||want||!au.paused;step(1)},prev:()=>step(-1),seek:p=>{if(au.duration&&!intro)au.currentTime=p*au.duration},font:font,look:()=>{if(tr){setLook();poster()}},say:(m,ms)=>{say(m);if(ms)setTimeout(()=>{if($('msg').textContent===m)say('')},ms)}});
 $('h-play').onclick=()=>{if(au.paused)go();else{want=false;au.pause()}};$('h-next').onclick=()=>{want=want||!au.paused;step(1)};$('h-prev').onclick=()=>step(-1);
@@ -227,7 +229,7 @@ function frame(now){requestAnimationFrame(frame);if(!tr||now-last<(TV?30:15)||M.
     const q=small?Object.assign({},cfg,{vzFloor:0,vzDots:cfg.vzDots*.6,vzEnergy:Math.min(50,cfg.vzEnergy==null?50:cfg.vzEnergy)}):cfg;V.tick(q,levels());V.draw(cx,{W:W,H:H,scale:dpr/k,t:au.currentTime||0,bgT:clock+60,cfg:q,artOnly:true,lyrBox:box,lines:lines,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400})}return}
   const top=view==='art'?0:document.getElementById('bar').offsetHeight*k*.9,show=view==='art'?['title']:view==='lyr'?['title','prog']:null;V.tick(cfg,levels());
   const ok=i=>i&&i.complete&&i.naturalWidth,t=intro?0:au.currentTime||0,nm=HTRViz.credit(tr.title,tr.artist,tr.artistId);
-  const L=V.draw(cx,{W:W,H:H,scale:dpr/k,t:t,bgT:clock+60,cfg:cfg,lines:lines,lyrics:M.lyricsOn()&&lines.length>0,total:intro?0:au.duration||0,title:intro?'Countdown Casey\u2026':nm.title,artist:nm.artist,album:tr.album,albumArt:ok(alb)?alb:null,logo:logo,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400,buttons:true,show:show,links:!TV,playing:!au.paused,top:top,drawArt:(c,aw,ah)=>{if(crisp())return true;if(!ok(art))return false;V.cover(c,art,0,0,aw,ah);return true}});
+  const L=V.draw(cx,{W:W,H:H,scale:dpr/k,t:t,bgT:clock+60,cfg:cfg,lines:lines,lyrics:M.lyricsOn()&&lines.length>0,total:intro?0:au.duration||0,title:intro?'Countdown Casey\u2026':nm.title,artist:nm.artist,album:tr.album,albumArt:ok(alb)?alb:null,logo:logo,weight:cfg.bold||/^(Montserrat|Poppins|Inter|Oswald|Barlow Condensed|Teko|Kanit)$/.test(cfg.font)?700:400,buttons:true,show:show,links:!TV&&!SOLO(),playing:!au.paused,top:top,drawArt:(c,aw,ah)=>{if(crisp())return true;if(!ok(art))return false;V.cover(c,art,0,0,aw,ah);return true}});
   if(TV)seat(crisp()?L.art:null,1/k);
   ['prev','play','next','bar','album','logo','title','albumName','artistName'].forEach(n=>place('h-'+n,L[n],1/k))}
 try{const b=sessionStorage.getItem('htr-viz-back');sessionStorage.removeItem('htr-viz-back');if(b&&!location.search&&/^\?[\w=&%.-]+$/.test(b)){location.replace(b);return}}catch(e){} // back from signing in: pick up where they were
@@ -259,10 +261,10 @@ async function playlist(pid,o){let p=null;try{p=await M.playlist(pid)}catch(e){}
 // another label's stations: whole artists, straight from the same song lists their sites use, so new releases show up here on their own
 async function asLabel(h){
   label=await get('labels/'+LB+'.json'+CB,1);if(!label)return null;
-  $('shT').textContent=$('rdBtn').textContent=label.radio;$('mnLogo').src=label.logo;$('mnLogo').alt=label.name;brand(label.logo,false);$('h-logo').href=label.url;$('h-logo').setAttribute('aria-label',label.name);
+  $('shT').textContent=$('rdBtn').textContent=label.radio;$('mnLogo').src=label.logo;$('mnLogo').alt=label.name;brand(label.logo,!!label.solo);document.body.classList.toggle('solo',!!label.solo);$('h-logo').href=label.url;$('h-logo').setAttribute('aria-label',label.name);
   document.querySelector('link[rel=manifest]').href=label.manifest;document.querySelector('link[rel=apple-touch-icon]').href=label.icon;
-  const all=Object.fromEntries(h.map(a=>[a.id,a])),ex=label.songs||[];label.artists.forEach(id=>{if(all[id])roster[id]=all[id]});
-  const lists=Object.fromEntries(await Promise.all(label.artists.map(async id=>[id,(await catalog(id)).concat(ex.filter(s=>s.artistId===id&&s.audio))])));
+  const all=Object.fromEntries(h.map(a=>[a.id,a])),ex=label.songs||[];label.artists.forEach(id=>{if(all[id])roster[id]=all[id]});(label.people||[]).forEach(a=>{roster[a.id]=a});
+  const lists=Object.fromEntries(await Promise.all(label.artists.map(async id=>[id,(label.solo?[]:await catalog(id)).concat(ex.filter(s=>s.artistId===id&&s.audio))])));
   Object.keys(lists).forEach(id=>{cats[id]=Promise.resolve(lists[id])});
   return label.stations.map(s=>Object.assign({},s,{tracks:(s.artists||label.artists).flatMap(id=>lists[id]||[])}))}
 const savedStation=()=>{let v='';try{v=localStorage.getItem(STKEY)}catch(e){}return Math.max(0,st.findIndex(s=>s.id===v))};

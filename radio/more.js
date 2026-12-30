@@ -131,9 +131,9 @@ window.HTRMore = function (A) {
   function draw() { // everything that depends on the song or the settings
     const t = A.track(); if (!t) return; const v = videos(t), row = $('trayRow'), had = row.contains(document.activeElement) ? [...row.children].indexOf(document.activeElement) : -1;
     row.textContent = ''; v.forEach((x) => row.append(btn('\u25B6  ' + x.label, () => playVideo(x), 'gold')));
-    const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); row.append(btn('Who is ' + who + '?', meet));
+    const who = HTRViz.credit(t.title, t.artist, t.artistId).artist; if (A.trip && TV) row.append(btn('\u2190  Radio', () => { close('tray'); A.radio(); })); if (!(A.label && A.label.solo)) row.append(btn('Who is ' + who + '?', meet));
     if (A.trip) row.append(btn('Shuffle: ' + (A.mix ? 'on' : 'off'), () => A.setMix(!A.mix)));
-    row.append(A.label ? '' : btn('\u2665  Save song', () => save()), !TV && t.listed ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), flipLyrics), small() ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), btn('View: ' + VIEWS[view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
+    row.append(A.label ? '' : btn('\u2665  Save song', () => save()), !TV && t.listed && !(A.label && A.label.solo) ? btn('Share song', () => shareSong(t)) : '', btn('Lyrics: ' + (lyricsOn() ? 'on' : 'off'), flipLyrics), small() ? btn('Expand', expand) : btn('Minimize', () => { close('tray'); shrink(); }), btn('View: ' + VIEWS[view()], nextView), btn('Settings', () => { close('tray'); settings(); open('set'); }));
     if (!TV && document.documentElement.requestFullscreen) row.append(btn(document.fullscreenElement ? 'Leave full screen' : 'Full screen', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }));
     if (had >= 0 && row.children[had]) row.children[had].focus();
     $('vdBtn').style.display = v.length ? '' : 'none'; if (TV) $('vdBtn').textContent = '\u25BC Video'; $('vdBtn').onclick = () => playVideo(v[0]); $('lyBtn').classList.toggle('on', lyricsOn());
