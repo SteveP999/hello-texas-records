@@ -1,0 +1,44 @@
+{
+  "id": "99gq3spguaav",
+  "rev": "myazqbg8",
+  "solo": true,
+  "name": "Hello Texas Records",
+  "radio": "Girls Stink",
+  "url": "https://hellotexasrecords.com/",
+  "logo": "/htr-logo.png",
+  "icon": "/play/99gq3spguaav/icon.png",
+  "manifest": "/radio/manifest.json",
+  "people": [
+    {
+      "id": "99gq3spguaav",
+      "name": "Felix",
+      "siteUrl": "https://hellotexasrecords.com/"
+    }
+  ],
+  "artists": [
+    "99gq3spguaav"
+  ],
+  "stations": [
+    {
+      "id": "song",
+      "name": "Girls Stink",
+      "shortName": "Girls Stink",
+      "color": "#e8ad4a",
+      "art": "/play/99gq3spguaav/cover.jpg"
+    }
+  ],
+  "look": {},
+  "songs": [
+    {
+      "id": "99gq3spguaav",
+      "title": "Girls Stink",
+      "artist": "Felix",
+      "artistId": "99gq3spguaav",
+      "album": "",
+      "cover": "/play/99gq3spguaav/cover.jpg?v=myazqbg8",
+      "audio": "https://hellotexasrecords.com/play/99gq3spguaav/song.mp3?v=myazqbg8",
+      "lyrics": "/play/99gq3spguaav/lyrics.txt?v=myazqbg8",
+      "videos": []
+    }
+  ]
+}
