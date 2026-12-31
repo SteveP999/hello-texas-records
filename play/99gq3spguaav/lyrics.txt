@@ -1,4 +1,4 @@
-0:10.8	Man, I just wanna play my game
+0:10.4	Man, I just wanna play my game
 0:12.5	That's all I'm saying
 0:13.7	Got my Switch
 0:14.9	And I'm about to win
@@ -11,10 +11,10 @@
 0:26.8	How'd she get that
 0:28.5	Loud so fast?
 0:30.3	I just lost the game on my
-0:31.6	Last lap
+0:32	Last lap
 0:33.5	She's still whining
 0:34.9	I'm still mad
-0:36.6	This was supposed to be the
+0:36.4	This was supposed to be the
 0:38.2	Best day I had
 0:39.8	Girls stink
 0:41.1	Girls stink
@@ -32,9 +32,9 @@
 1:01.9	Turn down the noise
 1:03.3	Stop bothering me
 1:05.4	I'd rather shoot hoops
-1:07.0	With all my friends
+1:07	With all my friends
 1:08.6	Play one more round
-1:10.0	Till the daylight ends
+1:10	Till the daylight ends
 1:11.8	I can take an L
 1:13.2	I can take a hit
 1:15.2	But not ten minutes
@@ -43,7 +43,7 @@
 1:19.8	Don't ask me why
 1:21.8	Got a game to win
 1:23.2	Got a ball to fly
-1:25.0	Yeah, I know they care
+1:25	Yeah, I know they care
 1:26.6	About me too
 1:28.2	But I've got a level
 1:29.9	I gotta get through
@@ -60,14 +60,14 @@
 1:48.5	Ask my friends
 1:50.2	Yeah, they get it
 1:51.4	All I really want is
-1:53.0	A little peace
-1:54.6	Turn down the noise
+1:53	A little peace
+1:54.3	Turn down the noise
 1:55.9	Stop bothering me
 1:59.9	Maybe tomorrow
-2:01.0	I'll change my mind
+2:01	I'll change my mind
 2:03.5	Nah, probably not
 2:04.5	I'll be just fine
-2:06.0	If you ask me again
+2:06	If you ask me again
 2:07.8	What I think
 2:09.9	Yep
 2:10.9	Girls stink
@@ -81,10 +81,11 @@
 2:22.6	High score screen
 2:24.6	Girls stink
 2:26.3	There I said it
-2:28.0	Ask my friends
+2:28	Ask my friends
 2:29.6	Yeah, they get it
 2:31.2	All I really want is
 2:32.3	A little peace
-2:34.0	Turn down the noise
+2:34	Turn down the noise
 2:35.4	Stop bothering me
+2:38.3	[gap]
 2:50.5	[End]
