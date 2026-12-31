@@ -14,6 +14,7 @@ async function loadHomepage() {
       if (typeof window.particleScatter === 'function') window.particleScatter();
     }, 120);
 
+    HTRHome.artists(data);
     loadRadio();
 
   } catch (err) {
@@ -123,8 +124,7 @@ async function loadRadio() {
     if (Array.isArray(_raw)) { buildRadio(_raw.map(normalizeRadioTrack)); return; }
     radioStations = ((_raw && _raw.stations) || []).filter(s => (s.tracks || []).some(t => t.audio || t.audioFile));
     radioStationIdx = Math.max(0, radioStations.findIndex(s => s.id === 'open-road'));
-    const countEl = document.getElementById('radio-station-count');
-    if (countEl && radioStations.length) countEl.textContent = radioStations.length;
+    HTRHome.stations(radioStations, radioStationIdx);
     renderRadioStation();
     buildRadio(currentStationSongs());
     console.log('Radio data loaded:', radioStations.length, 'stations,', radioTracks.length, 'tracks on', (radioStations[radioStationIdx] || {}).name);
@@ -150,10 +150,6 @@ try {
   htrCh.onmessage = (e) => {
     if (e.data.type === 'artist-play' && !radioAudio.paused) {
       radioAudio.pause();
-      const btn = document.getElementById('radio-playbtn');
-      if (btn) { btn.innerHTML = 'Play'; btn.classList.remove('active'); }
-      const barBtn = document.getElementById('radio-playbtn-bottom');
-      if (barBtn) { barBtn.innerHTML = '&#9654; Play'; barBtn.classList.remove('active'); }
     }
   };
 } catch(e) {}
@@ -232,15 +228,14 @@ function playTrack(trackIndex, addToHistory = true) {
   const qPos = radioQueue.indexOf(trackIndex);
   if (qPos >= 0) radioQueuePos = qPos;
 
-  radioAudio.src = track.audioFile;
+  HTRHome.wake();
+  radioAudio.src = HTRHome.audioUrl(track.audioFile);
   try { if (typeof gtag === 'function') gtag('event', 'play_song', { song_title: track.title, artist: track.artist, source: 'homepage_radio' }); } catch(e) {}
   setRadioDisplay(track);
   updateBottomBar(track);
   highlightTrack(trackIndex);
 
   radioAudio.play().catch(err => console.error('Playback failed:', err));
-  radioPlayBtn.innerHTML = 'Pause';
-  radioPlayBtn.classList.add('active');
   // Broadcast to other HTR pages that radio is playing
   try { new BroadcastChannel('htr-audio').postMessage({type:'radio-play'}); } catch(e) {}
 
@@ -308,6 +303,7 @@ function setRadioDisplay(track) {
   const albumEl = document.getElementById('radio-album');
   if (albumEl) albumEl.textContent = track.album ? `Album: ${track.album}` : '';
   setRadioImg(radioArt, track);
+  HTRHome.track(track);
 }
 
 function highlightTrack(index) {
@@ -328,16 +324,13 @@ radioPlayBtn.addEventListener('click', () => {
     return;
   }
   if (radioAudio.paused) {
+    HTRHome.wake();
     radioAudio.play().catch(() => {});
-    radioPlayBtn.innerHTML = 'Pause';
-    radioPlayBtn.classList.add('active');
     const bar = document.getElementById('radio-bottom-bar');
     if (bar) bar.classList.add('visible');
     document.body.classList.add('radio-playing');
   } else {
     radioAudio.pause();
-    radioPlayBtn.innerHTML = '&#9654; Play';
-    radioPlayBtn.classList.remove('active');
   }
 });
 
@@ -415,15 +408,7 @@ const barPlay = document.getElementById('radio-playbtn-bottom');
 const barNext = document.getElementById('radio-next-bottom');
 if (barPrev) barPrev.addEventListener('click', previousTrack);
 if (barNext) barNext.addEventListener('click', nextTrack);
-if (barPlay) barPlay.addEventListener('click', () => {
-  if (radioAudio.paused) {
-    radioAudio.play().catch(() => {});
-    barPlay.innerHTML = '&#9646;&#9646; Pause';
-  } else {
-    radioAudio.pause();
-    barPlay.innerHTML = '&#9654; Play';
-  }
-});
+if (barPlay) barPlay.addEventListener('click', () => radioPlayBtn.click());
 
 // ─────────────────────────────────────────────────────────────
 // HTR RADIO CHANNEL CHANGER (homepage). Stations come from radio-data.json (published by HTR Studio).
@@ -439,16 +424,7 @@ function currentStationSongs() {
 }
 function renderRadioStation() {
   const s = radioStations[radioStationIdx]; if (!s) return;
-  const name = document.getElementById('radio-ch-name'), tag = document.getElementById('radio-ch-tag'), art = document.getElementById('radio-ch-art');
-  if (name) name.textContent = s.name || s.shortName || 'HTR Radio';
-  if (tag) tag.textContent = s.tagline || '';
-  if (art) {
-    if (s.art) {
-      art.onerror = () => { art.hidden = true; };
-      art.onload = () => { art.hidden = false; };
-      art.src = /^https?:/.test(s.art) ? s.art : 'https://htr-radio.hellotexasrecords.com/' + s.art.replace(/^\/+/, '');
-    } else art.hidden = true;
-  }
+  HTRHome.station(radioStationIdx);
   const artistEl = document.getElementById('bottom-radio-artist');
   if (artistEl && radioAudio.paused && !radioAudio.getAttribute('src')) artistEl.textContent = s.name || 'HTR Radio';
 }
@@ -470,9 +446,6 @@ function changeRadioStation(step) {
     radioAudio.load();
     const first = radioTracks[radioQueue[0]];
     if (first) { setRadioDisplay(first); updateBottomBar(first); }
-    radioPlayBtn.innerHTML = '&#9654; Play'; radioPlayBtn.classList.remove('active');
-    const barBtn = document.getElementById('radio-playbtn-bottom');
-    if (barBtn) { barBtn.innerHTML = '&#9654; Play'; barBtn.classList.remove('active'); }
   }
 }
 (function () {

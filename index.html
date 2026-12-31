@@ -372,17 +372,49 @@ body.radio-playing{padding-bottom:74px!important;}
 .radio-reveal-btn:hover{background:var(--rust-lt);border-color:var(--rust-lt);transform:translateY(-1px);}
 @media(max-width:600px){.radio-reveal{flex-direction:column;align-items:flex-start;padding:1.25rem;}.radio-reveal-btn{width:100%;text-align:center;}}
 
-/* HTR Radio channel changer (homepage player) */
-.radio-channel{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(13,12,11,0.72);border:1px solid var(--border);border-bottom:0;padding:.85rem 1rem;backdrop-filter:blur(4px);}
-.radio-channel + .radio-display{border-top:1px solid rgba(200,146,42,0.18);}
-.radio-ch-btn{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid var(--border);color:var(--rust);font-size:1rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+/* HTR Radio on the homepage: a row of stations (the middle one is ON) over the visualizer. Script: homepage-radio.js */
+#radio-wrap{--c:#c8922a;max-width:1040px;}
+.dial{display:flex;align-items:center;gap:.5rem;--on:190px;--gap:200px;}
+.dial-row{position:relative;flex:1;min-width:0;height:calc(var(--on) + 26px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.dial-st{position:absolute;left:50%;top:13px;width:var(--on);height:var(--on);margin-left:calc(var(--on) / -2);padding:0;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transform:translateX(calc(var(--d) * var(--gap))) scale(.45);transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .45s,filter .45s;filter:grayscale(.75) brightness(.5);z-index:1;}
+.dial-st img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.12);background:#161412;transition:border-color .45s,box-shadow .45s;}
+.dial-st[data-a="0"]{opacity:1;pointer-events:auto;cursor:default;transform:none;filter:none;z-index:3;}
+.dial-st[data-a="0"] img{border-color:var(--c);box-shadow:0 0 22px -2px var(--c);}
+.dial-st[data-a="1"]{opacity:1;pointer-events:auto;transform:translateX(calc(var(--d) * var(--gap))) scale(.68);z-index:2;}
+.dial-st[data-a="2"]{opacity:.75;pointer-events:auto;transform:translateX(calc(var(--d) * var(--gap) * .86)) scale(.5);}
+.dial-st[data-a="1"]:hover,.dial-st[data-a="2"]:hover,.dial-st:not([data-a="0"]):focus-visible{filter:grayscale(.2) brightness(.85);}
+.dial-st:focus-visible{outline:0;}.dial-st:focus-visible img{outline:3px solid var(--cream);outline-offset:2px;}
+.dial-on{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:.35rem;padding:.2rem .55rem .2rem .45rem;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:700 .72rem 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .3s;}
+.dial-on::before{content:'';width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px 2px rgba(255,59,48,.8);}
+.dial-st[data-a="0"] .dial-on{opacity:1;}
+.radio-ch-btn{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(13,12,11,.6);border:1px solid var(--border);color:var(--rust);font-size:1rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
 .radio-ch-btn:hover,.radio-ch-btn:focus-visible{border-color:var(--rust);background:rgba(200,146,42,0.12);color:var(--rust-lt);}
-.radio-ch-info{flex:1;min-width:0;text-align:center;}
-.radio-ch-label{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);margin-bottom:.2rem;}
-.radio-ch-name{display:flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.06em;color:var(--cream);line-height:1.05;}
-.radio-ch-name img{width:30px;height:30px;object-fit:cover;border-radius:3px;border:1px solid var(--border);}
-.radio-ch-tag{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.06em;color:var(--muted);margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media(max-width:600px){.radio-channel{padding:.7rem .6rem;gap:.5rem;}.radio-ch-btn{width:40px;height:40px;}.radio-ch-name{font-size:1.25rem;}.radio-ch-tag{font-size:.75rem;white-space:normal;}}
+.dial-info{text-align:center;margin:.1rem 0 .9rem;min-height:3.9rem;}
+.dial-name{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.06em;color:var(--cream);line-height:1.05;}
+.dial-tag{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:.04em;color:var(--tan);margin-top:.2rem;}
+.radio-vizbox{position:relative;height:clamp(350px,calc(100vh - 478px),585px);border-radius:12px;overflow:hidden;background:#07070b;border:1px solid rgba(255,255,255,.14);transition:box-shadow .5s;}
+.radio-vizbox.on{box-shadow:0 0 34px -10px var(--c);}
+#radio-viz{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.radio-vizbox .rv{position:absolute;display:none;padding:0;border:0;background:none;cursor:pointer;}
+.radio-now{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} /* read aloud by screen readers; shown if the visualizer can't load */
+.radio-now img{display:none;}
+.plain .radio-now{position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;}.plain .radio-now img{display:block;height:55%;}
+.radio-big{margin:1.1rem 0 .9rem!important;flex-wrap:nowrap;}
+.radio-big .radio-btn{min-width:130px;min-height:52px;font-size:1rem;font-weight:600;background:rgba(13,12,11,.6);color:var(--cream);border-radius:8px;}
+.radio-big #radio-playbtn{min-width:170px;background:var(--rust);color:var(--dark);}
+.radio-full{display:block;width:max-content;margin:0 auto;padding:.4rem .8rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;letter-spacing:.04em;color:var(--rust-lt);text-decoration:none;}
+.radio-under{display:flex;align-items:center;justify-content:center;gap:2rem;}.radio-under .radio-full{margin:0;}.radio-under label{display:flex;align-items:center;gap:.6rem;font:1.05rem 'Barlow Condensed',sans-serif;color:var(--tan);}.radio-under input{width:120px;accent-color:var(--rust);}
+body.radio-here #radio-bottom-bar{transform:translateY(110%);opacity:0;pointer-events:none;} /* the radio's own buttons are on the screen, so the bar at the bottom steps aside */
+.radio-full:hover{text-decoration:underline;}
+@media(max-width:768px){
+  .dial{gap:0;--on:min(46vw,190px);--gap:min(39vw,160px);margin:0 -1rem;}
+  .dial-st[data-a="2"]{opacity:0;pointer-events:none;}
+  .dial{position:relative;}.radio-ch-btn{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;z-index:4;background:rgba(7,7,11,.72);border-color:rgba(255,255,255,.3);color:#fff;}#radio-ch-prev{left:.6rem;}#radio-ch-next{right:.6rem;}
+  .dial-name{font-size:1.75rem;}.dial-tag{font-size:1.02rem;}
+  .radio-vizbox{height:auto;aspect-ratio:3/4;margin:0 -.9rem;}
+  .radio-big{gap:.5rem;}.radio-under label{display:none;}.radio-big .radio-btn{min-width:0;flex:1;padding:.5rem .3rem;font-size:.95rem;letter-spacing:.06em;white-space:nowrap;}.radio-big #radio-playbtn{min-width:0;flex:1.3;}
+}
+@media(prefers-reduced-motion:reduce){.dial-st{transition:none;}}
 
 /* MEMBER ACCESS button (nav) */
 .member-access-btn{margin-left:.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--muted);padding:.42rem 1.15rem;text-decoration:none;white-space:nowrap;border:2px solid var(--border);filter:grayscale(1);opacity:.55;transition:all .25s;}
@@ -511,45 +543,28 @@ body.radio-playing{padding-bottom:74px!important;}
       <h2 class="section-title">HTR Radio</h2>
       <div class="gold-rule"></div>
     </div>
-    <div class="radio-wrap">
-      <div class="radio-reveal">
-        <div class="radio-reveal-left">
-          <svg class="radio-reveal-icon" width="36" height="36" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="9" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M6 9V7a6 6 0 0 1 12 0v2" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="12" cy="15" r="2" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="19" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div class="radio-reveal-text">
-            <div class="radio-reveal-eyebrow">The Full Dial</div>
-            <div class="radio-reveal-headline">HTR Radio</div>
-            <div class="radio-reveal-sub">All <span id="radio-station-count">14</span> stations, with the cover art, the lyrics and the lights on. Countdown Casey on The Hits, and controls right on your lock screen. Pin it to your home screen and it&rsquo;s basically an app.</div>
-          </div>
-        </div>
-        <a href="/radio/" class="radio-reveal-btn" target="_self">Open the Full Radio &rarr;</a>
-      </div>
-      <div class="radio-channel" id="radio-channel">
+    <div class="radio-wrap" id="radio-wrap">
+      <div class="dial">
         <button class="radio-ch-btn" id="radio-ch-prev" type="button" aria-label="Previous station">&#9664;</button>
-        <div class="radio-ch-info" aria-live="polite">
-          <div class="radio-ch-label">Change Channel</div>
-          <div class="radio-ch-name"><img id="radio-ch-art" alt="" hidden><span id="radio-ch-name">Open Road Radio</span></div>
-          <div class="radio-ch-tag" id="radio-ch-tag">Every road, every artist, every sound. HTR wide open.</div>
-        </div>
+        <div class="dial-row" id="radio-dial" role="group" aria-label="Stations"></div>
         <button class="radio-ch-btn" id="radio-ch-next" type="button" aria-label="Next station">&#9654;</button>
       </div>
-      <div class="radio-display">
-        <img id="radio-art" src="https://raw.githubusercontent.com/SteveP999/hello-texas-records/main/htr-logo.png" alt="" class="radio-art">
-        <div class="radio-info">
-          <div class="radio-title" id="radio-title">Select a track to play</div>
-          <div class="radio-artist" id="radio-artist">HTR Radio</div>
-          <div class="radio-album" id="radio-album">Album: &mdash;</div>
-        </div>
-        <div class="radio-controls radio-controls-inside">
-          <button class="radio-btn" id="radio-prev">&#9664;&#9664; Prev</button>
-          <button class="radio-btn active" id="radio-playbtn">&#9654; Play</button>
-          <button class="radio-btn" id="radio-next">Next &#9654;&#9654;</button>
-        </div>
+      <div class="dial-info" aria-live="polite">
+        <div class="dial-name" id="radio-ch-name">Open Road Radio</div>
+        <div class="dial-tag" id="radio-ch-tag">Every road, every artist, every sound. HTR wide open.</div>
       </div>
+      <div class="radio-vizbox" id="radio-vizbox">
+        <canvas id="radio-viz" aria-hidden="true"></canvas>
+        <div class="radio-now"><img id="radio-art" src="htr-logo.png" alt=""><div><div class="radio-title" id="radio-title">HTR Radio</div><div class="radio-artist" id="radio-artist"></div><div class="radio-album" id="radio-album"></div></div></div>
+        <button class="rv" id="rv-play" type="button" aria-label="Play or pause" tabindex="-1"></button><button class="rv" id="rv-bar" type="button" aria-label="Seek" tabindex="-1"></button>
+        <a class="rv" id="rv-albumName" target="_blank" rel="noopener" aria-label="Visit the artist&rsquo;s site"></a><a class="rv" id="rv-artistName" target="_blank" rel="noopener" aria-label="Visit the artist&rsquo;s site"></a>
+      </div>
+      <div class="radio-controls radio-big">
+        <button class="radio-btn" id="radio-prev">&#9664;&#9664; Prev</button>
+        <button class="radio-btn active" id="radio-playbtn">&#9654; Play</button>
+        <button class="radio-btn" id="radio-next">Next &#9654;&#9654;</button>
+      </div>
+      <div class="radio-under"><label>Volume <input type="range" id="radio-vol-here" min="0" max="1" step="0.02" value="0.85"></label><a class="radio-full" id="radio-full" href="/radio/">Open it full screen &rarr;</a></div>
     </div>
   </div>
 </section>
@@ -626,7 +641,9 @@ body.radio-playing{padding-bottom:74px!important;}
 </div>
 
 <audio id="radio-audio" playsinline preload="none"></audio>
-<script src="homepage-app.js"></script>
+<script src="homepage-radio.js?v=20261231"></script>
+<script src="homepage-app.js?v=20261231"></script>
+<script defer src="https://stevep999.github.io/htr-studio-app/visualizer.js?v=20261227-screens"></script>
 <script>
 /* ── ROSTER PARTICLE CANVAS ── */
 (function(){
